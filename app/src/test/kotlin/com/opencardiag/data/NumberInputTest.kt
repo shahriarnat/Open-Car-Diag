@@ -20,6 +20,12 @@ class NumberInputTest {
                 "   " to null,
                 "-5" to null,
                 "12.5" to null,
+                // German and Swiss grouping, as the cost field shows it in those languages.
+                "1.850.000" to 1_850_000L,
+                "35.000" to 35_000L,
+                "1’200" to 1_200L,
+                "1.20" to null,
+                "1.2000" to null,
                 "12a" to null,
                 "99999999999999999999" to null,
             )

@@ -45,6 +45,28 @@ class DraftsTest {
     }
 
     @Test
+    fun `next km is optional, a number, and ahead of this service's odometer`() {
+        val none = RecordDraft("120000", "", "", hasPlan = true, showErrors = true)
+        assertThat(none.valid).isTrue()
+        assertThat(none.nextKmValue).isNull()
+
+        val ahead = RecordDraft("120000", "", "", hasPlan = true, showErrors = true, nextKm = "125,000")
+        assertThat(ahead.valid).isTrue()
+        assertThat(ahead.nextKmValue).isEqualTo(125_000)
+
+        val behind = RecordDraft("120000", "", "", hasPlan = true, showErrors = true, nextKm = "120000")
+        assertThat(behind.valid).isFalse()
+        assertThat(behind.nextKmNotAheadError).isTrue()
+
+        val text = RecordDraft("", "", "", hasPlan = true, showErrors = true, nextKm = "soon")
+        assertThat(text.valid).isFalse()
+        assertThat(text.nextKmError).isTrue()
+
+        // Without this service's odometer there is nothing to compare with.
+        assertThat(RecordDraft("", "", "", hasPlan = true, showErrors = true, nextKm = "5000").valid).isTrue()
+    }
+
+    @Test
     fun `plan intervals must be positive and a custom plan needs a name`() {
         assertThat(PlanDraft("5000", "", "", custom = false, showErrors = true).valid).isTrue()
         assertThat(PlanDraft("0", "", "", custom = false, showErrors = true).kmError).isTrue()

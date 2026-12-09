@@ -18,6 +18,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.opencardiag.data.LanguageSettings
 import com.opencardiag.data.ThemeMode
+import com.opencardiag.reminders.ServiceReminderWorker
 import com.opencardiag.ui.AppRoot
 import com.opencardiag.ui.MainViewModel
 import com.opencardiag.ui.Section
@@ -51,7 +52,7 @@ class MainActivity : ComponentActivity() {
                         clock = SystemClock::elapsedRealtime,
                     )
                 }
-                initializer { ServicesViewModel(app.garage) }
+                initializer { ServicesViewModel(app.garage, onGarageChanged = { ServiceReminderWorker.checkNow(app) }) }
                 initializer { SettingsViewModel(app.settings, app.garage, app.documents) }
             }
         setContent {

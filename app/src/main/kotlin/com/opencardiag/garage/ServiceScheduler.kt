@@ -83,7 +83,8 @@ object ServiceScheduler {
 
     /**
      * Why a new reading can't be right, or null if it fits: odometers only go up, so it must not be lower than an
-     * earlier reading nor higher than a later one.
+     * earlier reading nor higher than a later one. A higher reading on the same day is fine: the car was driven since,
+     * for example after a service was recorded that morning.
      */
     fun checkReading(
         readings: List<OdometerReading>,
@@ -93,7 +94,7 @@ object ServiceScheduler {
         when {
             km < 0 -> ReadingProblem.NEGATIVE
             readings.any { it.epochDay <= epochDay && it.km > km } -> ReadingProblem.LOWER_THAN_BEFORE
-            readings.any { it.epochDay >= epochDay && it.km < km } -> ReadingProblem.HIGHER_THAN_AFTER
+            readings.any { it.epochDay > epochDay && it.km < km } -> ReadingProblem.HIGHER_THAN_AFTER
             else -> null
         }
 
@@ -110,8 +111,10 @@ object ServiceScheduler {
         val car = CarState(readings, rate, estimatedKm(readings, rate, today), today, tracked)
         return data
             .plansOf(vehicle.id)
-            .filter { it.enabled && (it.intervalKm != null || it.intervalMonths != null) }
+            .filter { it.enabled }
             .map { plan -> car.due(plan, records.filter { it.planId == plan.id }) }
+            // A plan without intervals is still tracked when its last record names the next km.
+            .filter { it.plan.intervalKm != null || it.plan.intervalMonths != null || it.dueKm != null }
             .sortedWith(compareByDescending<ServiceDue> { it.status }.thenBy { it.daysLeft ?: Long.MAX_VALUE })
     }
 
@@ -132,7 +135,7 @@ object ServiceScheduler {
             // A record without km: the odometer that day is estimated from the readings before it.
             val baseKm = last?.odometerKm ?: baseDay?.let(::kmOn)
 
-            val dueKm = plan.intervalKm?.let { interval -> baseKm?.let { it + interval } }
+            val dueKm = last?.nextKm ?: plan.intervalKm?.let { interval -> baseKm?.plus(interval) }
             val kmLeft = dueKm?.let { due -> nowKm?.let { due - it } }
             val byDateDay =
                 plan.intervalMonths?.let { months ->
@@ -144,7 +147,7 @@ object ServiceScheduler {
             val status =
                 when {
                     overdue -> DueStatus.OVERDUE
-                    isSoon(plan, kmLeft, daysLeft) -> DueStatus.SOON
+                    isSoon(soonKm(plan, dueKm, baseKm), kmLeft, daysLeft) -> DueStatus.SOON
                     else -> DueStatus.OK
                 }
             return ServiceDue(plan, last, last != null, dueKm, dueDay, kmLeft, daysLeft, status)
@@ -158,12 +161,21 @@ object ServiceScheduler {
                 else -> null
             }
 
-        private fun isSoon(
+        /** How close to [dueKm] counts as soon: a share of the distance between two services. */
+        private fun soonKm(
             plan: ServicePlan,
+            dueKm: Int?,
+            baseKm: Int?,
+        ): Int? {
+            val span = plan.intervalKm ?: dueKm?.let { due -> baseKm?.let { due - it } }
+            return span?.let { (it * SOON_KM_SHARE).roundToInt().coerceIn(SOON_KM_MIN, SOON_KM_MAX) }
+        }
+
+        private fun isSoon(
+            soonKm: Int?,
             kmLeft: Int?,
             daysLeft: Long?,
         ): Boolean {
-            val soonKm = plan.intervalKm?.let { (it * SOON_KM_SHARE).roundToInt().coerceIn(SOON_KM_MIN, SOON_KM_MAX) }
             val byDays = daysLeft != null && daysLeft <= SOON_DAYS
             val byKm = kmLeft != null && soonKm != null && kmLeft <= soonKm
             return byDays || byKm

@@ -1,3 +1,9 @@
+/**
+ * MAJOR.MINOR.PATCH: MINOR goes up with every feature update, PATCH with every bug-fix release. The version code is
+ * derived from it (1.3.1 -> 10301), so it always grows with the name.
+ */
+val appVersion = "1.3.1"
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -16,8 +22,11 @@ android {
         // Android 8.0: adaptive launcher icon, and covers almost all phones still in use in Iran.
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionName = appVersion
+        versionCode =
+            appVersion.split(".").map(String::toInt).let { (major, minor, patch) ->
+                major * 10_000 + minor * 100 + patch
+            }
     }
 
     buildTypes {

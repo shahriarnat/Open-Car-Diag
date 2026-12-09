@@ -34,10 +34,33 @@ class ServicesViewModelTest {
     @After
     fun tearDown() = Dispatchers.resetMain()
 
+    private var changes = 0
+
     private fun TestScope.viewModel(): ServicesViewModel {
         val garage = GarageRepository(File(folder.root, "garage.json"), StandardTestDispatcher(testScheduler))
-        return ServicesViewModel(garage, today = { TODAY })
+        return ServicesViewModel(garage, today = { TODAY }, onGarageChanged = { changes++ })
     }
+
+    @Test
+    fun `reminders are checked after every saved change, not after a refused one`() =
+        runTest(dispatcher) {
+            val viewModel = viewModel()
+            advanceUntilIdle()
+            viewModel.onEvent(ServicesEvent.SaveVehicle(null, pride))
+            advanceUntilIdle()
+            assertThat(changes).isEqualTo(1)
+            val carId =
+                viewModel.uiState.value.selected
+                    ?.id ?: error("no car")
+
+            viewModel.onEvent(ServicesEvent.AddReading(carId, TODAY, 119_000))
+            advanceUntilIdle()
+            assertThat(changes).isEqualTo(1)
+
+            viewModel.onEvent(ServicesEvent.AddReading(carId, TODAY + 1, 121_000))
+            advanceUntilIdle()
+            assertThat(changes).isEqualTo(2)
+        }
 
     private val pride = VehicleInput("Pride", "131", 1398, "", monthlyKm = 1_500, odometerKm = 120_000)
 

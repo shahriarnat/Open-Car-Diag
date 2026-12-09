@@ -23,26 +23,7 @@ google-services.json
 
 # Android Studio / IntelliJ: shared settings (code style, compiler, run configs) stay tracked
 *.iml
-.idea/workspace.xml
-.idea/caches/
-.idea/shelf/
-.idea/libraries/
-.idea/modules.xml
-.idea/tasks.xml
-.idea/usage.statistics.xml
-.idea/dictionaries/
-.idea/navEditor.xml
-.idea/assetWizardSettings.xml
-.idea/artifacts/
-# Per-machine state
-.idea/deploymentTargetSelector.xml
-.idea/deviceManager.xml
-.idea/doNotAskNotifications.xml
-.idea/migrations.xml
-.idea/AndroidProjectSystem.xml
-.idea/studiobot.xml
-.idea/other.xml
-.idea/appInsightsSettings.xml
+.idea
 
 # Claude Code: personal settings
 .claude/settings.local.json
@@ -52,3 +33,4 @@ google-services.json
 *.hprof
 .DS_Store
 Thumbs.db
+/.idea/

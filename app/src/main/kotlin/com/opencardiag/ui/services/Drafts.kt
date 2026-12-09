@@ -35,18 +35,26 @@ internal class RecordDraft(
     customName: String,
     hasPlan: Boolean,
     showErrors: Boolean,
+    nextKm: String = "",
 ) {
     val kmValue: Int? = km.ifBlank { null }?.let(NumberInput::parseInt)
     val costValue: Long? = cost.ifBlank { null }?.let(NumberInput::parseLong)
+    val nextKmValue: Int? = nextKm.ifBlank { null }?.let(NumberInput::parseInt)
 
     private val kmInvalid = km.isNotBlank() && kmValue == null
     private val costInvalid = cost.isNotBlank() && costValue == null
     private val nameMissing = !hasPlan && customName.isBlank()
+    private val nextKmInvalid = nextKm.isNotBlank() && nextKmValue == null
 
-    val valid = !kmInvalid && !costInvalid && !nameMissing
+    /** The next service must lie ahead of the odometer reading of this one. */
+    private val nextKmNotAhead = nextKmValue != null && kmValue != null && nextKmValue <= kmValue
+
+    val valid = !kmInvalid && !costInvalid && !nameMissing && !nextKmInvalid && !nextKmNotAhead
     val kmError = showErrors && kmInvalid
     val costError = showErrors && costInvalid
     val nameError = showErrors && nameMissing
+    val nextKmError = showErrors && nextKmInvalid
+    val nextKmNotAheadError = showErrors && nextKmNotAhead
 }
 
 internal class PlanDraft(
