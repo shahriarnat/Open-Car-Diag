@@ -64,6 +64,20 @@ class ServiceReminderWorker(
             )
         }
 
+        /**
+         * Checks once now, for example after a new odometer reading reached a service's next km. Does nothing when
+         * reminders are off: the worker reads the setting itself.
+         */
+        fun checkNow(context: Context) {
+            WorkManager
+                .getInstance(context)
+                .enqueueUniqueWork(
+                    NOW,
+                    ExistingWorkPolicy.REPLACE,
+                    OneTimeWorkRequestBuilder<ServiceReminderWorker>().build(),
+                )
+        }
+
         /** Reminders arrive in the morning rather than at whatever hour the app was installed. */
         internal fun untilNextCheck(now: LocalDateTime): Duration {
             val today = now.toLocalDate().atTime(CHECK_TIME)

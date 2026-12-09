@@ -157,26 +157,32 @@ fun statusLabel(status: DueStatus): Int =
         DueStatus.OVERDUE -> R.string.status_overdue
     }
 
-/** Status is told by icon and words too, never by colour alone. */
+/**
+ * Status is told by icon and words too, never by colour alone. A service with nothing recorded is not called "on
+ * track": its schedule is only a guess from when the car was added, so it asks to be recorded instead.
+ */
 @Composable
 private fun StatusTag(
-    status: DueStatus,
+    due: ServiceDue,
     modifier: Modifier = Modifier,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val unknown = due.lastDone == null && due.status == DueStatus.OK
     val (icon, color) =
-        when (status) {
-            DueStatus.OK -> R.drawable.ic_check_circle to scheme.primary
-            DueStatus.SOON -> R.drawable.ic_schedule to scheme.tertiary
-            DueStatus.OVERDUE -> R.drawable.ic_warning to scheme.error
+        when {
+            unknown -> R.drawable.ic_priority_high to scheme.error
+            due.status == DueStatus.OK -> R.drawable.ic_check_circle to scheme.primary
+            due.status == DueStatus.SOON -> R.drawable.ic_schedule to scheme.tertiary
+            else -> R.drawable.ic_warning to scheme.error
         }
+    val label = if (unknown) R.string.status_not_recorded else statusLabel(due.status)
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
         Icon(painterResource(icon), contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
-        Text(stringResource(statusLabel(status)), style = MaterialTheme.typography.labelLarge, color = color)
+        Text(stringResource(label), style = MaterialTheme.typography.labelLarge, color = color)
     }
 }
 
@@ -197,7 +203,7 @@ internal fun DueRow(
             ServiceBadge(due.plan.type)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(planName(due.plan), style = MaterialTheme.typography.titleSmall)
-                StatusTag(due.status)
+                StatusTag(due)
                 Text(
                     dueSummary(due, formats),
                     style = MaterialTheme.typography.bodySmall,
@@ -249,6 +255,7 @@ private fun dueSummary(
                 stringResource(R.string.km_over, formats.number(-km))
             }
     }
+    due.dueKm?.let { parts += stringResource(R.string.due_at_km, formats.number(it)) }
     due.dueDay?.let { parts += stringResource(R.string.due_on, formats.day(it)) }
     return parts.joinToString(" · ")
 }

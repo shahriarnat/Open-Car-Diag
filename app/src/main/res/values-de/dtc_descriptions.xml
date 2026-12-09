@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same codes as values/dtc_descriptions.xml. Format: CODE|description. -->
+<resources>
+    <string-array name="dtc_descriptions">
+        <item>P0100|Luftmassenmesser (MAF): Fehler im Stromkreis</item>
+        <item>P0105|Saugrohrdrucksensor (MAP): Fehler im Stromkreis</item>
+        <item>P0110|Ansauglufttemperatursensor: Fehler im Stromkreis</item>
+        <item>P0115|Kühlmitteltemperatursensor: Fehler im Stromkreis</item>
+        <item>P0120|Drosselklappenpositionssensor: Fehler im Stromkreis</item>
+        <item>P0130|Lambdasonde: Fehler im Stromkreis (Bank 1, Sensor 1)</item>
+        <item>P0133|Lambdasonde reagiert zu langsam (Bank 1, Sensor 1)</item>
+        <item>P0135|Lambdasondenheizung: Fehler im Stromkreis (Bank 1, Sensor 1)</item>
+        <item>P0171|Gemisch zu mager (Bank 1)</item>
+        <item>P0172|Gemisch zu fett (Bank 1)</item>
+        <item>P0201|Einspritzventil Zylinder 1: Fehler im Stromkreis</item>
+        <item>P0202|Einspritzventil Zylinder 2: Fehler im Stromkreis</item>
+        <item>P0203|Einspritzventil Zylinder 3: Fehler im Stromkreis</item>
+        <item>P0204|Einspritzventil Zylinder 4: Fehler im Stromkreis</item>
+        <item>P0300|Zufällige oder mehrfache Verbrennungsaussetzer</item>
+        <item>P0301|Verbrennungsaussetzer Zylinder 1</item>
+        <item>P0302|Verbrennungsaussetzer Zylinder 2</item>
+        <item>P0303|Verbrennungsaussetzer Zylinder 3</item>
+        <item>P0304|Verbrennungsaussetzer Zylinder 4</item>
+        <item>P0325|Klopfsensor: Fehler im Stromkreis</item>
+        <item>P0335|Kurbelwellensensor: Fehler im Stromkreis</item>
+        <item>P0340|Nockenwellensensor: Fehler im Stromkreis</item>
+        <item>P0420|Katalysatorwirkungsgrad unter Schwellenwert (Bank 1)</item>
+        <item>P0443|Tankentlüftungsventil (Aktivkohlebehälter): Fehler im Stromkreis</item>
+        <item>P0500|Geschwindigkeitssensor: Fehler</item>
+        <item>P0505|Leerlaufregelung: Fehler</item>
+        <item>P0560|Bordnetzspannung: Fehler</item>
+        <item>P0562|Bordnetzspannung zu niedrig</item>
+        <item>P0563|Bordnetzspannung zu hoch</item>
+        <item>P0601|Motorsteuergerät: interner Speicherfehler</item>
+        <item>P0650|Motorkontrollleuchte: Fehler im Stromkreis</item>
+        <item>U0100|Keine Kommunikation mit dem Motorsteuergerät</item>
+    </string-array>
+</resources>

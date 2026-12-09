@@ -117,12 +117,13 @@ internal fun RecordDialog(
     var customName by rememberSaveable { mutableStateOf(record.customName.orEmpty()) }
     var day by rememberSaveable { mutableLongStateOf(record.epochDay) }
     var km by rememberSaveable { mutableStateOf(record.odometerKm?.let(formats::plain).orEmpty()) }
+    var nextKm by rememberSaveable { mutableStateOf(record.nextKm?.let(formats::plain).orEmpty()) }
     var cost by rememberSaveable { mutableStateOf(record.cost?.let(formats::number).orEmpty()) }
     var shop by rememberSaveable { mutableStateOf(record.shop) }
     var note by rememberSaveable { mutableStateOf(record.note) }
     var showErrors by rememberSaveable { mutableStateOf(false) }
     val plan = plans.find { it.id == planId }
-    val draft = RecordDraft(km, cost, customName, hasPlan = plan != null, showErrors = showErrors)
+    val draft = RecordDraft(km, cost, customName, hasPlan = plan != null, showErrors = showErrors, nextKm = nextKm)
     val number = stringResource(R.string.field_number)
 
     FormDialog(
@@ -141,6 +142,7 @@ internal fun RecordDialog(
                         customName = ownName.takeIf { plan == null || plan.type == ServiceType.CUSTOM },
                         epochDay = day,
                         odometerKm = draft.kmValue,
+                        nextKm = draft.nextKmValue,
                         cost = draft.costValue,
                         shop = shop.trim(),
                         note = note.trim(),
@@ -162,6 +164,15 @@ internal fun RecordDialog(
         DayPickerField(day, { day = it }, stringResource(R.string.record_date), maxEpochDay = state.today)
         val kmMessage = number.takeIf { draft.kmError } ?: readingError
         NumberField(km, { km = it }, stringResource(R.string.record_km), error = kmMessage)
+        NextKmField(
+            nextKm,
+            { nextKm = it },
+            draft,
+            suggested =
+                plan?.intervalKm?.let { i ->
+                    draft.kmValue?.let { it + i }
+                },
+        )
         NumberField(
             cost,
             { cost = it },
@@ -171,6 +182,33 @@ internal fun RecordDialog(
         TextInput(shop, { shop = it }, stringResource(R.string.record_shop))
         TextInput(note, { note = it }, stringResource(R.string.record_note), singleLine = false)
     }
+}
+
+/**
+ * The odometer at which the service is due next, as written on the workshop's sticker. Left empty, the plan's interval
+ * counts from this service: [suggested] shows the result.
+ */
+@Composable
+private fun NextKmField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    draft: RecordDraft,
+    suggested: Int?,
+) {
+    val formats = rememberFormats()
+    val error =
+        when {
+            draft.nextKmError -> stringResource(R.string.field_number)
+            draft.nextKmNotAheadError -> stringResource(R.string.next_km_not_ahead)
+            else -> null
+        }
+    NumberField(value, onValueChange, stringResource(R.string.record_next_km), error = error)
+    Text(
+        suggested?.let { stringResource(R.string.record_next_km_auto, formats.number(it)) }
+            ?: stringResource(R.string.record_next_km_hint),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 /** Picks one of the car's plans, or one-off work (null). */

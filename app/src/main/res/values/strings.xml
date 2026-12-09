@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Default (English) strings. Every string here must also exist in values-fa (lint MissingTranslation). -->
+<!-- Default (English) strings. Every string here must also exist in values-fa, -zh, -fr and -de (lint MissingTranslation). -->
 <resources>
     <string name="app_name">Open Car Diag</string>
 
@@ -359,7 +359,13 @@
     <string name="due_on">Next: %1$s</string>
     <string name="last_done">Last done %1$s</string>
     <string name="last_done_km">Last done %1$s at %2$s km</string>
-    <string name="never_recorded">Not recorded yet: when was this last done?</string>
+    <string name="never_recorded">When was this service last done? Record it so reminders are accurate.</string>
+    <string name="status_not_recorded">Not recorded yet</string>
+    <string name="due_at_km">due at %1$s km</string>
+    <string name="record_next_km">Next service at (km)</string>
+    <string name="record_next_km_hint">The odometer reading at which this service is due next, for example from the workshop sticker. A reminder is sent when the car reaches it.</string>
+    <string name="record_next_km_auto">Leave empty to use the service interval: %1$s km. A reminder is sent when the car reaches it.</string>
+    <string name="next_km_not_ahead">Must be higher than the odometer reading of this service</string>
     <string name="mark_done">Done</string>
     <string name="plan_edit">Service interval</string>
     <string name="plan_every_km">Every (km)</string>
@@ -407,6 +413,9 @@
     <string name="language_system">Phone language</string>
     <string name="language_fa" translatable="false">فارسی</string>
     <string name="language_en" translatable="false">English</string>
+    <string name="language_zh" translatable="false">中文 (简体)</string>
+    <string name="language_fr" translatable="false">Français</string>
+    <string name="language_de" translatable="false">Deutsch</string>
     <string name="settings_reminders">Service reminders</string>
     <string name="reminders_switch">Notify me when a service is due</string>
     <string name="reminders_hint">Checked once a day on this phone, without internet. You get one notice when a service is near and one when it is overdue.</string>

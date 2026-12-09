@@ -77,6 +77,11 @@ data class ServiceRecord(
     val customName: String? = null,
     val epochDay: Long,
     val odometerKm: Int? = null,
+    /**
+     * The odometer at which this service is due next, as the workshop wrote it on the sticker; null = [odometerKm]
+     * plus the plan's interval. Reaching it makes the service overdue and sends a reminder.
+     */
+    val nextKm: Int? = null,
     val cost: Long? = null,
     val shop: String = "",
     val note: String = "",

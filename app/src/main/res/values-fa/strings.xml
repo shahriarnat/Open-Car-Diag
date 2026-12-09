@@ -358,7 +358,13 @@
     <string name="due_on">موعد بعدی: %1$s</string>
     <string name="last_done">آخرین بار: %1$s</string>
     <string name="last_done_km">آخرین بار: %1$s در %2$s کیلومتر</string>
-    <string name="never_recorded">هنوز ثبت نشده است؛ آخرین بار در چه تاریخی انجام شده است؟</string>
+    <string name="never_recorded">آخرین بار این سرویس در چه تاریخی انجام شده است؟ برای دقت یادآوری‌ها، آن را ثبت نمایید.</string>
+    <string name="status_not_recorded">هنوز ثبت نشده</string>
+    <string name="due_at_km">موعد در کیلومتر %1$s</string>
+    <string name="record_next_km">کیلومتر بعدی</string>
+    <string name="record_next_km_hint">کیلومتری که سرویس بعدی باید در آن انجام شود؛ برای نمونه، عدد درج‌شده روی برچسب تعمیرگاه. با رسیدن کیلومتر خودرو به این عدد، یادآوری ارسال می‌شود.</string>
+    <string name="record_next_km_auto">در صورت خالی‌بودن، بر اساس فاصلهٔ سرویس محاسبه می‌شود: کیلومتر %1$s. با رسیدن کیلومتر خودرو به این عدد، یادآوری ارسال می‌شود.</string>
+    <string name="next_km_not_ahead">این عدد باید از کیلومتر فعلی این سرویس بیشتر باشد</string>
     <string name="mark_done">انجام شد</string>
     <string name="plan_edit">فاصلهٔ سرویس</string>
     <string name="plan_every_km">فاصلهٔ کیلومتری</string>

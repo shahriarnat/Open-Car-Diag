@@ -19,6 +19,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -44,6 +50,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -135,39 +142,6 @@ private fun AppearanceSection(
             modifier = Modifier.padding(top = Spacing.sm),
         )
         PalettePicker(state.appearance.palette, onPick = { onEvent(SettingsEvent.SetPalette(it)) })
-    }
-}
-
-@Composable
-private fun LanguageSection(
-    language: AppLanguage,
-    onLanguage: (AppLanguage) -> Unit,
-) {
-    SettingsCard(stringResource(R.string.settings_language)) {
-        Column(modifier = Modifier.selectableGroup()) {
-            AppLanguage.entries.forEach { option ->
-                val label =
-                    when (option) {
-                        AppLanguage.SYSTEM -> R.string.language_system
-                        AppLanguage.PERSIAN -> R.string.language_fa
-                        AppLanguage.ENGLISH -> R.string.language_en
-                    }
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .selectable(
-                                selected = option == language,
-                                onClick = { onLanguage(option) },
-                                role = Role.RadioButton,
-                            ).padding(vertical = Spacing.xs),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(selected = option == language, onClick = null)
-                    Text(stringResource(label), modifier = Modifier.padding(start = Spacing.md))
-                }
-            }
-        }
     }
 }
 

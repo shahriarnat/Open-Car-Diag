@@ -20,6 +20,8 @@ class ServicesViewModel(
     private val garage: GarageRepository,
     /** Today in the phone's own time zone; a date from millis in UTC would be a day off after local midnight. */
     private val today: () -> Long = { LocalDate.now().toEpochDay() },
+    /** Called after every saved change, so a service that just became due is announced now, not next morning. */
+    private val onGarageChanged: () -> Unit = {},
 ) : ViewModel() {
     private data class Local(
         val loaded: Boolean = false,
@@ -104,6 +106,7 @@ class ServicesViewModel(
                     ReadingProblem.HIGHER_THAN_AFTER -> ServicesMessage.READING_TOO_HIGH
                 }
             local.update { it.copy(editor = if (problem == null) null else it.editor, message = message) }
+            if (problem == null) onGarageChanged()
         }
     }
 }

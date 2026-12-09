@@ -18,12 +18,12 @@
 
 **Open-Car-Diag** is a free, open-source Android app that turns a low-cost ELM327 adapter into a practical car diagnostic tool. It reads live engine data and trouble codes over OBD-II, checks inspection readiness, produces a shareable PDF report, and keeps track of your car's maintenance schedule.
 
-It is designed first for **Iranian cars** (Iran Khodro, SAIPA and others), with a catalog of their engine ECUs and a protocol search tuned for them, and it works with any OBD-II compliant vehicle. Persian (right-to-left, Jalali calendar) is the default language, and English is fully supported.
+It is designed first for **Iranian cars** (Iran Khodro, SAIPA and others), with a catalog of their engine ECUs and a protocol search tuned for them, and it works with any OBD-II compliant vehicle. Persian (right-to-left, Jalali calendar) is the default language; English, Chinese (Simplified), French and German are also available.
 
 The app runs **entirely offline**: no account, no server, no tracking.
 
 > [!IMPORTANT]
-> **Early development (v0.1.0).** The app has been tested against the built-in demo vehicle and a simulated Wi-Fi adapter on an emulator. It has **not** yet been tested with a real adapter in a real car. Traffic logs from real vehicles are very welcome; see [Contributing](#contributing).
+> **Early development (v1.3.1).** The app has been tested against the built-in demo vehicle and a simulated Wi-Fi adapter on an emulator. It has **not** yet been tested with a real adapter in a real car. Traffic logs from real vehicles are very welcome; see [Contributing](#contributing).
 
 ## Contents
 
@@ -61,7 +61,7 @@ The app runs **entirely offline**: no account, no server, no tracking.
 ### Personalisation
 
 - Light, dark or system theme, and five colour palettes (including the wallpaper colours on Android 12+). Every palette is tested for WCAG AA contrast.
-- Persian or English, with Jalali or Gregorian dates.
+- Persian, English, Chinese (Simplified), French or German, chosen from a drop-down list; Jalali dates in Persian, Gregorian in the others.
 - Backup and restore of all garage data to a JSON file, validated before anything is changed.
 - Phone and tablet layouts, portrait and landscape.
 

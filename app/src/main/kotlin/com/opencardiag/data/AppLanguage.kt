@@ -15,6 +15,11 @@ enum class AppLanguage(
     SYSTEM(null),
     PERSIAN("fa"),
     ENGLISH("en"),
+
+    /** Simplified Chinese (values-zh). */
+    CHINESE("zh"),
+    FRENCH("fr"),
+    GERMAN("de"),
     ;
 
     companion object {

@@ -24,7 +24,16 @@ private fun done(
     day: Long,
     km: Int?,
     planId: String = "plan",
-) = ServiceRecord("r$day", "car", ServiceType.ENGINE_OIL, planId = planId, epochDay = day, odometerKm = km)
+    nextKm: Int? = null,
+) = ServiceRecord(
+    "r$day",
+    "car",
+    ServiceType.ENGINE_OIL,
+    planId = planId,
+    epochDay = day,
+    odometerKm = km,
+    nextKm = nextKm,
+)
 
 class ServiceSchedulerTest {
     private data class Case(
@@ -128,6 +137,50 @@ class ServiceSchedulerTest {
     }
 
     @Test
+    fun `the next km written on a record replaces the interval and is overdue once reached`() {
+        val vehicle = car()
+
+        fun dueWith(
+            plan: ServicePlan,
+            record: ServiceRecord,
+        ): ServiceDue {
+            val data = GarageData(vehicles = listOf(vehicle), plans = listOf(plan), records = listOf(record))
+            return ServiceScheduler.due(data, vehicle, DAY0).single()
+        }
+
+        // The sticker says 52 000 although the plan would say 54 000.
+        val ahead = dueWith(plan(km = 5_000), done(DAY0 - 20, 49_000, nextKm = 52_000))
+        assertThat(ahead.dueKm).isEqualTo(52_000)
+        assertThat(ahead.kmLeft).isEqualTo(2_000)
+        assertThat(ahead.status).isEqualTo(DueStatus.OK)
+
+        // The odometer (50 000 today) reached the next km: overdue, so a reminder goes out.
+        val reached = dueWith(plan(km = 5_000), done(DAY0 - 20, 49_000, nextKm = 50_000))
+        assertThat(reached.kmLeft).isEqualTo(0)
+        assertThat(reached.status).isEqualTo(DueStatus.OVERDUE)
+        val data =
+            GarageData(
+                vehicles = listOf(vehicle),
+                plans = listOf(plan(km = 5_000)),
+                records = listOf(done(DAY0 - 20, 49_000, nextKm = 50_000)),
+            )
+        assertThat(Reminders.pending(data, DAY0).map { it.due.status }).containsExactly(DueStatus.OVERDUE)
+
+        // A plan without intervals is tracked by the next km alone; "soon" is a share of the distance to it.
+        val noInterval = dueWith(plan(), done(DAY0 - 20, 49_000, nextKm = 50_300))
+        assertThat(noInterval.kmLeft).isEqualTo(300)
+        assertThat(noInterval.status).isEqualTo(DueStatus.SOON)
+    }
+
+    @Test
+    fun `a plan without intervals or next km is not tracked`() {
+        val vehicle = car()
+        val data =
+            GarageData(vehicles = listOf(vehicle), plans = listOf(plan()), records = listOf(done(DAY0 - 20, 49_000)))
+        assertThat(ServiceScheduler.due(data, vehicle, DAY0)).isEmpty()
+    }
+
+    @Test
     fun `usage is the owner's estimate until readings span two weeks`() {
         val vehicle = car(monthlyKm = 1_520)
         val short = listOf(OdometerReading(DAY0, 50_000), OdometerReading(DAY0 + 5, 50_900))
@@ -158,6 +211,10 @@ class ServiceSchedulerTest {
             listOf(
                 Triple(DAY0 + 10, 51_000, null),
                 Triple(DAY0, 50_000, null),
+                // Regression: driven later the same day, e.g. after a service recorded that morning.
+                Triple(DAY0, 50_400, null),
+                Triple(DAY0 + 30, 52_500, null),
+                Triple(DAY0, 49_999, ReadingProblem.LOWER_THAN_BEFORE),
                 Triple(DAY0 + 40, 52_000, null),
                 Triple(DAY0 + 10, 49_999, ReadingProblem.LOWER_THAN_BEFORE),
                 Triple(DAY0 + 40, 51_000, ReadingProblem.LOWER_THAN_BEFORE),

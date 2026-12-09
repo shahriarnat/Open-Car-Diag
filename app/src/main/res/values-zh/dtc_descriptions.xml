@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same codes as values/dtc_descriptions.xml. Format: CODE|description. -->
+<resources>
+    <string-array name="dtc_descriptions">
+        <item>P0100|空气流量传感器（MAF）电路故障</item>
+        <item>P0105|进气歧管压力传感器（MAP）电路故障</item>
+        <item>P0110|进气温度传感器电路故障</item>
+        <item>P0115|冷却液温度传感器电路故障</item>
+        <item>P0120|节气门位置传感器电路故障</item>
+        <item>P0130|氧传感器电路故障（第 1 列，传感器 1）</item>
+        <item>P0133|氧传感器响应过慢（第 1 列，传感器 1）</item>
+        <item>P0135|氧传感器加热器电路故障（第 1 列，传感器 1）</item>
+        <item>P0171|混合气过稀（第 1 列）</item>
+        <item>P0172|混合气过浓（第 1 列）</item>
+        <item>P0201|1 缸喷油器电路故障</item>
+        <item>P0202|2 缸喷油器电路故障</item>
+        <item>P0203|3 缸喷油器电路故障</item>
+        <item>P0204|4 缸喷油器电路故障</item>
+        <item>P0300|随机或多缸失火</item>
+        <item>P0301|1 缸失火</item>
+        <item>P0302|2 缸失火</item>
+        <item>P0303|3 缸失火</item>
+        <item>P0304|4 缸失火</item>
+        <item>P0325|爆震传感器电路故障</item>
+        <item>P0335|曲轴位置传感器电路故障</item>
+        <item>P0340|凸轮轴位置传感器电路故障</item>
+        <item>P0420|催化器效率低于阈值（第 1 列）</item>
+        <item>P0443|炭罐电磁阀电路故障</item>
+        <item>P0500|车速传感器故障</item>
+        <item>P0505|怠速控制系统故障</item>
+        <item>P0560|系统电压故障</item>
+        <item>P0562|系统电压过低</item>
+        <item>P0563|系统电压过高</item>
+        <item>P0601|控制单元内部存储器错误</item>
+        <item>P0650|发动机故障灯电路故障</item>
+        <item>U0100|与发动机控制单元通信中断</item>
+    </string-array>
+</resources>

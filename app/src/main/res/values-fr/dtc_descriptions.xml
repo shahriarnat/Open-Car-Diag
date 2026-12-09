@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same codes as values/dtc_descriptions.xml. Format: CODE|description. -->
+<resources>
+    <string-array name="dtc_descriptions">
+        <item>P0100|Débitmètre d’air (MAF) : défaut de circuit</item>
+        <item>P0105|Capteur de pression d’admission (MAP) : défaut de circuit</item>
+        <item>P0110|Capteur de température d’air d’admission : défaut de circuit</item>
+        <item>P0115|Capteur de température du liquide de refroidissement : défaut de circuit</item>
+        <item>P0120|Capteur de position du papillon : défaut de circuit</item>
+        <item>P0130|Sonde lambda : défaut de circuit (rangée 1, capteur 1)</item>
+        <item>P0133|Sonde lambda : réponse lente (rangée 1, capteur 1)</item>
+        <item>P0135|Chauffage de sonde lambda : défaut de circuit (rangée 1, capteur 1)</item>
+        <item>P0171|Mélange trop pauvre (rangée 1)</item>
+        <item>P0172|Mélange trop riche (rangée 1)</item>
+        <item>P0201|Injecteur du cylindre 1 : défaut de circuit</item>
+        <item>P0202|Injecteur du cylindre 2 : défaut de circuit</item>
+        <item>P0203|Injecteur du cylindre 3 : défaut de circuit</item>
+        <item>P0204|Injecteur du cylindre 4 : défaut de circuit</item>
+        <item>P0300|Ratés d’allumage aléatoires ou sur plusieurs cylindres</item>
+        <item>P0301|Ratés d’allumage sur le cylindre 1</item>
+        <item>P0302|Ratés d’allumage sur le cylindre 2</item>
+        <item>P0303|Ratés d’allumage sur le cylindre 3</item>
+        <item>P0304|Ratés d’allumage sur le cylindre 4</item>
+        <item>P0325|Capteur de cliquetis : défaut de circuit</item>
+        <item>P0335|Capteur de position du vilebrequin : défaut de circuit</item>
+        <item>P0340|Capteur de position de l’arbre à cames : défaut de circuit</item>
+        <item>P0420|Efficacité du catalyseur sous le seuil (rangée 1)</item>
+        <item>P0443|Électrovanne de purge du canister : défaut de circuit</item>
+        <item>P0500|Capteur de vitesse du véhicule : défaut</item>
+        <item>P0505|Système de régulation du ralenti : défaut</item>
+        <item>P0560|Tension du système : défaut</item>
+        <item>P0562|Tension du système trop basse</item>
+        <item>P0563|Tension du système trop élevée</item>
+        <item>P0601|Calculateur : erreur de mémoire interne</item>
+        <item>P0650|Voyant moteur : défaut de circuit</item>
+        <item>U0100|Perte de communication avec le calculateur moteur</item>
+    </string-array>
+</resources>
