@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- German strings. Keep the same names as values/strings.xml (lint MissingTranslation). Formal register (Sie). -->
 <resources>
-    <string name="app_name">Open Car Diag</string>
+    <string name="app_name">ODB Car Diagnosis and Service Care</string>
 
     <!-- Connect screen -->
     <string name="connect_title">Mit dem Fahrzeug verbinden</string>

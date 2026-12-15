@@ -23,7 +23,7 @@ It is designed first for **Iranian cars** (Iran Khodro, SAIPA and others), with 
 The app runs **entirely offline**: no account, no server, no tracking.
 
 > [!IMPORTANT]
-> **Early development (v1.3.1).** The app has been tested against the built-in demo vehicle and a simulated Wi-Fi adapter on an emulator. It has **not** yet been tested with a real adapter in a real car. Traffic logs from real vehicles are very welcome; see [Contributing](#contributing).
+> **Early development (v1.4.0).** The app has been tested against the built-in demo vehicle and a simulated Wi-Fi adapter on an emulator. It has **not** yet been tested with a real adapter in a real car. Traffic logs from real vehicles are very welcome; see [Contributing](#contributing).
 
 ## Contents
 

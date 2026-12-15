@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">دیاگ باز خودرو</string>
+    <string name="app_name">عیب‌یابی OBD و سرویس خودرو</string>
 
     <!-- Connect screen -->
     <string name="connect_title">اتصال به خودرو</string>

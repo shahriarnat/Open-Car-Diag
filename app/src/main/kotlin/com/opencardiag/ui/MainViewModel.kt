@@ -67,6 +67,9 @@ class MainViewModel(
     private var liveRequested = false
     private var lastSource: ConnectionSource? = null
 
+    /** The ECU lacks PID 0x42, so the voltage tile shows the adapter's own `ATRV` reading. */
+    private var voltageFromAdapter = false
+
     /** Raw traffic of the latest connection attempt. Kept after a failure or disconnect; replaced on connect. */
     private var log = TrafficLog(clock)
 
@@ -166,7 +169,11 @@ class MainViewModel(
 
         client = obd
         log.markConnected()
-        supportedPids = DASHBOARD_PIDS.filter { it.pid in link.supportedPids }
+        // Most older K-Line ECUs lack PID 0x42; the adapter can still measure battery voltage itself.
+        voltageFromAdapter =
+            Pids.MODULE_VOLTAGE.pid !in link.supportedPids && obd.readAdapterVoltage() is ObdResult.Success
+        val available = if (voltageFromAdapter) link.supportedPids + Pids.MODULE_VOLTAGE.pid else link.supportedPids
+        supportedPids = DASHBOARD_PIDS.filter { it.pid in available }
         state.update {
             it.copy(
                 connection =
@@ -223,10 +230,12 @@ class MainViewModel(
                         val chartKey = state.value.chart?.key
                         val cycle = livePids.filter { it.key == chartKey }.ifEmpty { livePids }
                         for (pid in cycle) {
-                            val result = obd.readPid(pid)
-                            record(pid.key, (result as? ObdResult.Success)?.value?.value)
+                            val fromAdapter = voltageFromAdapter && pid == Pids.MODULE_VOLTAGE
+                            val result = if (fromAdapter) obd.readAdapterVoltage() else obd.readPidValue(pid)
+                            record(pid.key, (result as? ObdResult.Success)?.value)
+                            // The adapter answers ATRV even when the car is gone: only ECU answers prove the link.
                             if (result is ObdResult.Success) {
-                                timeouts = 0
+                                if (!fromAdapter) timeouts = 0
                             } else if (result is ObdResult.Failure && result.response == ElmResponse.Timeout) {
                                 timeouts++
                                 if (timeouts >= MAX_CONSECUTIVE_TIMEOUTS) {
@@ -368,6 +377,7 @@ class MainViewModel(
         transport = null
         client = null
         supportedPids = emptyList()
+        voltageFromAdapter = false
         livePids = emptyList()
         history.clear()
         state.update {
@@ -423,6 +433,13 @@ private fun sourceKind(
         is ConnectionSource.Bluetooth -> "bluetooth"
         is ConnectionSource.Wifi -> "wifi"
         else -> "demo"
+    }
+
+private suspend fun ObdClient.readPidValue(pid: PidDefinition): ObdResult<Double> =
+    when (val result = readPid(pid)) {
+        is ObdResult.Success -> ObdResult.Success(result.value.value)
+        ObdResult.NotSupported -> ObdResult.NotSupported
+        is ObdResult.Failure -> result
     }
 
 private fun linkKind(source: ConnectionSource): LinkKind =

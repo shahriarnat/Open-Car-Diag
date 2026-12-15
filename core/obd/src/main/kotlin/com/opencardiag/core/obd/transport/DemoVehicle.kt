@@ -23,6 +23,9 @@ class DemoVehicle {
 
             cmd == "ATDPN" -> "A5"
 
+            // Pin 16 as the adapter measures it: a charging system around 14.1 V.
+            cmd == "ATRV" -> fmt("%.1fV", (141 + wobble(2)) / 10.0)
+
             cmd.startsWith("AT") -> "OK"
 
             cmd == "0100" -> "41 00 BE 3E B8 11"

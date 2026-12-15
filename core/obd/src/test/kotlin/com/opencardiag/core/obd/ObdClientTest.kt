@@ -30,6 +30,8 @@ class ObdClientTest {
             val rpm = client.readPid(Pids.ENGINE_RPM) as ObdResult.Success
             assertThat(rpm.value.value).isWithin(60.0).of(820.0)
             assertThat(client.readPid(Pids.OIL_TEMP)).isEqualTo(ObdResult.NotSupported)
+            val volts = client.readAdapterVoltage() as ObdResult.Success
+            assertThat(volts.value).isWithin(0.3).of(14.1)
 
             val before = (client.readMonitorStatus() as ObdResult.Success).value
             assertThat(before.milOn).isTrue()

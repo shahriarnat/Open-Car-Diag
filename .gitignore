@@ -13,6 +13,7 @@ captures/
 *.ap_
 *.dex
 output-metadata.json
+mapping.txt
 
 # Signing keys and secrets: never commit
 *.jks
