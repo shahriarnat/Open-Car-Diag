@@ -2,7 +2,7 @@
  * MAJOR.MINOR.PATCH: MINOR goes up with every feature update, PATCH with every bug-fix release. The version code is
  * derived from it (1.3.1 -> 10301), so it always grows with the name.
  */
-val appVersion = "1.3.1"
+val appVersion = "1.4.1"
 
 plugins {
     alias(libs.plugins.android.application)

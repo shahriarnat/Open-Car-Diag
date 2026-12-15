@@ -1,5 +1,6 @@
 package com.opencardiag.core.obd
 
+import com.opencardiag.core.obd.elm.AdapterVoltage
 import com.opencardiag.core.obd.elm.ElmProtocol
 import com.opencardiag.core.obd.elm.ElmResponse
 import com.opencardiag.core.obd.elm.ElmSession
@@ -103,6 +104,25 @@ class ObdClient(private val session: ElmSession) {
 
     suspend fun readPid(definition: PidDefinition): ObdResult<PidValue> =
         request(definition.requestCommand) { ObdDecoder.decodePid(definition, it) }
+
+    /**
+     * Battery voltage measured by the adapter itself on OBD pin 16 (`ATRV`). Works on every car, including ECUs
+     * without PID 0x42, but the adapter answers even when the ECU is silent: it says nothing about the link.
+     */
+    suspend fun readAdapterVoltage(): ObdResult<Double> =
+        when (val answer = session.send("ATRV")) {
+            is ElmResponse.Ok -> {
+                AdapterVoltage.parse(answer.lines)?.let { ObdResult.Success(it) } ?: ObdResult.NotSupported
+            }
+
+            ElmResponse.Timeout -> {
+                ObdResult.Failure(answer)
+            }
+
+            else -> {
+                ObdResult.NotSupported
+            }
+        }
 
     suspend fun readMonitorStatus(): ObdResult<MonitorStatus> = request("0101") { ObdDecoder.decodeMonitorStatus(it) }
 

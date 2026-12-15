@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Simplified Chinese strings. Keep the same names as values/strings.xml (lint MissingTranslation). -->
 <resources>
-    <string name="app_name">Open Car Diag</string>
+    <string name="app_name">OBD Car Diagnosis and Service Care</string>
 
     <!-- Connect screen -->
     <string name="connect_title">连接您的车辆</string>

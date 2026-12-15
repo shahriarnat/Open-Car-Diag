@@ -258,6 +258,97 @@ class MainViewModelTest {
             assertThat(state.live.all { it.value == null }).isTrue()
         }
 
+    /** The demo car without PID 0x42, like most older K-Line ECUs; [respond] may override any answer. */
+    private fun noModuleVoltageCar(respond: (String) -> String? = { null }): FakeTransportFactory {
+        val demo = DemoVehicle()
+        return FakeTransportFactory {
+            ScriptedTransport { cmd ->
+                when (cmd) {
+                    "0140" -> "41 40 00 00 00 00"
+                    "0142" -> "NO DATA"
+                    else -> respond(cmd) ?: demo.respond(cmd)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `an ECU without PID 42 shows the adapter's battery voltage instead`() =
+        runTest(dispatcher) {
+            val factory = noModuleVoltageCar()
+            val viewModel = connectedDemo(factory)
+            assertThat(
+                viewModel.uiState.value.live
+                    .map { it.key },
+            ).contains("module_voltage")
+
+            val sent = sentDuring(factory, 5_000) { viewModel.onEvent(MainEvent.SetLiveActive(true)) }
+
+            assertThat(sent).contains("ATRV")
+            assertThat(sent).doesNotContain("0142")
+            val volts =
+                viewModel.uiState.value.live
+                    .first { it.key == "module_voltage" }
+                    .value
+            assertThat(volts).isWithin(0.3).of(14.1)
+            viewModel.stopPolling()
+        }
+
+    @Test
+    fun `an ECU with PID 42 is asked for voltage and ATRV is never sent`() =
+        runTest(dispatcher) {
+            val factory = FakeTransportFactory()
+            val viewModel = connectedDemo(factory)
+            viewModel.onEvent(MainEvent.SetLiveActive(true))
+            advanceTimeBy(5_000)
+            runCurrent()
+
+            val sent = factory.opened.single().sentCommands
+            assertThat(sent).contains("0142")
+            assertThat(sent).doesNotContain("ATRV")
+            viewModel.stopPolling()
+        }
+
+    @Test
+    fun `no voltage tile when neither the ECU nor the adapter reports voltage`() =
+        runTest(dispatcher) {
+            val viewModel = connectedDemo(noModuleVoltageCar { if (it == "ATRV") "?" else null })
+
+            assertThat(
+                viewModel.uiState.value.live
+                    .map { it.key },
+            ).doesNotContain("module_voltage")
+        }
+
+    @Test
+    fun `a silent ECU is reported as lost even while the adapter still reads voltage`() =
+        runTest(dispatcher) {
+            val demo = DemoVehicle()
+            var ecuSilent = false
+            // The adapter keeps answering AT commands (ATRV included) while every ECU request times out.
+            val factory =
+                FakeTransportFactory {
+                    ScriptedTransport { cmd ->
+                        when {
+                            cmd == "0140" -> "41 40 00 00 00 00"
+                            ecuSilent && !cmd.startsWith("AT") -> null
+                            else -> demo.respond(cmd)
+                        }
+                    }
+                }
+            val viewModel = connectedDemo(factory)
+            assertThat(
+                viewModel.uiState.value.live
+                    .map { it.key },
+            ).contains("module_voltage")
+
+            ecuSilent = true
+            viewModel.onEvent(MainEvent.SetLiveActive(true))
+            advanceUntilIdle()
+
+            assertThat(viewModel.uiState.value.connection).isEqualTo(ConnectionUi.Failed(ConnectFailure.LINK_LOST))
+        }
+
     @Test
     fun `live values update only while the live screen is active`() =
         runTest(dispatcher) {
