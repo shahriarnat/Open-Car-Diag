@@ -25,6 +25,17 @@ class DashboardLayoutTest {
     }
 
     @Test
+    fun `optional keys show only once switched on`() {
+        val optional = setOf("coolant", "voltage")
+        val layout = DashboardLayout()
+        assertThat(layout.visible(available, optional)).containsExactly("rpm", "speed").inOrder()
+
+        val on = layout.toggle("voltage", optional)
+        assertThat(on.visible(available, optional)).containsExactly("rpm", "speed", "voltage").inOrder()
+        assertThat(on.toggle("voltage", optional)).isEqualTo(layout)
+    }
+
+    @Test
     fun `move swaps with the neighbour and stops at the ends`() {
         val moved = DashboardLayout().move("coolant", up = true, available)
         assertThat(moved.arrange(available)).containsExactly("rpm", "coolant", "speed", "voltage").inOrder()

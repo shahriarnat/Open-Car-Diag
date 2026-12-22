@@ -11,7 +11,9 @@ import com.opencardiag.data.ContentDocumentStore
 import com.opencardiag.data.DashboardSettings
 import com.opencardiag.data.DataStoreAppSettings
 import com.opencardiag.data.DataStoreDashboardSettings
+import com.opencardiag.data.DataStoreScanSettings
 import com.opencardiag.data.DocumentStore
+import com.opencardiag.data.FileCaptureStore
 import com.opencardiag.data.FileLogStore
 import com.opencardiag.data.LanguageSettings
 import com.opencardiag.data.LogStore
@@ -20,6 +22,7 @@ import com.opencardiag.garage.GarageRepository
 import com.opencardiag.reminders.ServiceReminderWorker
 import com.opencardiag.report.PdfReportStore
 import com.opencardiag.report.ReportStore
+import com.opencardiag.ui.scan.ScanDependencies
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -63,6 +66,14 @@ class OcdApplication : Application() {
     val logStore: LogStore by lazy { FileLogStore(this, Dispatchers.IO) }
 
     val reportStore: ReportStore by lazy { PdfReportStore(this, Dispatchers.IO) }
+
+    val scanDependencies: ScanDependencies by lazy {
+        ScanDependencies(
+            store = FileCaptureStore.create(this, Dispatchers.IO),
+            settings = DataStoreScanSettings(settingsDataStore),
+            appVersion = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty(),
+        )
+    }
 
     /** The only instance for the garage file; in app files, not the cache, which the system may clear. */
     val garage: GarageRepository by lazy { GarageRepository(File(filesDir, "garage/garage.json"), Dispatchers.IO) }

@@ -53,6 +53,10 @@ import com.opencardiag.R
 import com.opencardiag.data.ConnectionSource
 import com.opencardiag.data.FileLogStore
 import com.opencardiag.data.LocalNetworkAccess
+import com.opencardiag.ui.scan.EvapTestCard
+import com.opencardiag.ui.scan.SavedScansScreen
+import com.opencardiag.ui.scan.ScanContent
+import com.opencardiag.ui.scan.ScanProgressBar
 import com.opencardiag.ui.theme.Spacing
 
 private data class TabSpec(
@@ -65,6 +69,7 @@ private val Tabs =
     listOf(
         TabSpec(MainTab.LIVE, R.string.tab_live, R.drawable.ic_dashboard),
         TabSpec(MainTab.DTC, R.string.tab_dtc, R.drawable.ic_warning),
+        TabSpec(MainTab.SCAN, R.string.tab_scan, R.drawable.ic_search),
     )
 
 /** The Diagnostics section: connect screen, or live data and trouble codes once connected. */
@@ -77,6 +82,7 @@ fun OcdApp(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val onEvent = viewModel::onEvent
     var showPortGuide by rememberSaveable { mutableStateOf(false) }
+    var showSavedScans by rememberSaveable { mutableStateOf(false) }
 
     val permissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -112,14 +118,7 @@ fun OcdApp(
     }
     ShareEffect(state.share, onHandled = { onEvent(MainEvent.ShareHandled) })
 
-    val messageText =
-        when (state.message) {
-            UserMessage.CODES_CLEARED -> stringResource(R.string.codes_cleared)
-            UserMessage.CLEAR_FAILED -> stringResource(R.string.clear_failed)
-            UserMessage.CLEAR_NOT_SUPPORTED -> stringResource(R.string.clear_not_supported)
-            UserMessage.SAVE_FAILED -> stringResource(R.string.log_save_failed)
-            null -> null
-        }
+    val messageText = state.message?.let { stringResource(it.text) }
     LaunchedEffect(messageText) {
         if (messageText != null) {
             snackbarHostState.showSnackbar(messageText)
@@ -139,6 +138,17 @@ fun OcdApp(
             }
         }
 
+        showSavedScans -> {
+            Scaffold(modifier = modifier, contentWindowInsets = SectionInsets) { padding ->
+                SavedScansScreen(
+                    state = state.scan,
+                    onEvent = { onEvent(MainEvent.Scan(it)) },
+                    onBack = { showSavedScans = false },
+                    modifier = Modifier.padding(padding),
+                )
+            }
+        }
+
         else -> {
             Scaffold(modifier = modifier, contentWindowInsets = SectionInsets) { padding ->
                 ConnectContent(
@@ -148,12 +158,28 @@ fun OcdApp(
                     onConnectWifi = connectWifi,
                     localNetworkDenied = localNetworkDenied,
                     onShowPortGuide = { showPortGuide = true },
+                    onShowSavedScans = { showSavedScans = true },
                     modifier = Modifier.padding(padding),
                 )
             }
         }
     }
 }
+
+@get:StringRes
+private val UserMessage.text: Int
+    get() =
+        when (this) {
+            UserMessage.CODES_CLEARED -> R.string.codes_cleared
+            UserMessage.CLEAR_FAILED -> R.string.clear_failed
+            UserMessage.CLEAR_NOT_SUPPORTED -> R.string.clear_not_supported
+            UserMessage.SAVE_FAILED -> R.string.log_save_failed
+            UserMessage.SCAN_SAVED -> R.string.scan_saved_message
+            UserMessage.SCAN_UNREADABLE -> R.string.scan_unreadable
+            UserMessage.EVAP_STARTED -> R.string.evap_started
+            UserMessage.EVAP_FAILED -> R.string.evap_failed
+            UserMessage.EVAP_NOT_SUPPORTED -> R.string.evap_not_supported
+        }
 
 @Composable
 private fun ConnectedScaffold(
@@ -183,6 +209,8 @@ private fun ConnectedScaffold(
                         )
                     }
                 }
+                // Visible on every tab: a scan makes live values update more slowly.
+                state.scan.progress?.let { ScanProgressBar(it) }
             }
         },
     ) { padding ->
@@ -190,8 +218,24 @@ private fun ConnectedScaffold(
         when (state.tab) {
             MainTab.LIVE -> LiveScreen(state, onEvent, contentModifier)
             MainTab.DTC -> DtcContent(state.dtc, state.showClearConfirm, onEvent, contentModifier)
+            MainTab.SCAN -> ScanTab(state, onEvent, contentModifier)
         }
     }
+}
+
+@Composable
+private fun ScanTab(
+    state: MainUiState,
+    onEvent: (MainEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    ScanContent(
+        state = state.scan,
+        isConnected = true,
+        onEvent = { onEvent(MainEvent.Scan(it)) },
+        modifier = modifier,
+        actuators = { EvapTestCard(state.showEvapConfirm, onEvent) },
+    )
 }
 
 /** Always-visible connection status, so the user knows the data is live. */

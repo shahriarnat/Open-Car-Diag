@@ -139,7 +139,7 @@ private fun LiveTile(
         ) {
             val secondary = if (abnormal) LocalContentColor.current else MaterialTheme.colorScheme.onSurfaceVariant
             Text(
-                stringResource(Labels.pid(item.key)),
+                pidLabel(item.key),
                 style = MaterialTheme.typography.labelLarge,
                 color = secondary,
             )

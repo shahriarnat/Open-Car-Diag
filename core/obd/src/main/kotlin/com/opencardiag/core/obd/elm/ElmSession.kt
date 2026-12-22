@@ -8,6 +8,15 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
+/** Something that sends one adapter command at a time and waits for its answer. */
+interface ElmCommands {
+    /** @param timeout null = the session's default. */
+    suspend fun send(
+        command: String,
+        timeout: Duration? = null,
+    ): ElmResponse
+}
+
 /**
  * Serialized command channel to an ELM327-compatible adapter.
  *
@@ -19,30 +28,51 @@ class ElmSession(
     private val defaultTimeout: Duration = DEFAULT_TIMEOUT,
     private val resyncTimeout: Duration = RESYNC_TIMEOUT,
     private val listener: ElmTrafficListener? = null,
-) {
+) : ElmCommands {
     private val mutex = Mutex()
     private val buffer = StringBuilder()
 
-    /** The command that timed out: its late answer must not be taken for the next one. */
+    /** The command that timed out or whose caller was cancelled: its late answer must not be taken for the next one. */
     private var awaitingLateAnswer: String? = null
 
-    suspend fun send(
-        command: String,
-        timeout: Duration = defaultTimeout,
-    ): ElmResponse =
-        mutex.withLock {
-            awaitingLateAnswer?.let { resync(it) }
-            transport.write("$command\r".toByteArray(Charsets.US_ASCII))
-            listener?.onTraffic(ElmTraffic.Sent(command))
-            val raw = withTimeoutOrNull(timeout) { readUntilPrompt() }
-            if (raw == null) {
-                awaitingLateAnswer = command
-                listener?.onTraffic(ElmTraffic.TimedOut(command, buffer.toString()))
-                return@withLock ElmResponse.Timeout
-            }
-            listener?.onTraffic(ElmTraffic.Received(command, raw))
-            ElmResponseParser.parse(raw, command)
+    /** Sends without taking [mutex]; only handed out while it is held, by [exclusive]. */
+    private val locked =
+        object : ElmCommands {
+            override suspend fun send(
+                command: String,
+                timeout: Duration?,
+            ): ElmResponse = exchange(command, timeout ?: defaultTimeout)
         }
+
+    override suspend fun send(
+        command: String,
+        timeout: Duration?,
+    ): ElmResponse = mutex.withLock { locked.send(command, timeout) }
+
+    /**
+     * Runs several commands with nobody else's command in between, e.g. while a temporary header is set. Send only
+     * through the [ElmCommands] given to [block]; the session itself is locked until it returns.
+     */
+    suspend fun <T> exclusive(block: suspend (ElmCommands) -> T): T = mutex.withLock { block(locked) }
+
+    private suspend fun exchange(
+        command: String,
+        timeout: Duration,
+    ): ElmResponse {
+        awaitingLateAnswer?.let { resync(it) }
+        // Marked before writing: a caller cancelled while waiting must not leave its answer to the next command.
+        awaitingLateAnswer = command
+        transport.write("$command\r".toByteArray(Charsets.US_ASCII))
+        listener?.onTraffic(ElmTraffic.Sent(command))
+        val raw = withTimeoutOrNull(timeout) { readUntilPrompt() }
+        if (raw == null) {
+            listener?.onTraffic(ElmTraffic.TimedOut(command, buffer.toString()))
+            return ElmResponse.Timeout
+        }
+        awaitingLateAnswer = null
+        listener?.onTraffic(ElmTraffic.Received(command, raw))
+        return ElmResponseParser.parse(raw, command)
+    }
 
     /** Swallows the late answer (up to its prompt); if it never comes, starts from a clean buffer. */
     private suspend fun resync(lateCommand: String) {

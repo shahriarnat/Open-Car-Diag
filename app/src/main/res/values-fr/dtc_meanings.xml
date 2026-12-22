@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Words from which descriptions of generic (SAE J2012) codes are built: "part position: fault". Format: KEY|text,
+  where KEY is a name of DtcPart, DtcFault or DtcArea. Hand-written texts in dtc_descriptions.xml take precedence.
+-->
+<resources>
+    <string-array name="dtc_parts">
+        <item>AIR_FLOW_SENSOR|Débitmètre d’air (MAF)</item>
+        <item>MANIFOLD_PRESSURE_SENSOR|Capteur de pression d’admission (MAP)</item>
+        <item>INTAKE_TEMP_SENSOR|Capteur de température d’air</item>
+        <item>COOLANT_TEMP_SENSOR|Capteur de température de liquide</item>
+        <item>COOLANT_TEMP|Température de liquide</item>
+        <item>THERMOSTAT|Thermostat, température de liquide</item>
+        <item>THROTTLE_SENSOR|Capteur de position papillon</item>
+        <item>THROTTLE_MOTOR|Moteur de papillon</item>
+        <item>PEDAL_SENSOR|Capteur de pédale d’accélérateur</item>
+        <item>FUEL_TEMP_SENSOR|Capteur de température carburant</item>
+        <item>FUEL_RAIL_SENSOR|Capteur de pression de rampe</item>
+        <item>FUEL_RAIL_PRESSURE|Pression de rampe</item>
+        <item>OIL_TEMP_SENSOR|Capteur de température d’huile</item>
+        <item>OIL_PRESSURE_SENSOR|Capteur de pression d’huile</item>
+        <item>OXYGEN_SENSOR|Sonde lambda</item>
+        <item>OXYGEN_SENSOR_HEATER|Chauffage de sonde lambda</item>
+        <item>FUEL_MIXTURE|Mélange air-carburant</item>
+        <item>FUEL_MIXTURE_IDLE|Mélange au ralenti</item>
+        <item>FUEL_MIXTURE_REAR|Mélange après catalyseur</item>
+        <item>INJECTOR|Injecteur</item>
+        <item>FUEL_PUMP|Pompe à carburant</item>
+        <item>BOOST_PRESSURE|Pression de suralimentation</item>
+        <item>BOOST_SENSOR|Capteur de pression de turbo</item>
+        <item>ENGINE_SPEED|Régime moteur</item>
+        <item>CYLINDER|Cylindre</item>
+        <item>CYLINDERS|Plusieurs cylindres ou aléatoire</item>
+        <item>KNOCK_SENSOR|Capteur de cliquetis</item>
+        <item>CRANKSHAFT_SENSOR|Capteur de vilebrequin</item>
+        <item>CAMSHAFT_SENSOR|Capteur d’arbre à cames</item>
+        <item>CAMSHAFT_TIMING|Calage d’arbre à cames</item>
+        <item>VALVE_TIMING_ACTUATOR|Actionneur de calage variable</item>
+        <item>IGNITION_COIL|Bobine d’allumage</item>
+        <item>EGR|Système EGR</item>
+        <item>EGR_SENSOR|Capteur EGR</item>
+        <item>SECONDARY_AIR|Air secondaire</item>
+        <item>CATALYST|Catalyseur</item>
+        <item>EVAP_SYSTEM|Système de vapeurs (EVAP)</item>
+        <item>PURGE_VALVE|Électrovanne de purge canister</item>
+        <item>VENT_VALVE|Vanne d’évent canister</item>
+        <item>EVAP_PRESSURE_SENSOR|Capteur de pression EVAP</item>
+        <item>FUEL_LEVEL_SENSOR|Jauge à carburant</item>
+        <item>EXHAUST_PRESSURE_SENSOR|Capteur de pression d’échappement</item>
+        <item>COOLING_FAN|Ventilateur de refroidissement</item>
+        <item>SPEED_SENSOR|Capteur de vitesse véhicule</item>
+        <item>IDLE_SPEED|Régime de ralenti</item>
+        <item>AC_PRESSURE_SENSOR|Capteur de pression de clim</item>
+        <item>AC_RELAY|Relais de compresseur de clim</item>
+        <item>STEERING_PRESSURE_SENSOR|Capteur de pression de direction</item>
+        <item>SYSTEM_VOLTAGE|Tension du réseau</item>
+        <item>ECU|Calculateur moteur</item>
+        <item>SENSOR_SUPPLY|Alimentation des capteurs</item>
+        <item>ALTERNATOR|Alternateur</item>
+        <item>STARTER_RELAY|Relais de démarreur</item>
+        <item>MAIN_RELAY|Relais principal</item>
+        <item>WARNING_LIGHT|Voyant moteur</item>
+        <item>TRANSMISSION|Boîte de vitesses</item>
+        <item>GEAR_SELECTOR_SENSOR|Capteur de sélecteur</item>
+        <item>TRANSMISSION_TEMP_SENSOR|Capteur de température d’huile de boîte</item>
+        <item>INPUT_SPEED_SENSOR|Capteur de vitesse d’entrée de boîte</item>
+        <item>OUTPUT_SPEED_SENSOR|Capteur de vitesse de sortie de boîte</item>
+        <item>GEAR|Rapport</item>
+        <item>CONVERTER_CLUTCH|Embrayage de convertisseur</item>
+        <item>PRESSURE_SOLENOID|Électrovanne de pression</item>
+        <item>SHIFT_SOLENOID|Électrovanne de passage</item>
+        <item>DATA_BUS|Bus de données</item>
+        <item>ABS_UNIT|Calculateur ABS</item>
+        <item>STEERING_UNIT|Calculateur de direction</item>
+        <item>BODY_UNIT|Calculateur de carrosserie</item>
+        <item>AIRBAG_UNIT|Calculateur d’airbag</item>
+        <item>INSTRUMENT_CLUSTER|Combiné d’instruments</item>
+    </string-array>
+    <string-array name="dtc_faults">
+        <item>MALFUNCTION|dysfonctionnement</item>
+        <item>CIRCUIT|défaut de circuit</item>
+        <item>RANGE|valeur non plausible</item>
+        <item>LOW|signal trop bas</item>
+        <item>HIGH|signal trop élevé</item>
+        <item>INTERMITTENT|signal intermittent</item>
+        <item>NO_SIGNAL|aucun signal</item>
+        <item>SLOW|réponse lente</item>
+        <item>NO_ACTIVITY|aucune activité</item>
+        <item>LEAN|trop pauvre</item>
+        <item>RICH|trop riche</item>
+        <item>BALANCE|contribution inégale</item>
+        <item>MISFIRE|raté d’allumage</item>
+        <item>EFFICIENCY|efficacité insuffisante</item>
+        <item>FLOW_LOW|débit insuffisant</item>
+        <item>FLOW_HIGH|débit excessif</item>
+        <item>LEAK|fuite</item>
+        <item>TOO_LOW|trop bas</item>
+        <item>TOO_HIGH|trop élevé</item>
+        <item>ADVANCED|trop en avance</item>
+        <item>RETARDED|trop en retard</item>
+        <item>CORRELATION|signaux incohérents</item>
+        <item>STUCK_OFF|bloqué fermé</item>
+        <item>STUCK_ON|bloqué ouvert</item>
+        <item>WRONG_RATIO|rapport incorrect</item>
+        <item>INTERNAL|défaut interne</item>
+        <item>LOST|aucune communication</item>
+    </string-array>
+    <string-array name="dtc_areas">
+        <item>FUEL_AIR|carburant et air</item>
+        <item>IGNITION|allumage</item>
+        <item>EMISSIONS|dépollution</item>
+        <item>SPEED_IDLE|vitesse, ralenti et circuits électriques</item>
+        <item>COMPUTER|calculateur</item>
+        <item>TRANSMISSION|boîte de vitesses</item>
+        <item>HYBRID|système hybride</item>
+    </string-array>
+</resources>

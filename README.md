@@ -23,7 +23,7 @@ It is designed first for **Iranian cars** (Iran Khodro, SAIPA and others), with 
 The app runs **entirely offline**: no account, no server, no tracking.
 
 > [!IMPORTANT]
-> **Early development (v1.4.1).** The app has been tested against the built-in demo vehicle and a simulated Wi-Fi adapter on an emulator. It has **not** yet been tested with a real adapter in a real car. Traffic logs from real vehicles are very welcome; see [Contributing](#contributing).
+> **Early development (v1.5.0).** The app has been tested against the built-in demo vehicle and a simulated Wi-Fi adapter on an emulator. It has **not** yet been tested with a real adapter in a real car. Full scans and traffic logs from real vehicles are very welcome; see [Contributing](#contributing).
 
 ## Contents
 
@@ -43,9 +43,11 @@ The app runs **entirely offline**: no account, no server, no tracking.
 |---|---|
 | **Connection** | Bluetooth Classic (SPP) and **Wi-Fi** ELM327 adapters, plus a built-in **demo vehicle** to try the app without a car. The Wi-Fi socket is bound to the adapter's network, so the phone does not route around it. |
 | **Car picker** | Choose your car visually: brand logos, model photos and model year. For foreign brands the app explains how likely OBD-II support is for that year; for Iranian cars you choose the engine ECU (Bosch, Siemens, Sagem, Valeo, …), each marked with how reliable its catalog entry is. Choosing "not sure" lets the app detect everything automatically. |
-| **Live data** | A dashboard of the values the car reports: RPM, speed, coolant and intake temperature, voltage, load, throttle, fuel trims, MAF, O₂ sensor and more. **Values outside their normal range are highlighted in red** with an icon and a written warning, never by colour alone. Tap a tile for a live chart; choose which tiles appear and in what order. Only visible values are polled, which keeps slow K-Line links responsive. |
-| **Trouble codes** | Stored and pending DTCs with plain-language descriptions in Persian and English, the check-engine (MIL) status, VIN and **freeze frame** data. Clearing codes always requires explicit confirmation. |
+| **Live data** | A dashboard of the values the car reports: RPM, speed, coolant and intake temperature, voltage, load, throttle, fuel trims, MAF, O₂ sensor and more. About 80 further standard values (lambda, catalyst temperature, fuel-rail pressure, torque, …) can be switched on when the car offers them. **Values outside their normal range are highlighted in red** with an icon and a written warning, never by colour alone. Tap a tile for a live chart; choose which tiles appear and in what order. Only visible values are polled, which keeps slow K-Line links responsive. |
+| **Trouble codes** | Stored, pending and permanent DTCs with plain-language descriptions in every app language (more than 400 standard codes; the area of the car for the rest), the check-engine (MIL) status, VIN and **freeze frame** data. Clearing codes always requires explicit confirmation. |
 | **Inspection readiness** | Shows which emission monitors (catalyst, O₂ sensor, EVAP, EGR, …) are complete, so you know whether the car is ready for a technical inspection. |
+| **Full vehicle scan** | Reads everything the car is willing to tell and saves it to a JSON file: control units, all advertised sensors, codes, freeze frame, self-test results with their limits, how often each self-test ran, calibration IDs, and the manufacturer's own data blocks. Runs by itself once for each type of car (can be switched off); start it by hand for a second car of the same type. It sends **read requests only**, and the end of the VIN is hidden in the file. |
+| **EVAP leak test** | Asks the engine ECU to close the fuel-vapour system for a leak check, on cars that support it. Always asks for confirmation first. |
 | **PDF report** | A shareable report with the vehicle, protocol, VIN, MIL status, codes, readiness and freeze frame. |
 | **Raw adapter log** | Every command and answer with timings, shareable as a text file for bug reports. The VIN is masked and the adapter's name and address are never recorded. |
 
@@ -67,7 +69,7 @@ The app runs **entirely offline**: no account, no server, no tracking.
 
 ## Safety
 
-- The app is **read-only by default**. The only write action, clearing trouble codes, requires explicit confirmation.
+- The app is **read-only by default**. Only two actions make the car do something, clearing trouble codes and starting the EVAP leak test, and both require explicit confirmation. The full scan can never send either.
 - **Do not operate the app while driving.** Use it while parked, or let a passenger operate it.
 - Normal ranges and service intervals are general guidelines. Always follow your vehicle's owner's manual.
 
@@ -117,7 +119,7 @@ The app does not scan for nearby devices, does not use location, and never sends
 
 | Module | Contents |
 |---|---|
-| `core/obd` | Pure Kotlin/JVM: ELM327 session (serialised commands, timeouts, resynchronisation), OBD-II PID and DTC decoding, freeze frame, readiness, Iranian ECU catalog, demo vehicle, raw traffic log |
+| `core/obd` | Pure Kotlin/JVM: ELM327 session (serialised commands, timeouts, resynchronisation), OBD-II PID and DTC decoding, freeze frame, readiness, Iranian ECU catalog, self-test results, full vehicle scan and replay, demo vehicle, raw traffic log |
 | `app` | Android app built with Jetpack Compose and Material 3: diagnostics screens, car picker, PDF report, Bluetooth and Wi-Fi transports, service manager, reminders, settings |
 | `features/` | Research notes (in Persian) on diagnostic features, vehicles, ECUs and protocols used in Iranian cars |
 | `config/detekt` | Static analysis configuration |
@@ -132,7 +134,7 @@ Contributions are welcome. Please:
 - Add a regression test with every bug fix; protocol parsing is table-tested.
 - Follow the project conventions in [CLAUDE.md](CLAUDE.md).
 
-**Real-car logs are the most valuable contribution.** In the app, use **Share raw adapter log** after connecting to your car and attach the file to an [issue](https://github.com/shahriarnat/Open-Car-Diag/issues), together with the car model, year and adapter type. These logs are how each Iranian ECU's behaviour gets confirmed.
+**Scans of real cars are the most valuable contribution.** Connect to your car, run **Full scan**, tap **Share scan file** and attach the file to an [issue](https://github.com/shahriarnat/Open-Car-Diag/issues), together with the car model, year and adapter type. If the app can't connect at all, use **Share raw adapter log** instead. A scan can be replayed as if the car were present, so it goes straight into the tests; see [how scans are used](core/obd/src/test/resources/captures/README.md).
 
 ## Licence and credits
 

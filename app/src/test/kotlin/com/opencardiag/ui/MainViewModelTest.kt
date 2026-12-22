@@ -2,26 +2,18 @@ package com.opencardiag.ui
 
 import com.google.common.truth.Truth.assertThat
 import com.opencardiag.core.obd.elm.ElmProtocol
-import com.opencardiag.core.obd.log.TrafficLog
 import com.opencardiag.core.obd.obd.ReadinessMonitor
 import com.opencardiag.core.obd.transport.DemoVehicle
-import com.opencardiag.core.obd.transport.ObdTransport
 import com.opencardiag.core.obd.transport.ScriptedTransport
-import com.opencardiag.data.AdapterAvailability
-import com.opencardiag.data.AdapterInfo
 import com.opencardiag.data.ConnectionSource
 import com.opencardiag.data.DashboardLayout
-import com.opencardiag.data.DashboardSettings
-import com.opencardiag.data.LogStore
-import com.opencardiag.data.TransportFactory
+import com.opencardiag.data.ScanOptions
 import com.opencardiag.data.WifiEndpoint
-import com.opencardiag.report.DiagnosticReport
-import com.opencardiag.report.ReportStore
 import com.opencardiag.ui.car.CarChoice
 import com.opencardiag.ui.car.YearBand
+import com.opencardiag.ui.scan.ScanDependencies
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -33,58 +25,6 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import java.io.IOException
-
-private class FakeTransportFactory(
-    private val makeTransport: () -> ScriptedTransport = { DemoVehicle().transport() },
-) : TransportFactory {
-    val opened = mutableListOf<ScriptedTransport>()
-    var failOpen = false
-
-    override fun availability(): AdapterAvailability = AdapterAvailability.Ready(listOf(ADAPTER))
-
-    override suspend fun open(source: ConnectionSource): ObdTransport {
-        if (failOpen) throw IOException("socket failed")
-        return makeTransport().also { opened += it }
-    }
-
-    companion object {
-        val ADAPTER = AdapterInfo("00:1D:A5:68:98:8B", "OBDII")
-    }
-}
-
-private class FakeDashboardSettings(
-    initial: DashboardLayout = DashboardLayout(),
-) : DashboardSettings {
-    override val layout = MutableStateFlow(initial)
-
-    override suspend fun save(layout: DashboardLayout) {
-        this.layout.value = layout
-    }
-}
-
-private class FakeLogStore : LogStore {
-    var saved: String? = null
-    var failSave = false
-
-    override suspend fun save(
-        log: TrafficLog,
-        source: String,
-    ): String {
-        if (failSave) throw IOException("disk full")
-        saved = log.render(listOf("source $source"))
-        return "content://test/adapter-log.txt"
-    }
-}
-
-private class FakeReportStore : ReportStore {
-    val saved = mutableListOf<DiagnosticReport>()
-
-    override suspend fun save(report: DiagnosticReport): String {
-        saved += report
-        return "content://test/diagnostic-report.pdf"
-    }
-}
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainViewModelTest {
@@ -107,6 +47,7 @@ class MainViewModelTest {
         settings,
         logStore,
         reportStore,
+        ScanDependencies(FakeCaptureStore(), FakeScanSettings(ScanOptions(auto = false)), appVersion = "test"),
         backgroundScope,
         clock = { testScheduler.currentTime },
         wallClock = { REPORT_TIME },
@@ -164,6 +105,77 @@ class MainViewModelTest {
             assertThat(viewModel.uiState.value.tileChoices).contains(TileChoice("coolant_temp", visible = false))
             assertThat(settings.layout.value.hidden).containsExactly("coolant_temp")
             viewModel.stopPolling()
+        }
+
+    /** Two values of one wideband sensor come from a single request. */
+    @Test
+    fun `less common values are offered but polled only once switched on`() =
+        runTest(dispatcher) {
+            val demo = DemoVehicle()
+            val factory =
+                FakeTransportFactory {
+                    ScriptedTransport {
+                        when (it) {
+                            "0120" -> "41 20 10 00 00 00"
+                            "0124" -> "41 24 80 00 40 00"
+                            else -> demo.respond(it)
+                        }
+                    }
+                }
+            val viewModel = connectedDemo(factory)
+            val keys = listOf("lambda_b1s1", "o2wide_b1s1")
+            assertThat(viewModel.uiState.value.tileChoices)
+                .containsAtLeastElementsIn(keys.map { TileChoice(it, visible = false) })
+            assertThat(
+                viewModel.uiState.value.live
+                    .map { it.key },
+            ).containsNoneIn(keys)
+
+            keys.forEach { viewModel.onEvent(MainEvent.ToggleTile(it)) }
+            viewModel.onEvent(MainEvent.SetLiveActive(true))
+            runCurrent()
+
+            val live =
+                viewModel.uiState.value.live
+                    .associate { it.key to it.value }
+            assertThat(live).containsAtLeast("lambda_b1s1", 1.0, "o2wide_b1s1", 2.0)
+            assertThat(
+                factory.opened
+                    .single()
+                    .sentCommands
+                    .count { it == "0124" },
+            ).isEqualTo(1)
+            viewModel.stopPolling()
+        }
+
+    @Test
+    fun `permanent codes are read on CAN cars only`() =
+        runTest(dispatcher) {
+            val kLine = FakeTransportFactory()
+            connectedDemo(kLine).onEvent(MainEvent.SelectTab(MainTab.DTC))
+            advanceUntilIdle()
+            assertThat(kLine.opened.single().sentCommands).doesNotContain("0A")
+
+            val can =
+                FakeTransportFactory {
+                    ScriptedTransport {
+                        when {
+                            it == "ATDPN" -> "A6"
+                            it.startsWith("AT") -> "OK"
+                            it == "0100" -> "41 00 18 00 00 00"
+                            it == "03" -> "43 01 04 20"
+                            it == "0A" -> "4A 01 04 20"
+                            else -> "NO DATA"
+                        }
+                    }
+                }
+            val viewModel = connectedDemo(can)
+            viewModel.onEvent(MainEvent.SelectTab(MainTab.DTC))
+            advanceUntilIdle()
+            assertThat(
+                viewModel.uiState.value.dtc.permanent
+                    .map { it.value },
+            ).containsExactly("P0420")
         }
 
     @Test

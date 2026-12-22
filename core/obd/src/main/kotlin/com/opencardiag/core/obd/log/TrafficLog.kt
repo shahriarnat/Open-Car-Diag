@@ -1,5 +1,6 @@
 package com.opencardiag.core.obd.log
 
+import com.opencardiag.core.obd.capture.VinMask
 import com.opencardiag.core.obd.elm.ElmTraffic
 import com.opencardiag.core.obd.elm.ElmTrafficListener
 import com.opencardiag.core.obd.obd.ObdDecoder
@@ -109,8 +110,7 @@ class TrafficLog(
         const val DEFAULT_RING_CAPACITY = 2_000
         const val DEFAULT_PINNED_CAPACITY = 2_000
 
-        /** The VIN request; its answer is personal data. */
-        private const val VIN_COMMAND = "0902"
+        private val MAKER_SERVICES = setOf("1A", "21", "22")
 
         /** Mode 09 PID 02 answer header, without spaces. */
         private const val VIN_ANSWER = "4902"
@@ -129,9 +129,7 @@ class TrafficLog(
                 when {
                     // By command, and by content too: after a failed resync a late VIN answer can arrive under the
                     // next command. Masking a harmless line by mistake is fine.
-                    compact(
-                        command,
-                    ) == VIN_COMMAND || lines.any { VIN_ANSWER in compact(it) } -> listOf(maskedVin(lines))
+                    isVin(compact(command), lines) -> listOf(maskedVin(lines))
 
                     lines.isEmpty() -> listOf("(nothing)")
 
@@ -142,8 +140,18 @@ class TrafficLog(
 
         private fun compact(text: String) = text.replace(" ", "").uppercase()
 
+        private fun isVin(
+            command: String,
+            lines: List<String>,
+        ): Boolean =
+            command in VinMask.COMMANDS ||
+                lines.any { VIN_ANSWER in compact(it) } ||
+                // Manufacturer blocks may hold the VIN anywhere.
+                (command.take(2) in MAKER_SERVICES && VinMask.find(lines) != null)
+
         private fun maskedVin(lines: List<String>): String {
-            val wmi = ObdDecoder.decodeVin(ObdFrames.payloads(lines))?.take(WMI_LENGTH)
+            val vin = ObdDecoder.decodeVin(ObdFrames.payloads(lines)) ?: VinMask.find(lines)
+            val wmi = vin?.take(WMI_LENGTH)
             return if (wmi == null) "[VIN answer hidden]" else "[VIN hidden; WMI $wmi]"
         }
 

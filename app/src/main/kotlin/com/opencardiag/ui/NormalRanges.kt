@@ -33,6 +33,8 @@ object NormalRanges {
             // Fuel trims: short-term swings widely, a long-term trim beyond ±10 % points to a fault.
             "stft_b1" to NormalRange(min = -25.0, max = 25.0),
             "ltft_b1" to NormalRange(min = -10.0, max = 10.0),
+            "stft_b2" to NormalRange(min = -25.0, max = 25.0),
+            "ltft_b2" to NormalRange(min = -10.0, max = 10.0),
             "fuel_level" to NormalRange(min = 10.0),
         )
 

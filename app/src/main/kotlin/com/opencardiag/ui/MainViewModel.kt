@@ -22,12 +22,18 @@ import com.opencardiag.data.TransportFactory
 import com.opencardiag.data.adapterName
 import com.opencardiag.report.ReportStore
 import com.opencardiag.report.reportOrThrow
+import com.opencardiag.ui.scan.ScanController
+import com.opencardiag.ui.scan.ScanDependencies
+import com.opencardiag.ui.scan.ScanHost
+import com.opencardiag.ui.scan.ScanTarget
+import com.opencardiag.ui.scan.ScanUiState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -45,6 +51,7 @@ class MainViewModel(
     private val dashboardSettings: DashboardSettings,
     private val logStore: LogStore,
     private val reportStore: ReportStore,
+    scanDependencies: ScanDependencies,
     private val externalScope: CoroutineScope,
     private val clock: () -> Long,
     private val wallClock: () -> Long = System::currentTimeMillis,
@@ -73,6 +80,26 @@ class MainViewModel(
     /** Raw traffic of the latest connection attempt. Kept after a failure or disconnect; replaced on connect. */
     private var log = TrafficLog(clock)
 
+    private val scan =
+        ScanController(
+            viewModelScope,
+            scanDependencies,
+            object : ScanHost {
+                override fun updateScan(change: (ScanUiState) -> ScanUiState) =
+                    state.update { it.copy(scan = change(it.scan)) }
+
+                override fun showMessage(message: UserMessage) = state.update { it.copy(message = message) }
+
+                override suspend fun awaitTurn() {
+                    state.first { !it.dtc.loading }
+                }
+
+                override fun shareCapture(uri: suspend () -> String) = share(MIME_JSON, uri)
+            },
+            clock,
+            wallClock,
+        )
+
     init {
         viewModelScope.launch {
             dashboardSettings.layout.collect {
@@ -96,13 +123,17 @@ class MainViewModel(
             MainEvent.CloseChart -> state.update { it.copy(chart = null) }
             MainEvent.OpenTileEditor -> state.update { it.copy(showTileEditor = true) }
             MainEvent.CloseTileEditor -> state.update { it.copy(showTileEditor = false) }
-            is MainEvent.ToggleTile -> saveLayout(layout.toggle(event.key))
+            is MainEvent.ToggleTile -> saveLayout(layout.toggle(event.key, OPTIONAL_KEYS))
             is MainEvent.MoveTile -> saveLayout(layout.move(event.key, event.up, supportedPids.map { it.key }))
             MainEvent.ResetTiles -> saveLayout(DashboardLayout())
             MainEvent.ReadDtcs -> readDtcs()
             MainEvent.RequestClear -> state.update { it.copy(showClearConfirm = client != null) }
-            MainEvent.ConfirmClear -> clearDtcs()
+            MainEvent.ConfirmClear -> runConfirmed(ConfirmedAction.CLEAR_CODES)
             MainEvent.DismissClear -> state.update { it.copy(showClearConfirm = false) }
+            MainEvent.RequestEvapTest -> state.update { it.copy(showEvapConfirm = client != null) }
+            MainEvent.ConfirmEvapTest -> runConfirmed(ConfirmedAction.EVAP_TEST)
+            MainEvent.DismissEvapTest -> state.update { it.copy(showEvapConfirm = false) }
+            is MainEvent.Scan -> scan.onEvent(event.event)
             MainEvent.MessageShown -> state.update { it.copy(message = null) }
             MainEvent.ShareLog -> share(MIME_TEXT) { logStore.save(log, sourceKind(lastSource)) }
             MainEvent.ShareReport -> share(MIME_PDF) { reportStore.save(state.value.reportOrThrow(wallClock())) }
@@ -173,7 +204,7 @@ class MainViewModel(
         voltageFromAdapter =
             Pids.MODULE_VOLTAGE.pid !in link.supportedPids && obd.readAdapterVoltage() is ObdResult.Success
         val available = if (voltageFromAdapter) link.supportedPids + Pids.MODULE_VOLTAGE.pid else link.supportedPids
-        supportedPids = DASHBOARD_PIDS.filter { it.pid in available }
+        supportedPids = (DASHBOARD_PIDS + OPTIONAL_PIDS).filter { it.pid in available }
         state.update {
             it.copy(
                 connection =
@@ -185,18 +216,20 @@ class MainViewModel(
             )
         }
         applyLayout()
+        scan.onConnected(ScanTarget(session, link, sourceKind(source), state.value.car, state.value.ecuProfileId))
     }
 
     /** Rebuilds the dashboard from [supportedPids] and [layout], keeping the values already read. */
     private fun applyLayout() {
         val byKey = supportedPids.associateBy { it.key }
         val available = supportedPids.map { it.key }
-        livePids = layout.visible(available).mapNotNull(byKey::get)
+        livePids = layout.visible(available, OPTIONAL_KEYS).mapNotNull(byKey::get)
         state.update { s ->
             val known = s.live.associateBy { it.key }
             s.copy(
                 live = livePids.map { known[it.key] ?: LiveItem(it.key, it.unit, null) },
-                tileChoices = layout.arrange(available).map { TileChoice(it, it !in layout.hidden) },
+                tileChoices =
+                    layout.arrange(available).map { TileChoice(it, layout.isVisible(it, OPTIONAL_KEYS)) },
             )
         }
         if (liveRequested) startLive()
@@ -229,10 +262,12 @@ class MainViewModel(
                     while (isActive) {
                         val chartKey = state.value.chart?.key
                         val cycle = livePids.filter { it.key == chartKey }.ifEmpty { livePids }
-                        for (pid in cycle) {
-                            val fromAdapter = voltageFromAdapter && pid == Pids.MODULE_VOLTAGE
-                            val result = if (fromAdapter) obd.readAdapterVoltage() else obd.readPidValue(pid)
-                            record(pid.key, (result as? ObdResult.Success)?.value)
+                        // One request per PID, even when its answer fills several tiles.
+                        for (tiles in cycle.groupBy { it.pid }.values) {
+                            val fromAdapter = voltageFromAdapter && tiles.first() == Pids.MODULE_VOLTAGE
+                            val result = obd.readTiles(tiles, fromAdapter)
+                            val values = (result as? ObdResult.Success)?.value.orEmpty()
+                            tiles.forEach { record(it.key, values[it.key]) }
                             // The adapter answers ATRV even when the car is gone: only ECU answers prove the link.
                             if (result is ObdResult.Success) {
                                 if (!fromAdapter) timeouts = 0
@@ -278,6 +313,9 @@ class MainViewModel(
                     return@launch
                 }
                 val pending = (obd.readDtcs(DtcKind.PENDING) as? ObdResult.Success)?.value.orEmpty()
+                // Permanent codes came with CAN; asking older cars only costs seconds.
+                val hasPermanent = obd.link?.protocol?.isCan == true
+                val permanent = if (hasPermanent) obd.readDtcs(DtcKind.PERMANENT) as? ObdResult.Success else null
                 val monitors = (obd.readMonitorStatus() as? ObdResult.Success)?.value
                 val vin = state.value.dtc.vin ?: (obd.readVin() as? ObdResult.Success)?.value
                 // Without codes there is no frame; skipping it saves several slow K-Line requests.
@@ -296,6 +334,7 @@ class MainViewModel(
                                 loaded = true,
                                 stored = stored.value,
                                 pending = pending - stored.value.toSet(),
+                                permanent = permanent?.value.orEmpty(),
                                 milOn = monitors?.milOn,
                                 readiness = monitors?.monitors.orEmpty(),
                                 diesel = monitors?.compressionIgnition == true,
@@ -310,19 +349,18 @@ class MainViewModel(
         }
     }
 
-    private fun clearDtcs() {
-        state.update { it.copy(showClearConfirm = false) }
+    /** The only two things this app makes a car do; both come from a confirmation dialog, never from a scan. */
+    private fun runConfirmed(action: ConfirmedAction) {
+        state.update { it.copy(showClearConfirm = false, showEvapConfirm = false) }
         val obd = client ?: return
         viewModelScope.launch {
             try {
-                val message =
-                    when (obd.clearDtcs()) {
-                        is ObdResult.Success -> UserMessage.CODES_CLEARED
-                        ObdResult.NotSupported -> UserMessage.CLEAR_NOT_SUPPORTED
-                        is ObdResult.Failure -> UserMessage.CLEAR_FAILED
-                    }
-                state.update { it.copy(message = message, dtc = it.dtc.copy(loaded = false)) }
-                readDtcs()
+                val message = obd.run(action)
+                state.update { it.copy(message = message) }
+                if (action == ConfirmedAction.CLEAR_CODES) {
+                    state.update { it.copy(dtc = it.dtc.copy(loaded = false)) }
+                    readDtcs()
+                }
             } catch (e: TransportClosedException) {
                 fail(ConnectFailure.LINK_LOST)
             }
@@ -384,6 +422,7 @@ class MainViewModel(
             it.copy(live = emptyList(), chart = null, tileChoices = emptyList(), showTileEditor = false)
         }
         open?.close()
+        scan.onDisconnected()
         liveJob?.cancel()
         liveJob = null
     }
@@ -398,6 +437,7 @@ class MainViewModel(
         const val LIVE_CYCLE_PAUSE_MS = 250L
         const val MIME_TEXT = "text/plain"
         const val MIME_PDF = "application/pdf"
+        const val MIME_JSON = "application/json"
         const val MAX_CONSECUTIVE_TIMEOUTS = 3
 
         /** Default dashboard order: most glanceable first. Only the PIDs the car reports are shown. */
@@ -422,8 +462,33 @@ class MainViewModel(
                 Pids.BAROMETRIC,
                 Pids.RUN_TIME,
             )
+
+        /** Everything else the app can decode: offered in the dashboard editor, but hidden until switched on. */
+        val OPTIONAL_PIDS: List<PidDefinition> = Pids.all - DASHBOARD_PIDS.toSet()
+        private val OPTIONAL_KEYS = OPTIONAL_PIDS.map { it.key }.toSet()
     }
 }
+
+private enum class ConfirmedAction { CLEAR_CODES, EVAP_TEST }
+
+private suspend fun ObdClient.run(action: ConfirmedAction): UserMessage =
+    when (action) {
+        ConfirmedAction.CLEAR_CODES -> {
+            when (clearDtcs()) {
+                is ObdResult.Success -> UserMessage.CODES_CLEARED
+                ObdResult.NotSupported -> UserMessage.CLEAR_NOT_SUPPORTED
+                is ObdResult.Failure -> UserMessage.CLEAR_FAILED
+            }
+        }
+
+        ConfirmedAction.EVAP_TEST -> {
+            when (startEvapLeakTest()) {
+                is ObdResult.Success -> UserMessage.EVAP_STARTED
+                ObdResult.NotSupported -> UserMessage.EVAP_NOT_SUPPORTED
+                is ObdResult.Failure -> UserMessage.EVAP_FAILED
+            }
+        }
+    }
 
 /** The kind of source only: the log never names the adapter or its address. */
 private fun sourceKind(
@@ -435,11 +500,20 @@ private fun sourceKind(
         else -> "demo"
     }
 
-private suspend fun ObdClient.readPidValue(pid: PidDefinition): ObdResult<Double> =
-    when (val result = readPid(pid)) {
-        is ObdResult.Success -> ObdResult.Success(result.value.value)
+/** Values by tile key. All [tiles] show parts of the same PID; [fromAdapter] is the voltage the adapter measures. */
+private suspend fun ObdClient.readTiles(
+    tiles: List<PidDefinition>,
+    fromAdapter: Boolean,
+): ObdResult<Map<String, Double>> {
+    if (fromAdapter) return readAdapterVoltage().map { volts -> tiles.associate { it.key to volts } }
+    return readPids(tiles).map { values -> values.associate { it.definition.key to it.value } }
+}
+
+private fun <T, R> ObdResult<T>.map(transform: (T) -> R): ObdResult<R> =
+    when (this) {
+        is ObdResult.Success -> ObdResult.Success(transform(value))
         ObdResult.NotSupported -> ObdResult.NotSupported
-        is ObdResult.Failure -> result
+        is ObdResult.Failure -> this
     }
 
 private fun linkKind(source: ConnectionSource): LinkKind =

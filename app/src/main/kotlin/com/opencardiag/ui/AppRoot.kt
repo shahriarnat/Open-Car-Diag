@@ -35,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.opencardiag.R
+import com.opencardiag.ui.scan.KeepScreenOn
 import com.opencardiag.ui.services.ServicesContent
 import com.opencardiag.ui.services.ServicesEvent
 import com.opencardiag.ui.services.ServicesMessage
@@ -47,6 +48,7 @@ import com.opencardiag.ui.settings.SettingsRoute
 import com.opencardiag.ui.settings.SettingsViewModel
 import com.opencardiag.ui.settings.notificationSettingsIntent
 import com.opencardiag.ui.settings.rememberReminderControl
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** From this width (landscape phones, tablets) the sections move to a side rail, leaving more height for data. */
@@ -77,6 +79,10 @@ fun AppRoot(
     val settings by settingsViewModel.uiState.collectAsStateWithLifecycle()
     val reminders = rememberReminderControl { settingsViewModel.onEvent(SettingsEvent.SetReminders(it)) }
     val context = LocalContext.current
+    // Here, not on the scan's own tab: an automatic scan starts while the live values are showing.
+    val isScanning by remember(mainViewModel) { mainViewModel.uiState.map { it.scan.isRunning } }
+        .collectAsStateWithLifecycle(initialValue = false)
+    KeepScreenOn(isScanning)
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val useRail = maxWidth >= RailMinWidth

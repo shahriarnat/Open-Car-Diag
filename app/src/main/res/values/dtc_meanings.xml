@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Words from which descriptions of generic (SAE J2012) codes are built: "part position: fault". Format: KEY|text,
+  where KEY is a name of DtcPart, DtcFault or DtcArea. Hand-written texts in dtc_descriptions.xml take precedence.
+-->
+<resources>
+    <string-array name="dtc_parts">
+        <item>AIR_FLOW_SENSOR|Air flow sensor (MAF)</item>
+        <item>MANIFOLD_PRESSURE_SENSOR|Manifold pressure sensor (MAP)</item>
+        <item>INTAKE_TEMP_SENSOR|Intake air temperature sensor</item>
+        <item>COOLANT_TEMP_SENSOR|Coolant temperature sensor</item>
+        <item>COOLANT_TEMP|Coolant temperature</item>
+        <item>THERMOSTAT|Coolant thermostat, temperature</item>
+        <item>THROTTLE_SENSOR|Throttle position sensor</item>
+        <item>THROTTLE_MOTOR|Throttle motor</item>
+        <item>PEDAL_SENSOR|Accelerator pedal sensor</item>
+        <item>FUEL_TEMP_SENSOR|Fuel temperature sensor</item>
+        <item>FUEL_RAIL_SENSOR|Fuel rail pressure sensor</item>
+        <item>FUEL_RAIL_PRESSURE|Fuel rail pressure</item>
+        <item>OIL_TEMP_SENSOR|Oil temperature sensor</item>
+        <item>OIL_PRESSURE_SENSOR|Oil pressure sensor</item>
+        <item>OXYGEN_SENSOR|Oxygen sensor</item>
+        <item>OXYGEN_SENSOR_HEATER|Oxygen sensor heater</item>
+        <item>FUEL_MIXTURE|Fuel mixture</item>
+        <item>FUEL_MIXTURE_IDLE|Fuel mixture at idle</item>
+        <item>FUEL_MIXTURE_REAR|Fuel mixture after the catalyst</item>
+        <item>INJECTOR|Injector</item>
+        <item>FUEL_PUMP|Fuel pump</item>
+        <item>BOOST_PRESSURE|Boost pressure</item>
+        <item>BOOST_SENSOR|Boost pressure sensor</item>
+        <item>ENGINE_SPEED|Engine speed</item>
+        <item>CYLINDER|Cylinder</item>
+        <item>CYLINDERS|Several or random cylinders</item>
+        <item>KNOCK_SENSOR|Knock sensor</item>
+        <item>CRANKSHAFT_SENSOR|Crankshaft position sensor</item>
+        <item>CAMSHAFT_SENSOR|Camshaft position sensor</item>
+        <item>CAMSHAFT_TIMING|Camshaft timing</item>
+        <item>VALVE_TIMING_ACTUATOR|Variable valve timing actuator</item>
+        <item>IGNITION_COIL|Ignition coil</item>
+        <item>EGR|EGR system</item>
+        <item>EGR_SENSOR|EGR sensor</item>
+        <item>SECONDARY_AIR|Secondary air system</item>
+        <item>CATALYST|Catalytic converter</item>
+        <item>EVAP_SYSTEM|Fuel vapour (EVAP) system</item>
+        <item>PURGE_VALVE|Canister purge valve</item>
+        <item>VENT_VALVE|Canister vent valve</item>
+        <item>EVAP_PRESSURE_SENSOR|EVAP pressure sensor</item>
+        <item>FUEL_LEVEL_SENSOR|Fuel level sensor</item>
+        <item>EXHAUST_PRESSURE_SENSOR|Exhaust pressure sensor</item>
+        <item>COOLING_FAN|Cooling fan</item>
+        <item>SPEED_SENSOR|Vehicle speed sensor</item>
+        <item>IDLE_SPEED|Idle speed</item>
+        <item>AC_PRESSURE_SENSOR|A/C pressure sensor</item>
+        <item>AC_RELAY|A/C clutch relay</item>
+        <item>STEERING_PRESSURE_SENSOR|Power steering pressure sensor</item>
+        <item>SYSTEM_VOLTAGE|System voltage</item>
+        <item>ECU|Engine control unit</item>
+        <item>SENSOR_SUPPLY|Sensor supply voltage</item>
+        <item>ALTERNATOR|Alternator</item>
+        <item>STARTER_RELAY|Starter relay</item>
+        <item>MAIN_RELAY|Main relay</item>
+        <item>WARNING_LIGHT|Engine warning light</item>
+        <item>TRANSMISSION|Transmission</item>
+        <item>GEAR_SELECTOR_SENSOR|Gear selector sensor</item>
+        <item>TRANSMISSION_TEMP_SENSOR|Transmission oil temperature sensor</item>
+        <item>INPUT_SPEED_SENSOR|Transmission input speed sensor</item>
+        <item>OUTPUT_SPEED_SENSOR|Transmission output speed sensor</item>
+        <item>GEAR|Gear</item>
+        <item>CONVERTER_CLUTCH|Torque converter clutch</item>
+        <item>PRESSURE_SOLENOID|Pressure control solenoid</item>
+        <item>SHIFT_SOLENOID|Shift solenoid</item>
+        <item>DATA_BUS|Data bus</item>
+        <item>ABS_UNIT|ABS control unit</item>
+        <item>STEERING_UNIT|Power steering control unit</item>
+        <item>BODY_UNIT|Body control unit</item>
+        <item>AIRBAG_UNIT|Airbag control unit</item>
+        <item>INSTRUMENT_CLUSTER|Instrument cluster</item>
+    </string-array>
+    <string-array name="dtc_faults">
+        <item>MALFUNCTION|malfunction</item>
+        <item>CIRCUIT|circuit fault</item>
+        <item>RANGE|implausible value</item>
+        <item>LOW|signal too low</item>
+        <item>HIGH|signal too high</item>
+        <item>INTERMITTENT|intermittent signal</item>
+        <item>NO_SIGNAL|no signal</item>
+        <item>SLOW|slow response</item>
+        <item>NO_ACTIVITY|no activity</item>
+        <item>LEAN|too lean</item>
+        <item>RICH|too rich</item>
+        <item>BALANCE|uneven contribution</item>
+        <item>MISFIRE|misfire</item>
+        <item>EFFICIENCY|efficiency too low</item>
+        <item>FLOW_LOW|insufficient flow</item>
+        <item>FLOW_HIGH|excessive flow</item>
+        <item>LEAK|leak</item>
+        <item>TOO_LOW|too low</item>
+        <item>TOO_HIGH|too high</item>
+        <item>ADVANCED|too far advanced</item>
+        <item>RETARDED|too far retarded</item>
+        <item>CORRELATION|signals don\'t match</item>
+        <item>STUCK_OFF|stuck off</item>
+        <item>STUCK_ON|stuck on</item>
+        <item>WRONG_RATIO|wrong gear ratio</item>
+        <item>INTERNAL|internal fault</item>
+        <item>LOST|no communication</item>
+    </string-array>
+    <string-array name="dtc_areas">
+        <item>FUEL_AIR|fuel and air</item>
+        <item>IGNITION|ignition</item>
+        <item>EMISSIONS|emissions</item>
+        <item>SPEED_IDLE|speed, idle and electrics</item>
+        <item>COMPUTER|control unit</item>
+        <item>TRANSMISSION|transmission</item>
+        <item>HYBRID|hybrid drive</item>
+    </string-array>
+</resources>

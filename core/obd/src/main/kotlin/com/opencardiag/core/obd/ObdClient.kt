@@ -14,6 +14,8 @@ import com.opencardiag.core.obd.obd.ObdFrames
 import com.opencardiag.core.obd.obd.PidDefinition
 import com.opencardiag.core.obd.obd.PidValue
 import com.opencardiag.core.obd.obd.Pids
+import com.opencardiag.core.obd.obd.SupportBitmap
+import com.opencardiag.core.obd.obd.u
 import com.opencardiag.core.obd.vehicle.ProtocolAttempt
 
 /** Outcome of an OBD request that may fail in a way the UI should explain. */
@@ -40,6 +42,12 @@ class ObdClient(private val session: ElmSession) {
         const val SUPPORTED_PIDS_STEP = 0x20
         const val LAST_SUPPORTED_PIDS_BASE = 0xC0
         const val MODE_04_RESPONSE = 0x44
+        const val EVAP_SERVICE = 0x08
+        const val MODE_08_RESPONSE = 0x48
+        const val EVAP_TEST_ID = 0x01
+
+        /** Mode 08 always carries five data bytes; the leak test needs none, so they are zero. */
+        const val EVAP_TEST_COMMAND = "08010000000000"
     }
 
     /**
@@ -105,6 +113,14 @@ class ObdClient(private val session: ElmSession) {
     suspend fun readPid(definition: PidDefinition): ObdResult<PidValue> =
         request(definition.requestCommand) { ObdDecoder.decodePid(definition, it) }
 
+    /** Several values carried by the answer to one PID, e.g. the voltage and the lambda of a wideband sensor. */
+    suspend fun readPids(definitions: List<PidDefinition>): ObdResult<List<PidValue>> {
+        require(definitions.distinctBy { it.pid }.size == 1) { "one request reads one PID" }
+        return request(definitions.first().requestCommand) { payloads ->
+            definitions.mapNotNull { ObdDecoder.decodePid(it, payloads) }.ifEmpty { null }
+        }
+    }
+
     /**
      * Battery voltage measured by the adapter itself on OBD pin 16 (`ATRV`). Works on every car, including ECUs
      * without PID 0x42, but the adapter answers even when the ECU is silent: it says nothing about the link.
@@ -145,9 +161,10 @@ class ObdClient(private val session: ElmSession) {
 
         val supported = readFreezeFrameSupport()
         val values =
-            Pids.all.filter { it.pid in supported }.mapNotNull { definition ->
-                (session.send(Pids.freezeFrameCommand(definition.pid)) as? ElmResponse.Ok)
-                    ?.let { ObdDecoder.decodeFreezeFramePid(definition, ObdFrames.payloads(it.lines)) }
+            Pids.all.filter { it.pid in supported }.groupBy { it.pid }.flatMap { (pid, definitions) ->
+                val answer = session.send(Pids.freezeFrameCommand(pid)) as? ElmResponse.Ok
+                val payloads = answer?.let { ObdFrames.payloads(it.lines) }.orEmpty()
+                definitions.mapNotNull { ObdDecoder.decodeFreezeFramePid(it, payloads) }
             }
         return ObdResult.Success(FreezeFrame(cause, values))
     }
@@ -210,6 +227,24 @@ class ObdClient(private val session: ElmSession) {
                 ObdResult.Failure(answer)
             }
         }
+
+    /**
+     * Mode 08 TID 01: asks the ECU to close the fuel-vapour (EVAP) system so it can be checked for leaks. The ECU
+     * decides when to open it again, normally at the next engine start.
+     *
+     * An actuation, not a read. Callers must get explicit user confirmation. Nothing is actuated when the ECU doesn't
+     * advertise the test.
+     */
+    suspend fun startEvapLeakTest(): ObdResult<Unit> {
+        val support = session.send("0800")
+        if (support == ElmResponse.Timeout) return ObdResult.Failure(support)
+        val lines = (support as? ElmResponse.Ok)?.lines.orEmpty()
+        val tests = SupportBitmap.decode(EVAP_SERVICE, 0x00, ObdFrames.payloads(lines))
+        if (EVAP_TEST_ID !in tests) return ObdResult.NotSupported
+        return request(EVAP_TEST_COMMAND) { payloads ->
+            Unit.takeIf { payloads.any { it.size >= 2 && it[0].u() == MODE_08_RESPONSE && it[1].u() == EVAP_TEST_ID } }
+        }
+    }
 
     private suspend fun <T> request(
         command: String,

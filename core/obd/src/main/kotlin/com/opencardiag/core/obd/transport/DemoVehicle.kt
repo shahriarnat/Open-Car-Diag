@@ -13,6 +13,7 @@ class DemoVehicle {
     private val reads = mutableMapOf<String, Int>()
     private var tick = 0
     private var codesCleared = false
+    private var headersOn = false
 
     fun respond(command: String): String {
         val cmd = command.uppercase().replace(" ", "")
@@ -26,13 +27,14 @@ class DemoVehicle {
             // Pin 16 as the adapter measures it: a charging system around 14.1 V.
             cmd == "ATRV" -> fmt("%.1fV", (141 + wobble(2)) / 10.0)
 
+            cmd == "ATH0" || cmd == "ATH1" -> "OK".also { headersOn = cmd == "ATH1" }
+
+            cmd in STATIC_ANSWERS -> STATIC_ANSWERS.getValue(cmd)
+
             cmd.startsWith("AT") -> "OK"
 
-            cmd == "0100" -> "41 00 BE 3E B8 11"
-
-            cmd == "0120" -> "41 20 80 00 00 01"
-
-            cmd == "0140" -> "41 40 40 00 00 00"
+            // Sent by the engine ECU (address 11) to the tester (F1).
+            cmd == "0100" -> if (headersOn) "86 F1 11 41 00 BE 3E B8 11 80" else "41 00 BE 3E B8 11"
 
             // Clearing codes also resets the non-continuous monitors; before that only EVAP is still incomplete.
             cmd == "0101" -> if (codesCleared) "41 01 00 07 E5 E5" else "41 01 82 07 E5 04"
@@ -60,6 +62,8 @@ class DemoVehicle {
 
             cmd == "0114" -> fmt("41 14 %02X 80", 90 + wobble(60))
 
+            cmd == "0115" -> fmt("41 15 %02X 80", 130 + wobble(6))
+
             cmd == "0142" -> fmt("41 42 37 %02X", 0x6E + wobble(10))
 
             cmd == "0902" -> DEMO_VIN_LINES.joinToString("\r")
@@ -71,6 +75,13 @@ class DemoVehicle {
             cmd == "07" -> "43 00 00 00 00 00 00".replaceFirst("43", "47")
 
             cmd == "04" -> "44".also { codesCleared = true }
+
+            cmd.startsWith("1A") -> "7F 1A 12"
+
+            // A made-up data block: engine speed, coolant temperature, battery voltage.
+            cmd == "2101" -> fmt("61 01 %04X %02X %02X", (820 + wobble(60)) * 4, 128 + wobble(2), 141 + wobble(2))
+
+            cmd.startsWith("21") -> "7F 21 12"
 
             else -> "NO DATA"
         }
@@ -112,6 +123,52 @@ class DemoVehicle {
 
     private companion object {
         const val WAVE_STEP = 0.1
+
+        /** Answers that never change. K-Line style: long mode 09 answers are split into numbered lines. */
+        val STATIC_ANSWERS =
+            mapOf(
+                "ATI" to "ELM327 v1.5",
+                "ATDP" to "AUTO, ISO 14230-4 (KWP FAST)",
+                "STI" to "?",
+                "0103" to "41 03 02 00",
+                // Two oxygen sensors: bank 1, before and after the catalyst.
+                "0113" to "41 13 03",
+                "011C" to "41 1C 06",
+                "0120" to "41 20 80 00 00 01",
+                "0121" to "41 21 00 2F",
+                "0140" to "41 40 C0 00 80 00",
+                "0141" to "41 41 00 07 E5 04",
+                "0151" to "41 51 01",
+                // Oxygen sensor tests: both sensors, then response times and voltages.
+                "050001" to "45 00 01 0F 00 00 00",
+                "050501" to "45 05 01 0F 00 1E",
+                "050601" to "45 06 01 11 00 1E",
+                "050701" to "45 07 01 14 00 28",
+                "050801" to "45 08 01 A0 78 FF",
+                "050002" to "45 00 02 03 00 00 00",
+                "050702" to "45 07 02 12 00 28",
+                "050802" to "45 08 02 5A 78 FF",
+                "0600" to "46 00 FF C0 00 00 00",
+                "0601" to "46 01 81 00 3C 00 14",
+                "0602" to "46 02 02 00 12 00 30",
+                "0800" to "48 00 FF 80 00 00 00",
+                "08010000000000" to "48 01 00 00 00 00 00",
+                "0900" to "49 00 01 FF C0 00 00",
+                "0904" to "49 04 01 44 45 4D 4F\r49 04 02 2D 43 41 4C\r49 04 03 2D 31 30 30\r49 04 04 00 00 00 00",
+                "0906" to "49 06 01 1A 2B 3C 4D",
+                "0908" to
+                    listOf("00 78 01 5E", "00 50 00 6E", "00 00 00 00", "00 5F 00 6E", "00 00 00 00")
+                        .plus(listOf("00 00 00 00", "00 00 00 00", "00 0C 00 3C"))
+                        .mapIndexed { i, data -> fmt("49 08 %02X %s", i + 1, data) }
+                        .joinToString("\r"),
+                "090A" to
+                    listOf("45 43 4D 00", "2D 45 6E 67", "69 6E 65 43", "6F 6E 74 72", "6F 6C 00 00")
+                        .mapIndexed { i, data -> fmt("49 0A %02X %s", i + 1, data) }
+                        .joinToString("\r"),
+                "1A80" to "5A 80 44 45 4D 4F 20 45 43 55",
+                "1A90" to "5A 90 4E 41 41 39 39 39 39 39 39 39 39 39 39 39 39 39 39",
+                "1800FF00" to "58 01 01 33 E0",
+            )
 
         /** K-Line style VIN answer for the obviously fake VIN `NAA99999999999999`. */
         val DEMO_VIN_LINES =

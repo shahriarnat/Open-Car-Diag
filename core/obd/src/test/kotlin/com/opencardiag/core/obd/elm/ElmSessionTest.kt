@@ -2,6 +2,7 @@ package com.opencardiag.core.obd.elm
 
 import com.google.common.truth.Truth.assertThat
 import com.opencardiag.core.obd.transport.ObdTransport
+import com.opencardiag.core.obd.transport.ScriptedTransport
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -57,6 +58,46 @@ class ElmSessionTest {
             assertThat(session.send("010C")).isEqualTo(ElmResponse.Timeout)
             assertThat(session.send("010D")).isEqualTo(ElmResponse.Ok(listOf("41 0D 3C")))
             assertThat(session.send("010D")).isEqualTo(ElmResponse.Ok(listOf("41 0D 3C")))
+        }
+
+    /** Regression: leaving the live screen mid-request made the trouble-code screen read a sensor's answer. */
+    @Test
+    fun `answer to a cancelled command is not taken for the next command`() =
+        runTest {
+            val transport =
+                DelayedTransport(
+                    backgroundScope,
+                    mapOf(
+                        "010C" to (1.seconds to "41 0C 1A F8"),
+                        "03" to (0.seconds to "43 01 33 00 00 00 00"),
+                    ),
+                )
+            val session = ElmSession(transport, defaultTimeout = 2.seconds)
+
+            val live = launch { session.send("010C") }
+            delay(0.5.seconds)
+            live.cancel()
+
+            assertThat(session.send("03")).isEqualTo(ElmResponse.Ok(listOf("43 01 33 00 00 00 00")))
+        }
+
+    @Test
+    fun `nobody else's command gets in between an exclusive batch`() =
+        runTest {
+            val transport = ScriptedTransport { "OK" }
+            val session = ElmSession(transport)
+
+            launch {
+                session.exclusive { adapter ->
+                    adapter.send("ATH1")
+                    delay(1.seconds)
+                    adapter.send("ATH0")
+                }
+            }
+            delay(0.5.seconds)
+            session.send("010C")
+
+            assertThat(transport.sentCommands).containsExactly("ATH1", "ATH0", "010C").inOrder()
         }
 
     @Test

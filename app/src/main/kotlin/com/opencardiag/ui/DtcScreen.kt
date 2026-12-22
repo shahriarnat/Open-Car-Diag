@@ -25,13 +25,11 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -50,8 +48,7 @@ fun DtcContent(
     onEvent: (MainEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val descriptionItems = stringArrayResource(R.array.dtc_descriptions)
-    val descriptions = remember(descriptionItems) { Labels.parseDtcDescriptions(descriptionItems) }
+    val texts = rememberDtcTexts()
 
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -101,11 +98,11 @@ fun DtcContent(
                     StatusCard(milOn = dtc.milOn, hasCodes = dtc.stored.isNotEmpty())
                     VinRow(dtc.vin)
                     ReadinessCard(dtc.readiness, dtc.diesel)
-                    CodeSection(stringResource(R.string.stored_codes), dtc.stored, descriptions)
+                    CodeSection(stringResource(R.string.stored_codes), dtc.stored, texts)
                     if (dtc.stored.isEmpty()) Text(stringResource(R.string.no_stored_codes))
-                    if (dtc.pending.isNotEmpty()) {
-                        CodeSection(stringResource(R.string.pending_codes), dtc.pending, descriptions)
-                    }
+                    CodeSection(stringResource(R.string.pending_codes), dtc.pending, texts)
+                    val permanentHint = stringResource(R.string.permanent_hint)
+                    CodeSection(stringResource(R.string.permanent_codes), dtc.permanent, texts, hint = permanentHint)
                     dtc.freezeFrame?.let { FreezeFrameCard(it) }
                 }
             }
@@ -188,20 +185,28 @@ private fun VinRow(
 private fun CodeSection(
     title: String,
     codes: List<DtcCode>,
-    descriptions: Map<String, String>,
+    texts: DtcTexts,
     modifier: Modifier = Modifier,
+    hint: String? = null,
 ) {
     if (codes.isEmpty()) return
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         Text(title, style = MaterialTheme.typography.titleMedium)
-        codes.forEach { code -> CodeCard(code, descriptions[code.value]) }
+        if (hint != null) {
+            Text(
+                hint,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        codes.forEach { code -> CodeCard(code, texts.describe(code)) }
     }
 }
 
 @Composable
 private fun CodeCard(
     code: DtcCode,
-    description: String?,
+    description: String,
     modifier: Modifier = Modifier,
 ) {
     OutlinedCard(modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
@@ -217,14 +222,7 @@ private fun CodeCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            val text =
-                description
-                    ?: if (code.isManufacturerSpecific) {
-                        stringResource(R.string.dtc_manufacturer_specific)
-                    } else {
-                        stringResource(R.string.dtc_unknown_description)
-                    }
-            Text(text, style = MaterialTheme.typography.bodyMedium)
+            Text(description, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -326,7 +324,7 @@ private fun FreezeFrameCard(
                     horizontalArrangement = Arrangement.spacedBy(Spacing.md),
                 ) {
                     Text(
-                        stringResource(Labels.pid(item.key)),
+                        pidLabel(item.key),
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.bodyMedium,
                     )

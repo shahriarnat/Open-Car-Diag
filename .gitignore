@@ -4,8 +4,8 @@
 build/
 local.properties
 
-# Android
-captures/
+# Android (only the profiler's folder in the root: vehicle scans used by the tests are tracked)
+/captures/
 .externalNativeBuild/
 .cxx/
 *.apk
