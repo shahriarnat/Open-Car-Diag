@@ -135,6 +135,7 @@ object Labels {
             "siemens_cr3" -> R.string.ecu_vehicles_siemens_cr3
             "bosch_me744" -> R.string.ecu_vehicles_bosch_me744
             "bosch_me749" -> R.string.ecu_vehicles_bosch_me749
+            "bosch_me749_dena" -> R.string.ecu_vehicles_bosch_me749_dena
             "siemens_c1x_ef7" -> R.string.ecu_vehicles_siemens_c1x_ef7
             "sagem_s2000" -> R.string.ecu_vehicles_sagem_s2000
             "sagem_sl96" -> R.string.ecu_vehicles_sagem_sl96

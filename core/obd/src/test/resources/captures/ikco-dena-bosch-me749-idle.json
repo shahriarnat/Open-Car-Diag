@@ -1,0 +1,851 @@
+{
+    "info": {
+        "app": "1.5.0",
+        "createdAt": "2026-12-23T10:41:11.699Z",
+        "source": "wifi"
+    },
+    "protocol": "ISO_14230_4_KWP_FAST",
+    "ecus": [
+        {
+            "id": "11",
+            "requestHeader": "8111F1"
+        }
+    ],
+    "complete": true,
+    "exchanges": [
+        {
+            "step": "ADAPTER",
+            "command": "ATI",
+            "status": "OK",
+            "lines": [
+                "ELM327 V1.5"
+            ],
+            "ms": 550
+        },
+        {
+            "step": "ADAPTER",
+            "command": "AT@1",
+            "status": "OK",
+            "lines": [
+                "OBDII TO RS232 INTERPRETER"
+            ],
+            "ms": 406
+        },
+        {
+            "step": "ADAPTER",
+            "command": "STI",
+            "status": "UNKNOWN_COMMAND",
+            "ms": 401
+        },
+        {
+            "step": "ADAPTER",
+            "command": "ATDP",
+            "status": "OK",
+            "lines": [
+                "AUTO, ISO 14230-4 (KWP FAST)"
+            ],
+            "ms": 88
+        },
+        {
+            "step": "ADAPTER",
+            "command": "ATDPN",
+            "status": "OK",
+            "lines": [
+                "A5"
+            ],
+            "ms": 349
+        },
+        {
+            "step": "ADAPTER",
+            "command": "ATRV",
+            "status": "OK",
+            "lines": [
+                "14.2V"
+            ],
+            "ms": 420
+        },
+        {
+            "step": "ECUS",
+            "command": "0100",
+            "status": "OK",
+            "lines": [
+                "86 F1 11 41 00 BE 3E A0 11 76"
+            ],
+            "ms": 371
+        },
+        {
+            "step": "LIVE",
+            "command": "0100",
+            "status": "OK",
+            "lines": [
+                "41 00 BE 3E A0 11"
+            ],
+            "ms": 679
+        },
+        {
+            "step": "LIVE",
+            "command": "0120",
+            "status": "OK",
+            "lines": [
+                "41 20 80 00 10 01"
+            ],
+            "ms": 723
+        },
+        {
+            "step": "LIVE",
+            "command": "0140",
+            "status": "OK",
+            "lines": [
+                "41 40 00 00 04 00"
+            ],
+            "ms": 607
+        },
+        {
+            "step": "LIVE",
+            "command": "0101",
+            "status": "OK",
+            "lines": [
+                "41 01 00 07 61 00"
+            ],
+            "ms": 528
+        },
+        {
+            "step": "LIVE",
+            "command": "0103",
+            "status": "OK",
+            "lines": [
+                "41 03 02 00"
+            ],
+            "ms": 748
+        },
+        {
+            "step": "LIVE",
+            "command": "0104",
+            "status": "OK",
+            "lines": [
+                "41 04 36"
+            ],
+            "ms": 533
+        },
+        {
+            "step": "LIVE",
+            "command": "0105",
+            "status": "OK",
+            "lines": [
+                "41 05 4D"
+            ],
+            "ms": 515
+        },
+        {
+            "step": "LIVE",
+            "command": "0106",
+            "status": "OK",
+            "lines": [
+                "41 06 88"
+            ],
+            "ms": 311
+        },
+        {
+            "step": "LIVE",
+            "command": "0107",
+            "status": "OK",
+            "lines": [
+                "41 07 83"
+            ],
+            "ms": 535
+        },
+        {
+            "step": "LIVE",
+            "command": "010B",
+            "status": "OK",
+            "lines": [
+                "41 0B 1F"
+            ],
+            "ms": 539
+        },
+        {
+            "step": "LIVE",
+            "command": "010C",
+            "status": "OK",
+            "lines": [
+                "41 0C 0D 22"
+            ],
+            "ms": 520
+        },
+        {
+            "step": "LIVE",
+            "command": "010D",
+            "status": "OK",
+            "lines": [
+                "41 0D 00"
+            ],
+            "ms": 479
+        },
+        {
+            "step": "LIVE",
+            "command": "010E",
+            "status": "OK",
+            "lines": [
+                "41 0E 90"
+            ],
+            "ms": 477
+        },
+        {
+            "step": "LIVE",
+            "command": "010F",
+            "status": "OK",
+            "lines": [
+                "41 0F 35"
+            ],
+            "ms": 487
+        },
+        {
+            "step": "LIVE",
+            "command": "0111",
+            "status": "OK",
+            "lines": [
+                "41 11 21"
+            ],
+            "ms": 469
+        },
+        {
+            "step": "LIVE",
+            "command": "0113",
+            "status": "OK",
+            "lines": [
+                "41 13 03"
+            ],
+            "ms": 239
+        },
+        {
+            "step": "LIVE",
+            "command": "011C",
+            "status": "OK",
+            "lines": [
+                "41 1C 06"
+            ],
+            "ms": 490
+        },
+        {
+            "step": "LIVE",
+            "command": "0121",
+            "status": "OK",
+            "lines": [
+                "41 21 00 00"
+            ],
+            "ms": 463
+        },
+        {
+            "step": "LIVE",
+            "command": "0134",
+            "status": "OK",
+            "lines": [
+                "41 34 7F 50 7F FB"
+            ],
+            "ms": 474
+        },
+        {
+            "step": "LIVE",
+            "command": "0156",
+            "status": "OK",
+            "lines": [
+                "41 56 7F"
+            ],
+            "ms": 301
+        },
+        {
+            "step": "INFO",
+            "command": "0900",
+            "status": "OK",
+            "lines": [
+                "49 00 01 F0 C0 00 00"
+            ],
+            "ms": 494
+        },
+        {
+            "step": "INFO",
+            "command": "0902",
+            "status": "OK",
+            "lines": [
+                "49 02 01 2A 2A 2A 2A",
+                "49 02 02 2A 2A 2A 2A",
+                "49 02 03 2A 2A 2A 2A",
+                "49 02 04 2A 2A 2A 2A",
+                "49 02 05 2A 2A 2A 2A"
+            ],
+            "ms": 640
+        },
+        {
+            "step": "INFO",
+            "command": "0904",
+            "status": "OK",
+            "lines": [
+                "49 04 01 4D 45 37 34",
+                "49 04 02 39 53 36 44",
+                "49 04 03 45 55 34 2D",
+                "49 04 04 53 50 44 00"
+            ],
+            "ms": 611
+        },
+        {
+            "step": "INFO",
+            "command": "090A",
+            "status": "OK",
+            "lines": [
+                "49 0A 01 45 43 4D 00",
+                "49 0A 02 2D 45 6E 67",
+                "49 0A 03 69 6E 65 43",
+                "49 0A 04 6F 6E 74 72",
+                "49 0A 05 6F 6C 00 00"
+            ],
+            "ms": 643
+        },
+        {
+            "step": "CODES",
+            "command": "03",
+            "status": "OK",
+            "lines": [
+                "43 00 00 00 00 00 00"
+            ],
+            "ms": 473
+        },
+        {
+            "step": "CODES",
+            "command": "07",
+            "status": "OK",
+            "lines": [
+                "47 04 20 00 00 00 00"
+            ],
+            "ms": 476
+        },
+        {
+            "step": "CODES",
+            "command": "0A",
+            "status": "NO_DATA",
+            "ms": 848
+        },
+        {
+            "step": "FREEZE_FRAME",
+            "command": "020200",
+            "status": "OK",
+            "lines": [
+                "42 02 00 00 00"
+            ],
+            "ms": 492
+        },
+        {
+            "step": "MONITORS",
+            "command": "050001",
+            "status": "NO_DATA",
+            "ms": 584
+        },
+        {
+            "step": "MONITORS",
+            "command": "050002",
+            "status": "NO_DATA",
+            "ms": 860
+        },
+        {
+            "step": "MONITORS",
+            "command": "0600",
+            "status": "OK",
+            "lines": [
+                "46 00 FF C0 00 00 01"
+            ],
+            "ms": 282
+        },
+        {
+            "step": "MONITORS",
+            "command": "0620",
+            "status": "OK",
+            "lines": [
+                "46 20 FF 80 00 00 01"
+            ],
+            "ms": 477
+        },
+        {
+            "step": "MONITORS",
+            "command": "0640",
+            "status": "OK",
+            "lines": [
+                "46 40 FF C0 00 00 01"
+            ],
+            "ms": 492
+        },
+        {
+            "step": "MONITORS",
+            "command": "0660",
+            "status": "OK",
+            "lines": [
+                "46 60 FF 00 00 00 01"
+            ],
+            "ms": 499
+        },
+        {
+            "step": "MONITORS",
+            "command": "0680",
+            "status": "OK",
+            "lines": [
+                "46 80 FF 00 00 00 01"
+            ],
+            "ms": 492
+        },
+        {
+            "step": "MONITORS",
+            "command": "06A0",
+            "status": "OK",
+            "lines": [
+                "46 A0 FF 80 00 00 00"
+            ],
+            "ms": 479
+        },
+        {
+            "step": "MONITORS",
+            "command": "0601",
+            "status": "OK",
+            "lines": [
+                "46 01 95 0C C5 04 CD",
+                "46 01 33 7F E4 88 52",
+                "46 01 9D 7F E4 77 AE"
+            ],
+            "ms": 555
+        },
+        {
+            "step": "MONITORS",
+            "command": "0602",
+            "status": "OK",
+            "lines": [
+                "46 02 3D 01 65 01 67",
+                "46 02 A7 01 69 01 67",
+                "46 02 00 00 00 00 00"
+            ],
+            "ms": 553
+        },
+        {
+            "step": "MONITORS",
+            "command": "0621",
+            "status": "OK",
+            "lines": [
+                "46 21 85 0A F4 10 00"
+            ],
+            "ms": 470
+        },
+        {
+            "step": "MONITORS",
+            "command": "0641",
+            "status": "OK",
+            "lines": [
+                "46 41 8D AA 8F 9F B1"
+            ],
+            "ms": 480
+        },
+        {
+            "step": "MONITORS",
+            "command": "0642",
+            "status": "OK",
+            "lines": [
+                "46 42 11 04 E9 4E 20"
+            ],
+            "ms": 477
+        },
+        {
+            "step": "MONITORS",
+            "command": "06A1",
+            "status": "OK",
+            "lines": [
+                "46 A1 00 00 00 FF FF"
+            ],
+            "ms": 272
+        },
+        {
+            "step": "MAKER_ID",
+            "command": "1A80",
+            "status": "OK",
+            "lines": [
+                "7F 1A 11"
+            ],
+            "ms": 234,
+            "header": "8111F1"
+        },
+        {
+            "step": "MAKER_ID",
+            "command": "1800FF00",
+            "status": "OK",
+            "lines": [
+                "7F 18 11"
+            ],
+            "ms": 253,
+            "header": "8111F1"
+        },
+        {
+            "step": "MAKER_DATA",
+            "command": "2100",
+            "status": "OK",
+            "lines": [
+                "7F 21 11"
+            ],
+            "ms": 237,
+            "header": "8111F1"
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0104",
+            "status": "OK",
+            "lines": [
+                "41 04 36"
+            ],
+            "ms": 475
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0105",
+            "status": "OK",
+            "lines": [
+                "41 05 4F"
+            ],
+            "ms": 479
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010B",
+            "status": "OK",
+            "lines": [
+                "41 0B 1F"
+            ],
+            "ms": 481
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010C",
+            "status": "OK",
+            "lines": [
+                "41 0C 0D 36"
+            ],
+            "ms": 488
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010D",
+            "status": "OK",
+            "lines": [
+                "41 0D 00"
+            ],
+            "ms": 244
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010E",
+            "status": "OK",
+            "lines": [
+                "41 0E 8F"
+            ],
+            "ms": 233
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010F",
+            "status": "OK",
+            "lines": [
+                "41 0F 35"
+            ],
+            "ms": 231
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0111",
+            "status": "OK",
+            "lines": [
+                "41 11 21"
+            ],
+            "ms": 242
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0104",
+            "status": "OK",
+            "lines": [
+                "41 04 36"
+            ],
+            "ms": 234
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0105",
+            "status": "OK",
+            "lines": [
+                "41 05 4F"
+            ],
+            "ms": 245
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010B",
+            "status": "OK",
+            "lines": [
+                "41 0B 1F"
+            ],
+            "ms": 236
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010C",
+            "status": "OK",
+            "lines": [
+                "41 0C 0D 2C"
+            ],
+            "ms": 243
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010D",
+            "status": "OK",
+            "lines": [
+                "41 0D 00"
+            ],
+            "ms": 236
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010E",
+            "status": "OK",
+            "lines": [
+                "41 0E 8F"
+            ],
+            "ms": 250
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010F",
+            "status": "OK",
+            "lines": [
+                "41 0F 35"
+            ],
+            "ms": 236
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0111",
+            "status": "OK",
+            "lines": [
+                "41 11 21"
+            ],
+            "ms": 241
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0104",
+            "status": "OK",
+            "lines": [
+                "41 04 36"
+            ],
+            "ms": 234
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0105",
+            "status": "OK",
+            "lines": [
+                "41 05 4F"
+            ],
+            "ms": 241
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010B",
+            "status": "OK",
+            "lines": [
+                "41 0B 1F"
+            ],
+            "ms": 242
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010C",
+            "status": "OK",
+            "lines": [
+                "41 0C 0D 0E"
+            ],
+            "ms": 249
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010D",
+            "status": "OK",
+            "lines": [
+                "41 0D 00"
+            ],
+            "ms": 235
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010E",
+            "status": "OK",
+            "lines": [
+                "41 0E 8D"
+            ],
+            "ms": 240
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010F",
+            "status": "OK",
+            "lines": [
+                "41 0F 35"
+            ],
+            "ms": 237
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0111",
+            "status": "OK",
+            "lines": [
+                "41 11 21"
+            ],
+            "ms": 241
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0104",
+            "status": "OK",
+            "lines": [
+                "41 04 36"
+            ],
+            "ms": 239
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0105",
+            "status": "OK",
+            "lines": [
+                "41 05 4F"
+            ],
+            "ms": 247
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010B",
+            "status": "OK",
+            "lines": [
+                "41 0B 1F"
+            ],
+            "ms": 258
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010C",
+            "status": "OK",
+            "lines": [
+                "41 0C 0C F1"
+            ],
+            "ms": 239
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010D",
+            "status": "OK",
+            "lines": [
+                "41 0D 00"
+            ],
+            "ms": 238
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010E",
+            "status": "OK",
+            "lines": [
+                "41 0E 90"
+            ],
+            "ms": 239
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010F",
+            "status": "OK",
+            "lines": [
+                "41 0F 35"
+            ],
+            "ms": 240
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0111",
+            "status": "OK",
+            "lines": [
+                "41 11 21"
+            ],
+            "ms": 238
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0104",
+            "status": "OK",
+            "lines": [
+                "41 04 36"
+            ],
+            "ms": 235
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0105",
+            "status": "OK",
+            "lines": [
+                "41 05 4F"
+            ],
+            "ms": 245
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010B",
+            "status": "OK",
+            "lines": [
+                "41 0B 1F"
+            ],
+            "ms": 245
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010C",
+            "status": "OK",
+            "lines": [
+                "41 0C 0D 3E"
+            ],
+            "ms": 240
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010D",
+            "status": "OK",
+            "lines": [
+                "41 0D 00"
+            ],
+            "ms": 238
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010E",
+            "status": "OK",
+            "lines": [
+                "41 0E 90"
+            ],
+            "ms": 239
+        },
+        {
+            "step": "SAMPLES",
+            "command": "010F",
+            "status": "OK",
+            "lines": [
+                "41 0F 35"
+            ],
+            "ms": 236
+        },
+        {
+            "step": "SAMPLES",
+            "command": "0111",
+            "status": "OK",
+            "lines": [
+                "41 11 21"
+            ],
+            "ms": 236
+        }
+    ]
+}

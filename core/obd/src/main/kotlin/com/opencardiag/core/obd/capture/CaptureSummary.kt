@@ -3,6 +3,7 @@ package com.opencardiag.core.obd.capture
 import com.opencardiag.core.obd.obd.DtcCode
 import com.opencardiag.core.obd.obd.DtcDecoder
 import com.opencardiag.core.obd.obd.DtcKind
+import com.opencardiag.core.obd.obd.FuelControl
 import com.opencardiag.core.obd.obd.FuelType
 import com.opencardiag.core.obd.obd.MonitorTest
 import com.opencardiag.core.obd.obd.MonitorTestDecoder
@@ -15,15 +16,19 @@ import com.opencardiag.core.obd.obd.VehicleInfoDecoder
 import com.opencardiag.core.obd.obd.fmt
 import com.opencardiag.core.obd.obd.obdStandardName
 import com.opencardiag.core.obd.obd.u
+import com.opencardiag.core.obd.vehicle.KnownEcu
 
 /** What the app understands of a [VehicleCapture], and how much it doesn't. */
 data class CaptureSummary(
     val vin: String?,
+    /** Null when the app doesn't know the calibration ID. */
+    val ecu: KnownEcu?,
     val calibrationIds: List<String>,
     val calibrationNumbers: List<String>,
     val ecuNames: List<String>,
     val obdStandard: String?,
     val fuelType: FuelType?,
+    val fuelControl: FuelControl?,
     val values: List<PidValue>,
     val stored: List<DtcCode>,
     val pending: List<DtcCode>,
@@ -34,10 +39,11 @@ data class CaptureSummary(
     val undecoded: List<CapturedExchange>,
 )
 
-/** Standard PIDs the app uses without a [Pids] entry: monitors, freeze-frame code, sensor layout, standard, fuel. */
-private val DECODED_ELSEWHERE = setOf(0x01, 0x02, 0x13, 0x1C, 0x1D, 0x51)
+/** PIDs used without a [Pids] entry: monitors, freeze-frame code, fuel control, sensor layout, standard, fuel. */
+private val DECODED_ELSEWHERE = setOf(0x01, 0x02, 0x03, 0x13, 0x1C, 0x1D, 0x51)
 private const val SUPPORT_STEP = 0x20
 private const val HEX = 16
+private const val PID_FUEL_CONTROL = "0103"
 private const val PID_OBD_STANDARD = "011C"
 private const val PID_FUEL_TYPE = "0151"
 
@@ -59,13 +65,17 @@ fun VehicleCapture.summarize(): CaptureSummary {
         answers
             .filter { it.step == ScanStep.MONITORS && it.number % SUPPORT_STEP != 0 }
             .map { ObdFrames.payloads(it.lines) }
+    val calibrationIds = VehicleInfoDecoder.calibrationIds(payloads("0904"), protocol.isCan)
+    val ecu = KnownEcu.of(calibrationIds)
     return CaptureSummary(
         vin = vin,
-        calibrationIds = VehicleInfoDecoder.calibrationIds(payloads("0904"), protocol.isCan),
+        ecu = ecu,
+        calibrationIds = calibrationIds,
         calibrationNumbers = VehicleInfoDecoder.calibrationNumbers(payloads("0906"), protocol.isCan),
         ecuNames = VehicleInfoDecoder.ecuNames(payloads("090A"), protocol.isCan),
         obdStandard = firstByte(PID_OBD_STANDARD)?.let(::obdStandardName),
         fuelType = firstByte(PID_FUEL_TYPE)?.let(FuelType::of),
+        fuelControl = firstByte(PID_FUEL_CONTROL)?.let(FuelControl::of),
         values = Pids.all.mapNotNull { ObdDecoder.decodePid(it, payloads(it.requestCommand)) },
         stored = codes(DtcKind.STORED),
         pending = codes(DtcKind.PENDING),
@@ -73,7 +83,11 @@ fun VehicleCapture.summarize(): CaptureSummary {
         tests =
             monitorAnswers.flatMap {
                 val monitorTests =
-                    if (protocol.isCan) MonitorTestDecoder.decodeCan(it) else MonitorTestDecoder.decodeKLine(it)
+                    if (protocol.isCan) {
+                        MonitorTestDecoder.decodeCan(it)
+                    } else {
+                        MonitorTestDecoder.decodeKLine(it, hasStandardIds = ecu?.usesStandardTestIds == true)
+                    }
                 MonitorTestDecoder.decodeOxygenSensor(it) + monitorTests
             },
         performance =

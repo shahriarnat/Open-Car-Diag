@@ -77,22 +77,35 @@ object MonitorTestDecoder {
     /**
      * Mode 06 before CAN: `46 <test> <component> <value> <limit>`. Bit 7 of the component byte says whether the limit
      * is a minimum. Tests, components and units are up to the manufacturer.
+     *
+     * @param hasStandardIds this ECU is known to number its tests like the monitors on CAN; the component then tells
+     *   the tests of one monitor apart.
      */
-    fun decodeKLine(payloads: List<ByteArray>): List<MonitorTest> =
-        payloads.filter { it.size == K_LINE_PAYLOAD_BYTES && it[0].u() == MODE_06_RESPONSE }.map { p ->
-            val component = p[2].u()
-            val limit = (p[5].u() * 256 + p[6].u()).toDouble()
-            val isMinimum = component and 0x80 != 0
-            MonitorTest(
-                subject = MonitorSubject.OTHER,
-                position = (component and 0x7F).toString(),
-                testId = p[1].u(),
-                value = (p[3].u() * 256 + p[4].u()).toDouble(),
-                min = limit.takeIf { isMinimum },
-                max = limit.takeUnless { isMinimum },
-                unit = null,
-            )
-        }
+    fun decodeKLine(
+        payloads: List<ByteArray>,
+        hasStandardIds: Boolean = false,
+    ): List<MonitorTest> =
+        payloads
+            .filter { it.size == K_LINE_PAYLOAD_BYTES && it[0].u() == MODE_06_RESPONSE }
+            // Some ECUs fill up their last line with an all-zero result.
+            .filter { p -> p.drop(2).any { it.u() != 0 } }
+            .map { p ->
+                val test = p[1].u()
+                val component = p[2].u() and 0x7F
+                val limit = (p[5].u() * 256 + p[6].u()).toDouble()
+                val isMinimum = p[2].u() and 0x80 != 0
+                val (subject, position) =
+                    if (hasStandardIds) monitor(test) else MonitorSubject.OTHER to component.toString()
+                MonitorTest(
+                    subject = subject,
+                    position = position,
+                    testId = if (hasStandardIds) component else test,
+                    value = (p[3].u() * 256 + p[4].u()).toDouble(),
+                    min = limit.takeIf { isMinimum },
+                    max = limit.takeUnless { isMinimum },
+                    unit = null,
+                )
+            }
 
     /** Mode 05: `45 <test> <sensor> <value> [<min> <max>]`. The constants (tests 01–04) are left out. */
     fun decodeOxygenSensor(payloads: List<ByteArray>): List<MonitorTest> =

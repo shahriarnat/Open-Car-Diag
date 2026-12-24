@@ -28,7 +28,7 @@
     <string name="car_section_iranian">Iranische Fahrzeuge</string>
     <string name="car_pick_ecu">%1$s %2$s: Motorsteuergerät</string>
     <string name="car_ecu_named">Steuergerät: %1$s</string>
-    <string name="car_ecu_hint">Die Steuergerätedaten iranischer Fahrzeuge wurden noch nicht an einem echten Fahrzeug überprüft. Wenn Sie unsicher sind, wählen Sie „Nicht bekannt“.</string>
+    <string name="car_ecu_hint">Nur mit „Überprüft“ gekennzeichnete Einträge wurden an einem echten Fahrzeug überprüft. Wenn Sie unsicher sind, wählen Sie „Nicht bekannt“.</string>
     <string name="ecu_unknown">Nicht bekannt</string>
     <string name="ecu_unknown_desc">Probiert alle Steuergeräte automatisch aus (empfohlen)</string>
     <string name="confidence_verified">Überprüft</string>
@@ -242,6 +242,7 @@
     <string name="ecu_vehicles_siemens_cr3">Rana, Samand, Soren, Pride, Tiba, Saina (widersprüchliche Quellen)</string>
     <string name="ecu_vehicles_bosch_me744">Peugeot 405, Pars, Samand, Peugeot 206</string>
     <string name="ecu_vehicles_bosch_me749">Samand, Soren, Pars, Peugeot 206</string>
+    <string name="ecu_vehicles_bosch_me749_dena">Dena</string>
     <string name="ecu_vehicles_siemens_c1x_ef7">Samand EF7, Pars, Peugeot 405</string>
     <string name="ecu_vehicles_sagem_s2000">Peugeot 405, Pars, Samand XU7, Peugeot 206</string>
     <string name="ecu_vehicles_sagem_sl96">Paykan, Peugeot RD, Pars, Peugeot 405, Samand XU7</string>
@@ -532,11 +533,18 @@
     <string name="scan_result_title">Scan-Ergebnis</string>
     <string name="scan_incomplete">Der Scan endete vorzeitig. Das wurde bis dahin gelesen.</string>
     <string name="scan_no_codes">Keine Fehlercodes</string>
+    <string name="scan_ecu_model">Motorsteuergerät</string>
     <string name="scan_ecu_name">Name des Steuergeräts</string>
     <string name="scan_calibration">Software (CALID)</string>
     <string name="scan_cvn">Software-Prüfsumme (CVN)</string>
     <string name="scan_standard">OBD-Norm</string>
     <string name="scan_fuel">Kraftstoff</string>
+    <string name="scan_fuel_control">Gemischregelung</string>
+    <string name="fuel_control_open_cold">Offener Regelkreis (Motor kalt)</string>
+    <string name="fuel_control_closed">Geschlossener Regelkreis</string>
+    <string name="fuel_control_open_driving">Offener Regelkreis (Last oder Schubbetrieb)</string>
+    <string name="fuel_control_open_fault">Offener Regelkreis (Systemfehler)</string>
+    <string name="fuel_control_closed_fault">Geschlossener Regelkreis (Fehler der Lambdasonde)</string>
     <string name="scan_units">Gefundene Steuergeräte</string>
     <string name="scan_tests_title">Selbsttest-Ergebnisse</string>
     <string name="scan_tests_hint">Was das Auto beim letzten Test seiner Sensoren und des Katalysators gemessen hat.</string>

@@ -2,7 +2,7 @@
  * MAJOR.MINOR.PATCH: MINOR goes up with every feature update, PATCH with every bug-fix release. The version code is
  * derived from it (1.3.1 -> 10301), so it always grows with the name.
  */
-val appVersion = "1.5.0"
+val appVersion = "1.6.0"
 
 plugins {
     alias(libs.plugins.android.application)
@@ -34,6 +34,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 

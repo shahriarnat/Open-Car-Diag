@@ -28,7 +28,7 @@
     <string name="car_section_iranian">Véhicules iraniens</string>
     <string name="car_pick_ecu">%1$s %2$s : calculateur moteur</string>
     <string name="car_ecu_named">Calculateur : %1$s</string>
-    <string name="car_ecu_hint">Les données des calculateurs des véhicules iraniens n’ont pas encore été vérifiées sur un véhicule réel. En cas de doute, choisissez « Je ne sais pas ».</string>
+    <string name="car_ecu_hint">Seules les entrées marquées « Vérifié » ont été vérifiées sur un véhicule réel. En cas de doute, choisissez « Je ne sais pas ».</string>
     <string name="ecu_unknown">Je ne sais pas</string>
     <string name="ecu_unknown_desc">Essaie automatiquement tous les calculateurs (recommandé)</string>
     <string name="confidence_verified">Vérifié</string>
@@ -242,6 +242,7 @@
     <string name="ecu_vehicles_siemens_cr3">Rana, Samand, Soren, Pride, Tiba, Saina (sources contradictoires)</string>
     <string name="ecu_vehicles_bosch_me744">Peugeot 405, Pars, Samand, Peugeot 206</string>
     <string name="ecu_vehicles_bosch_me749">Samand, Soren, Pars, Peugeot 206</string>
+    <string name="ecu_vehicles_bosch_me749_dena">Dena</string>
     <string name="ecu_vehicles_siemens_c1x_ef7">Samand EF7, Pars, Peugeot 405</string>
     <string name="ecu_vehicles_sagem_s2000">Peugeot 405, Pars, Samand XU7, Peugeot 206</string>
     <string name="ecu_vehicles_sagem_sl96">Paykan, Peugeot RD, Pars, Peugeot 405, Samand XU7</string>
@@ -538,11 +539,18 @@
     <string name="scan_result_title">Résultat du scan</string>
     <string name="scan_incomplete">Le scan s’est terminé plus tôt. Voici ce qui a été lu jusque-là.</string>
     <string name="scan_no_codes">Aucun code défaut</string>
+    <string name="scan_ecu_model">Calculateur moteur</string>
     <string name="scan_ecu_name">Nom du calculateur</string>
     <string name="scan_calibration">Logiciel (CALID)</string>
     <string name="scan_cvn">Somme de contrôle (CVN)</string>
     <string name="scan_standard">Norme OBD</string>
     <string name="scan_fuel">Carburant</string>
+    <string name="scan_fuel_control">Régulation du mélange</string>
+    <string name="fuel_control_open_cold">Boucle ouverte (moteur froid)</string>
+    <string name="fuel_control_closed">Boucle fermée</string>
+    <string name="fuel_control_open_driving">Boucle ouverte (charge ou décélération)</string>
+    <string name="fuel_control_open_fault">Boucle ouverte (défaut du système)</string>
+    <string name="fuel_control_closed_fault">Boucle fermée (défaut de la sonde à oxygène)</string>
     <string name="scan_units">Calculateurs trouvés</string>
     <string name="scan_tests_title">Résultats des autotests</string>
     <string name="scan_tests_hint">Ce que la voiture a mesuré lors du dernier test de ses capteurs et du catalyseur.</string>

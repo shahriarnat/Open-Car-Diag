@@ -1,5 +1,6 @@
 package com.opencardiag.ui.scan
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,6 +22,7 @@ import androidx.compose.ui.semantics.semantics
 import com.opencardiag.R
 import com.opencardiag.core.obd.capture.CaptureSummary
 import com.opencardiag.core.obd.obd.DtcCode
+import com.opencardiag.core.obd.obd.FuelControl
 import com.opencardiag.core.obd.obd.MonitorTest
 import com.opencardiag.core.obd.obd.PerformanceRatio
 import com.opencardiag.core.obd.obd.PidValue
@@ -70,11 +72,15 @@ private fun InfoCard(
             }
         }
         summary.vin?.let { ValueRow(stringResource(R.string.vin_label), Labels.isolate(it)) }
+        summary.ecu?.let { TextRow(R.string.scan_ecu_model, listOf(it.displayName)) }
         if (summary.ecuNames.isNotEmpty()) TextRow(R.string.scan_ecu_name, summary.ecuNames)
         if (summary.calibrationIds.isNotEmpty()) TextRow(R.string.scan_calibration, summary.calibrationIds)
         if (summary.calibrationNumbers.isNotEmpty()) TextRow(R.string.scan_cvn, summary.calibrationNumbers)
         summary.obdStandard?.let { TextRow(R.string.scan_standard, listOf(it)) }
         summary.fuelType?.let { ValueRow(stringResource(R.string.scan_fuel), stringResource(Labels.fuel(it))) }
+        summary.fuelControl?.let {
+            ValueRow(stringResource(R.string.scan_fuel_control), stringResource(it.label))
+        }
         val locale = LocalConfiguration.current.locales[0]
         ValueRow(
             stringResource(R.string.scan_units),
@@ -92,6 +98,17 @@ private fun InfoCard(
         }
     }
 }
+
+@get:StringRes
+private val FuelControl.label: Int
+    get() =
+        when (this) {
+            FuelControl.OPEN_COLD -> R.string.fuel_control_open_cold
+            FuelControl.CLOSED -> R.string.fuel_control_closed
+            FuelControl.OPEN_DRIVING -> R.string.fuel_control_open_driving
+            FuelControl.OPEN_FAULT -> R.string.fuel_control_open_fault
+            FuelControl.CLOSED_FAULT -> R.string.fuel_control_closed_fault
+        }
 
 @Composable
 private fun TextRow(

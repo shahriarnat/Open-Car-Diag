@@ -26,7 +26,7 @@ import com.opencardiag.ui.theme.Spacing
 
 /**
  * The engine ECU of an Iranian car. "I don't know" comes first and detects automatically; every named ECU carries
- * its catalog confidence, since none is verified on a real car yet.
+ * its catalog confidence, since few are verified on a real car.
  */
 @Composable
 internal fun EcuStep(

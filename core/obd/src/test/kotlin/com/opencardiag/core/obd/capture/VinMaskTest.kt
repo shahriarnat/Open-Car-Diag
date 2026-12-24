@@ -58,6 +58,16 @@ class VinMaskTest {
         assertThat(VinMask.mask(listOf("7F 1A 12"), isVinAnswer = true)).containsExactly("7F 1A 12")
     }
 
+    /** Otherwise nobody can tell from a scan that the ECU simply has no VIN. */
+    @Test
+    fun `filler in a VIN answer stays readable`() {
+        val empty = listOf("49 02 01 00 00 00 FF", "49 02 02 FF FF FF FF", "49 02 03 20 20 2D 2D")
+        assertThat(VinMask.mask(empty, isVinAnswer = true)).isEqualTo(empty)
+        // Anything else may be part of a VIN in a form the app doesn't know.
+        assertThat(VinMask.mask(listOf("49 02 01 00 6E 81 39"), isVinAnswer = true))
+            .containsExactly("49 02 01 00 2A 2A 2A")
+    }
+
     @Test
     fun `leaves other answers alone`() {
         val lines = listOf("41 0C 1A F8", "OK", "014")

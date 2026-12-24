@@ -191,3 +191,23 @@ fun obdStandardName(code: Int): String? =
         0x0C to "JOBD, EOBD",
         0x0D to "JOBD, EOBD, OBD-II",
     )[code]
+
+/** Fuel system status (mode 01, PID 03): whether the mixture is corrected from the oxygen sensor (closed loop). */
+enum class FuelControl(private val code: Int) {
+    /** Not yet warm enough for closed loop. */
+    OPEN_COLD(0x01),
+    CLOSED(0x02),
+
+    /** Because of engine load, or fuel cut while slowing down. */
+    OPEN_DRIVING(0x04),
+    OPEN_FAULT(0x08),
+
+    /** Closed loop, but with a fault in at least one oxygen sensor. */
+    CLOSED_FAULT(0x10),
+    ;
+
+    companion object {
+        /** Null for 0 (engine off) and for undefined codes. */
+        fun of(code: Int): FuelControl? = entries.firstOrNull { it.code == code }
+    }
+}

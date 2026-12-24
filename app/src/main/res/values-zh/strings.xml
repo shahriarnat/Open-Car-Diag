@@ -28,7 +28,7 @@
     <string name="car_section_iranian">伊朗车辆</string>
     <string name="car_pick_ecu">%1$s %2$s：发动机控制单元</string>
     <string name="car_ecu_named">控制单元：%1$s</string>
-    <string name="car_ecu_hint">伊朗车辆的控制单元数据尚未在实车上验证。如不确定，请选择“不确定”。</string>
+    <string name="car_ecu_hint">只有标为“已验证”的条目在实车上验证过。如不确定，请选择“不确定”。</string>
     <string name="ecu_unknown">不确定</string>
     <string name="ecu_unknown_desc">自动尝试所有控制单元（推荐）</string>
     <string name="confidence_verified">已验证</string>
@@ -242,6 +242,7 @@
     <string name="ecu_vehicles_siemens_cr3">Rana、Samand、Soren、Pride、Tiba、Saina（来源不一致）</string>
     <string name="ecu_vehicles_bosch_me744">标致 405、Pars、Samand、标致 206</string>
     <string name="ecu_vehicles_bosch_me749">Samand、Soren、Pars、标致 206</string>
+    <string name="ecu_vehicles_bosch_me749_dena">Dena</string>
     <string name="ecu_vehicles_siemens_c1x_ef7">Samand EF7、Pars、标致 405</string>
     <string name="ecu_vehicles_sagem_s2000">标致 405、Pars、Samand XU7、标致 206</string>
     <string name="ecu_vehicles_sagem_sl96">Paykan、标致 RD、Pars、标致 405、Samand XU7</string>
@@ -526,11 +527,18 @@
     <string name="scan_result_title">扫描结果</string>
     <string name="scan_incomplete">扫描提前结束。以下是已读取的内容。</string>
     <string name="scan_no_codes">无故障码</string>
+    <string name="scan_ecu_model">发动机 ECU</string>
     <string name="scan_ecu_name">控制单元名称</string>
     <string name="scan_calibration">软件（CALID）</string>
     <string name="scan_cvn">软件校验码（CVN）</string>
     <string name="scan_standard">OBD 标准</string>
     <string name="scan_fuel">燃料</string>
+    <string name="scan_fuel_control">混合气控制</string>
+    <string name="fuel_control_open_cold">开环（发动机未热）</string>
+    <string name="fuel_control_closed">闭环</string>
+    <string name="fuel_control_open_driving">开环（高负荷或减速）</string>
+    <string name="fuel_control_open_fault">开环（系统故障）</string>
+    <string name="fuel_control_closed_fault">闭环（氧传感器故障）</string>
     <string name="scan_units">已发现的控制单元</string>
     <string name="scan_tests_title">自检结果</string>
     <string name="scan_tests_hint">车辆上次自检传感器和催化器时测得的结果。</string>

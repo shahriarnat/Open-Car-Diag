@@ -23,7 +23,7 @@ It is designed first for **Iranian cars** (Iran Khodro, SAIPA and others), with 
 The app runs **entirely offline**: no account, no server, no tracking.
 
 > [!IMPORTANT]
-> **Early development (v1.5.0).** The app has been tested against the built-in demo vehicle and a simulated Wi-Fi adapter on an emulator. It has **not** yet been tested with a real adapter in a real car. Full scans and traffic logs from real vehicles are very welcome; see [Contributing](#contributing).
+> **Early development (v1.6.0).** The app has read its first real car: an Iran Khodro Dena with a Bosch ME7.4.9 ECU, on K-Line, through an ELM327 v1.5 Wi-Fi adapter. Everything else has only been tested against the built-in demo vehicle and a simulated adapter on an emulator: Bluetooth adapters and CAN cars are **not** yet tested for real. Full scans and traffic logs from real vehicles are very welcome; see [Contributing](#contributing).
 
 ## Contents
 

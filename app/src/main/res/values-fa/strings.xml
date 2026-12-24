@@ -27,7 +27,7 @@
     <string name="car_section_iranian">خودروهای ایرانی</string>
     <string name="car_pick_ecu">نوع ECU خودروی %1$s %2$s</string>
     <string name="car_ecu_named">ECU: %1$s</string>
-    <string name="car_ecu_hint">اطلاعات ECU خودروهای ایرانی هنوز بر روی خودروی واقعی تأیید نشده است. در صورت عدم اطمینان، گزینهٔ «نامشخص» را انتخاب نمایید.</string>
+    <string name="car_ecu_hint">تنها موارد دارای برچسب «تأییدشده» بر روی خودروی واقعی بررسی شده‌اند. در صورت عدم اطمینان، گزینهٔ «نامشخص» را انتخاب نمایید.</string>
     <string name="ecu_unknown">نامشخص</string>
     <string name="ecu_unknown_desc">تمامی ECUها به‌صورت خودکار بررسی می‌شوند (پیشنهادی)</string>
     <string name="confidence_verified">تأییدشده</string>
@@ -241,6 +241,7 @@
     <string name="ecu_vehicles_siemens_cr3">رانا، سمند، سورن، پراید، تیبا، ساینا (منابع متناقض)</string>
     <string name="ecu_vehicles_bosch_me744">پژو ۴۰۵، پارس، سمند، پژو ۲۰۶</string>
     <string name="ecu_vehicles_bosch_me749">سمند، سورن، پارس، پژو ۲۰۶</string>
+    <string name="ecu_vehicles_bosch_me749_dena">دنا</string>
     <string name="ecu_vehicles_siemens_c1x_ef7">سمند EF7، پارس، پژو ۴۰۵</string>
     <string name="ecu_vehicles_sagem_s2000">پژو ۴۰۵، پارس، سمند XU7، پژو ۲۰۶</string>
     <string name="ecu_vehicles_sagem_sl96">پیکان، پژو RD، پارس، پژو ۴۰۵، سمند XU7</string>
@@ -531,11 +532,18 @@
     <string name="scan_result_title">نتیجهٔ اسکن</string>
     <string name="scan_incomplete">اسکن زودتر تمام شد. این‌ها اطلاعاتی است که تا آن لحظه خوانده شد.</string>
     <string name="scan_no_codes">بدون کد خطا</string>
+    <string name="scan_ecu_model">ECU موتور</string>
     <string name="scan_ecu_name">نام واحد کنترل</string>
     <string name="scan_calibration">نرم‌افزار (CALID)</string>
     <string name="scan_cvn">کد صحت نرم‌افزار (CVN)</string>
     <string name="scan_standard">استاندارد OBD</string>
     <string name="scan_fuel">سوخت</string>
+    <string name="scan_fuel_control">کنترل مخلوط سوخت</string>
+    <string name="fuel_control_open_cold">حلقه‌باز (موتور سرد)</string>
+    <string name="fuel_control_closed">حلقه‌بسته</string>
+    <string name="fuel_control_open_driving">حلقه‌باز (بار زیاد یا کاهش سرعت)</string>
+    <string name="fuel_control_open_fault">حلقه‌باز (خرابی سیستم)</string>
+    <string name="fuel_control_closed_fault">حلقه‌بسته (خرابی سنسور اکسیژن)</string>
     <string name="scan_units">واحدهای کنترل پیداشده</string>
     <string name="scan_tests_title">نتایج خودآزمایی</string>
     <string name="scan_tests_hint">آنچه خودرو در آخرین آزمایش سنسورها و کاتالیست خودش اندازه گرفته است.</string>

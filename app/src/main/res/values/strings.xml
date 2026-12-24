@@ -28,7 +28,7 @@
     <string name="car_section_iranian">Iranian cars</string>
     <string name="car_pick_ecu">%1$s %2$s: engine ECU</string>
     <string name="car_ecu_named">ECU: %1$s</string>
-    <string name="car_ecu_hint">ECU data for Iranian cars has not yet been verified on a real vehicle. If you are unsure, select \"Not sure\".</string>
+    <string name="car_ecu_hint">Only entries marked \"Verified\" have been checked on a real vehicle. If you are unsure, select \"Not sure\".</string>
     <string name="ecu_unknown">Not sure</string>
     <string name="ecu_unknown_desc">Tries every ECU automatically (recommended)</string>
     <string name="confidence_verified">Verified</string>
@@ -242,6 +242,7 @@
     <string name="ecu_vehicles_siemens_cr3">Rana, Samand, Soren, Pride, Tiba, Saina (sources disagree)</string>
     <string name="ecu_vehicles_bosch_me744">Peugeot 405, Pars, Samand, Peugeot 206</string>
     <string name="ecu_vehicles_bosch_me749">Samand, Soren, Pars, Peugeot 206</string>
+    <string name="ecu_vehicles_bosch_me749_dena">Dena</string>
     <string name="ecu_vehicles_siemens_c1x_ef7">Samand EF7, Pars, Peugeot 405</string>
     <string name="ecu_vehicles_sagem_s2000">Peugeot 405, Pars, Samand XU7, Peugeot 206</string>
     <string name="ecu_vehicles_sagem_sl96">Paykan, Peugeot RD, Pars, Peugeot 405, Samand XU7</string>
@@ -537,11 +538,18 @@
     <string name="scan_result_title">Scan result</string>
     <string name="scan_incomplete">The scan ended early. This is what was read until then.</string>
     <string name="scan_no_codes">No trouble codes</string>
+    <string name="scan_ecu_model">Engine ECU</string>
     <string name="scan_ecu_name">Control unit name</string>
     <string name="scan_calibration">Software (CALID)</string>
     <string name="scan_cvn">Software checksum (CVN)</string>
     <string name="scan_standard">OBD standard</string>
     <string name="scan_fuel">Fuel</string>
+    <string name="scan_fuel_control">Mixture control</string>
+    <string name="fuel_control_open_cold">Open loop (engine cold)</string>
+    <string name="fuel_control_closed">Closed loop</string>
+    <string name="fuel_control_open_driving">Open loop (load or slowing down)</string>
+    <string name="fuel_control_open_fault">Open loop (system fault)</string>
+    <string name="fuel_control_closed_fault">Closed loop (oxygen sensor fault)</string>
     <string name="scan_units">Control units found</string>
     <string name="scan_tests_title">Self-test results</string>
     <string name="scan_tests_hint">What the car measured the last time it tested its own sensors and catalyst.</string>

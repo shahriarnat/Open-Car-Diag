@@ -18,6 +18,9 @@ object VinMask {
     private const val MASK = '*'
     private const val HEADER_BYTES = 3
 
+    /** What ECUs without a VIN answer with. Says nothing about the car, so it may stay readable. */
+    private val filler = setOf(0x00, 0xFF, ' '.code, '-'.code)
+
     private val multiFrameLine = Regex("^([0-9A-F]:)\\s*(.*)$")
 
     /** VINs never use I, O and Q. */
@@ -64,7 +67,7 @@ object VinMask {
      * [lines] with the serial number of any VIN hidden.
      *
      * @param vin the car's VIN when already known; its serial number is hidden wherever it appears.
-     * @param isVinAnswer the request asked for the VIN: when none is recognised, all of its data is hidden.
+     * @param isVinAnswer the request asked for the VIN: when none is recognised, all of its data but filler is hidden.
      */
     fun mask(
         lines: List<String>,
@@ -77,14 +80,23 @@ object VinMask {
         val hidden =
             when {
                 // The run may be longer than a VIN and the VIN start later in it, so hide to its end.
-                start != null -> (start + KEPT until runEnd(bytes, start)).toSet()
+                start != null -> {
+                    (start + KEPT until runEnd(bytes, start)).toSet()
+                }
 
                 // Replayed from a capture: already masked.
-                bytes.windowed(VIN_LENGTH - KEPT).any { run -> run.all { it == MASK.code } } -> emptySet()
+                bytes.windowed(VIN_LENGTH - KEPT).any { run -> run.all { it == MASK.code } } -> {
+                    emptySet()
+                }
 
-                isVinAnswer -> ((if (answer.hasRepeatedHeaders) 0 else HEADER_BYTES) until bytes.size).toSet()
+                isVinAnswer -> {
+                    val data = (if (answer.hasRepeatedHeaders) 0 else HEADER_BYTES) until bytes.size
+                    data.filter { bytes[it] !in filler }.toSet()
+                }
 
-                else -> emptySet()
+                else -> {
+                    emptySet()
+                }
             } + serialPositions(bytes, vin)
         return if (hidden.isEmpty()) lines else answer.hide(hidden)
     }

@@ -8,8 +8,8 @@ import com.opencardiag.ui.car.CarCatalog.credit
 
 /**
  * Iranian cars and the engine ECUs each is fitted with, from the vehicle lists of
- * [com.opencardiag.core.obd.vehicle.IranianEcuCatalog]. None of those profiles is verified on a real car yet, so the
- * picker labels them and keeps automatic detection as the first choice.
+ * [com.opencardiag.core.obd.vehicle.IranianEcuCatalog]. Few of those profiles are verified on a real car, so the picker
+ * labels them and keeps automatic detection as the first choice.
  */
 internal object IranianCars {
     private const val BY_4 = "CC BY 4.0"
@@ -53,7 +53,7 @@ internal object IranianCars {
                         R.string.model_ikco_dena,
                         R.drawable.car_ikco_dena,
                         credit("Jeeputer", BY_SA_4, "IKCO_Dena_Plus_2019_(1398)_Tehran_front_(cropped).jpg"),
-                        listOf("bosch_me17", "ezu"),
+                        listOf("bosch_me749_dena", "bosch_me17", "ezu"),
                     ),
                     CarModel(
                         "runna",

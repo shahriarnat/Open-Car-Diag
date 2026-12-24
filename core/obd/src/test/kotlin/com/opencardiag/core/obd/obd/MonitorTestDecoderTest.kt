@@ -63,6 +63,23 @@ class MonitorTestDecoderTest {
     }
 
     @Test
+    fun `K-Line tests keep generic names unless the ECU is known to use the standard numbers`() {
+        val test = MonitorTestDecoder.decodeKLine(payloads("46 21 85 0A F4 10 00")).single()
+
+        assertThat(test.subject).isEqualTo(MonitorSubject.OTHER)
+        assertThat(test.testId).isEqualTo(0x21)
+        assertThat(test.passed).isFalse()
+    }
+
+    /** Regression: the Bosch ME7.4.9 fills its last line with zeros, which was shown as one more passed test. */
+    @Test
+    fun `filler lines are not results`() {
+        val tests = MonitorTestDecoder.decodeKLine(payloads("46 02 00 00 00 00 00", "46 A1 00 00 00 FF FF"))
+
+        assertThat(tests.map { it.testId }).containsExactly(0xA1)
+    }
+
+    @Test
     fun `mode 05 results, with the constants left out`() {
         val tests =
             MonitorTestDecoder.decodeOxygenSensor(

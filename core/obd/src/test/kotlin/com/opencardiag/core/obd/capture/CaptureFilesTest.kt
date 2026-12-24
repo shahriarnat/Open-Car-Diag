@@ -6,6 +6,7 @@ import com.opencardiag.core.obd.ObdClient
 import com.opencardiag.core.obd.ObdResult
 import com.opencardiag.core.obd.elm.ElmSession
 import com.opencardiag.core.obd.obd.DtcKind
+import com.opencardiag.core.obd.vehicle.Confidence
 import com.opencardiag.core.obd.vehicle.IranianEcuCatalog
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -54,6 +55,21 @@ class CaptureFilesTest {
                     .that((stored as? ObdResult.Success)?.value)
                     .isEqualTo(expected)
             }
+        }
+    }
+
+    /** "Verified" is a promise to the user: some scan must have reached exactly this ECU in exactly this way. */
+    @Test
+    fun `every verified ECU profile was used in a scan of a real car`() {
+        val real = captures().map { it.second }.filter { it.info.source != "demo" }
+        for (profile in IranianEcuCatalog.profiles.filter { it.confidence == Confidence.VERIFIED }) {
+            val proof =
+                real.filter {
+                    it.protocol == profile.protocol &&
+                        it.header == profile.header &&
+                        it.summarize().ecu?.displayName == profile.ecuName
+                }
+            assertWithMessage(profile.id).that(proof).isNotEmpty()
         }
     }
 

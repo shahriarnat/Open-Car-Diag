@@ -64,7 +64,7 @@ class VehicleScannerTest {
             assertThat(summary.performance?.ignitionCycles).isEqualTo(350)
             // What the next version could learn from this car.
             assertThat(summary.undecoded.map { it.command })
-                .containsExactly("0103", "0141", "1A80", "1A90", "1800FF00", "2101")
+                .containsExactly("0141", "1A80", "1A90", "1800FF00", "2101")
         }
 
     @Test
