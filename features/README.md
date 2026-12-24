@@ -8,6 +8,7 @@
 | [01-diagnostic-features.md](01-diagnostic-features.md) | فهرست کامل امکانات دیاگ، دسته‌بندی‌شده، با سطح اطمینان و اولویت |
 | [02-vehicles-ecus-protocols.md](02-vehicles-ecus-protocols.md) | خودروها، ECUها، پروتکل‌ها و محل سوکت OBD |
 | [03-app-roadmap.md](03-app-roadmap.md) | چه چیزی را در اپ و به چه ترتیب پیاده‌سازی کنیم؛ محدودیت‌های ایمنی/حقوقی |
+| [04-fuel-consumption.md](04-fuel-consumption.md) | فرمول‌ها، منابع و محدودیت‌های محاسبه‌ی مصرف سوخت (کیلومتر بر لیتر) |
 | [sources.md](sources.md) | منابع و محدودیت‌های تحقیق |
 
 ## راهنمای سطح اطمینان

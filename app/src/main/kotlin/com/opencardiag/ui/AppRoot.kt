@@ -80,9 +80,10 @@ fun AppRoot(
     val reminders = rememberReminderControl { settingsViewModel.onEvent(SettingsEvent.SetReminders(it)) }
     val context = LocalContext.current
     // Here, not on the scan's own tab: an automatic scan starts while the live values are showing.
-    val isScanning by remember(mainViewModel) { mainViewModel.uiState.map { it.scan.isRunning } }
-        .collectAsStateWithLifecycle(initialValue = false)
-    KeepScreenOn(isScanning)
+    val keepScreenOn by remember(mainViewModel) {
+        mainViewModel.uiState.map { it.scan.isRunning || it.fuel.isMeasuring }
+    }.collectAsStateWithLifecycle(initialValue = false)
+    KeepScreenOn(keepScreenOn)
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val useRail = maxWidth >= RailMinWidth

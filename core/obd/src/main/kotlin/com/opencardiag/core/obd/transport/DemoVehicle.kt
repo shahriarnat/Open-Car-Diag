@@ -7,18 +7,26 @@ import kotlin.math.sin
 /**
  * A simulated ELM327 + engine ECU for demo mode and tests: a K-Line (KWP2000) car with two stored codes, similar
  * to the older Iranian ECUs. Values change slightly on every request so live screens visibly update.
+ *
+ * @param driving repeats a short trip (city, highway, rolling to a stop) instead of standing with the engine idling.
  */
-class DemoVehicle {
+class DemoVehicle(
+    private val driving: Boolean = false,
+) {
     /** Reads per command, so each value drifts at its own pace however often it is polled. */
     private val reads = mutableMapOf<String, Int>()
     private var tick = 0
     private var codesCleared = false
     private var headersOn = false
 
+    /** Advances whenever the speed is read, so speed, engine speed and pressure always belong together. */
+    private var tripStep = 0
+
     fun respond(command: String): String {
         val cmd = command.uppercase().replace(" ", "")
         tick = reads.getOrDefault(cmd, 0)
         reads[cmd] = tick + 1
+        if (driving) onTheRoad(cmd)?.let { return it }
         return when {
             cmd == "ATZ" -> "ELM327 v1.5"
 
@@ -87,6 +95,47 @@ class DemoVehicle {
         }
     }
 
+    /** Answers that depend on how the car is driven; null for all others. */
+    private fun onTheRoad(cmd: String): String? {
+        if (cmd == "010D") tripStep++
+        val now = roadState(tripStep % TRIP.last().step)
+        return when (cmd) {
+            // The ECU stops injecting while the car pushes the engine: open loop "due to driving conditions".
+            "0103" -> if (now.kpa <= 26 && now.rpm > 1200) "41 03 04 00" else "41 03 02 00"
+
+            "0104" -> hex(0x04, (now.kpa - 12) * 255 / 89)
+
+            "010B" -> hex(0x0B, now.kpa + wobble(1))
+
+            "010C" -> rpm(now.rpm + wobble(20))
+
+            "010D" -> hex(0x0D, now.kmh)
+
+            "0111" -> hex(0x11, 4 + (now.kpa - 33).coerceAtLeast(0) * 2)
+
+            else -> null
+        }
+    }
+
+    private fun roadState(step: Int): RoadState {
+        val next = TRIP.first { it.step > step }
+        val from = TRIP.last { it.step <= step }
+        val part = (step - from.step).toDouble() / (next.step - from.step)
+
+        fun between(
+            a: Int,
+            b: Int,
+        ) = (a + (b - a) * part).roundToInt()
+        return RoadState(step, between(from.kmh, next.kmh), between(from.rpm, next.rpm), between(from.kpa, next.kpa))
+    }
+
+    private data class RoadState(
+        val step: Int,
+        val kmh: Int,
+        val rpm: Int,
+        val kpa: Int,
+    )
+
     /** A slow wave within ±[range], so values drift like a real idling engine instead of jumping on every read. */
     private fun wobble(range: Int): Int = (range * sin(tick * WAVE_STEP)).roundToInt()
 
@@ -123,6 +172,26 @@ class DemoVehicle {
 
     private companion object {
         const val WAVE_STEP = 0.1
+
+        /** Pull away, city, highway, coast down in gear, stop at a light. About 100 s at four reads per second. */
+        val TRIP =
+            listOf(
+                RoadState(step = 0, kmh = 0, rpm = 820, kpa = 33),
+                RoadState(step = 10, kmh = 0, rpm = 820, kpa = 33),
+                RoadState(step = 14, kmh = 5, rpm = 1600, kpa = 65),
+                RoadState(step = 50, kmh = 50, rpm = 2400, kpa = 70),
+                RoadState(step = 56, kmh = 50, rpm = 1900, kpa = 42),
+                RoadState(step = 120, kmh = 52, rpm = 1950, kpa = 42),
+                RoadState(step = 126, kmh = 55, rpm = 2300, kpa = 75),
+                RoadState(step = 166, kmh = 90, rpm = 2900, kpa = 70),
+                RoadState(step = 172, kmh = 90, rpm = 2500, kpa = 48),
+                RoadState(step = 270, kmh = 90, rpm = 2500, kpa = 48),
+                RoadState(step = 274, kmh = 88, rpm = 2450, kpa = 25),
+                RoadState(step = 320, kmh = 30, rpm = 1300, kpa = 25),
+                RoadState(step = 326, kmh = 28, rpm = 950, kpa = 32),
+                RoadState(step = 346, kmh = 0, rpm = 820, kpa = 33),
+                RoadState(step = 410, kmh = 0, rpm = 820, kpa = 33),
+            )
 
         /** Answers that never change. K-Line style: long mode 09 answers are split into numbered lines. */
         val STATIC_ANSWERS =

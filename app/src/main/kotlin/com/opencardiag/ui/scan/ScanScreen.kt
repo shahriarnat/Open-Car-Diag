@@ -43,6 +43,8 @@ import com.opencardiag.core.obd.capture.ScanStep
 import com.opencardiag.data.SavedCapture
 import com.opencardiag.data.ScanOptions
 import com.opencardiag.ui.Dates
+import com.opencardiag.ui.Hint
+import com.opencardiag.ui.SectionCard
 import com.opencardiag.ui.theme.OcdTheme
 import com.opencardiag.ui.theme.Spacing
 
@@ -92,40 +94,21 @@ fun KeepScreenOn(on: Boolean) {
 }
 
 @Composable
-internal fun ScanSection(
-    title: String,
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    OutlinedCard(modifier = modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            content()
-        }
-    }
-}
-
-@Composable
-internal fun ScanHint(text: String) {
-    Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-}
-
-@Composable
 private fun ScanCard(
     state: ScanUiState,
     onEvent: (ScanEvent) -> Unit,
 ) {
-    ScanSection(stringResource(R.string.scan_title)) {
+    SectionCard(stringResource(R.string.scan_title)) {
         val progress = state.progress
         if (progress == null) {
             Text(stringResource(R.string.scan_intro), style = MaterialTheme.typography.bodyMedium)
-            ScanHint(stringResource(R.string.scan_time_hint))
+            Hint(stringResource(R.string.scan_time_hint))
             Button(onClick = { onEvent(ScanEvent.Start) }) { Text(stringResource(R.string.scan_start)) }
         } else {
             val step = stringResource(progress.step.label)
             Text(stringResource(R.string.scan_running), style = MaterialTheme.typography.bodyMedium)
             LinearProgressIndicator(progress = { progress.fraction }, modifier = Modifier.fillMaxWidth())
-            ScanHint(stringResource(R.string.scan_step_count, step, progress.done + 1, progress.total))
+            Hint(stringResource(R.string.scan_step_count, step, progress.done + 1, progress.total))
             OutlinedButton(onClick = { onEvent(ScanEvent.Stop) }) { Text(stringResource(R.string.scan_stop)) }
         }
     }
@@ -154,10 +137,10 @@ private fun SavedScansCard(
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val context = LocalContext.current
-    ScanSection(stringResource(R.string.scan_saved_title)) {
+    SectionCard(stringResource(R.string.scan_saved_title)) {
         if (saved.isEmpty()) {
             Text(stringResource(R.string.scan_saved_none), style = MaterialTheme.typography.bodyMedium)
-            return@ScanSection
+            return@SectionCard
         }
         saved.forEach { file ->
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -174,7 +157,7 @@ private fun SavedScansCard(
                 }
             }
         }
-        ScanHint(stringResource(R.string.scan_saved_hint))
+        Hint(stringResource(R.string.scan_saved_hint))
     }
 }
 
@@ -212,7 +195,7 @@ private fun OptionRow(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(stringResource(title), style = MaterialTheme.typography.bodyLarge)
-            ScanHint(stringResource(hint))
+            Hint(stringResource(hint))
         }
         Switch(checked = checked, onCheckedChange = null, modifier = Modifier.padding(start = Spacing.md))
     }

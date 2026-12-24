@@ -59,27 +59,6 @@ fun rememberFormats(): Formats {
 @Composable
 fun currencyLabel(currency: String?): String = currency ?: stringResource(R.string.currency_default)
 
-/** A text field for a whole number; shows [error] under it when set. */
-@Composable
-fun NumberField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    label: String,
-    modifier: Modifier = Modifier,
-    error: String? = null,
-) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        label = { Text(label) },
-        singleLine = true,
-        isError = error != null,
-        supportingText = error?.let { { Text(it) } },
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        modifier = modifier.fillMaxWidth(),
-    )
-}
-
 @Composable
 fun TextInput(
     value: String,

@@ -26,7 +26,9 @@ import com.opencardiag.core.obd.obd.FuelControl
 import com.opencardiag.core.obd.obd.MonitorTest
 import com.opencardiag.core.obd.obd.PerformanceRatio
 import com.opencardiag.core.obd.obd.PidValue
+import com.opencardiag.ui.Hint
 import com.opencardiag.ui.Labels
+import com.opencardiag.ui.SectionCard
 import com.opencardiag.ui.pidLabel
 import com.opencardiag.ui.rememberDtcTexts
 import com.opencardiag.ui.theme.Spacing
@@ -49,8 +51,8 @@ internal fun ScanResultCards(
     if (ratios.isNotEmpty()) PerformanceCard(ratios)
     if (summary.values.isNotEmpty()) ValuesCard(summary.values)
     if (summary.undecoded.isNotEmpty()) {
-        ScanSection(stringResource(R.string.scan_unknown_title, summary.undecoded.size)) {
-            ScanHint(stringResource(R.string.scan_unknown_hint))
+        SectionCard(stringResource(R.string.scan_unknown_title, summary.undecoded.size)) {
+            Hint(stringResource(R.string.scan_unknown_hint))
         }
     }
 }
@@ -61,7 +63,7 @@ private fun InfoCard(
     onShare: (String) -> Unit,
 ) {
     val summary = result.summary
-    ScanSection(stringResource(R.string.scan_result_title)) {
+    SectionCard(stringResource(R.string.scan_result_title)) {
         if (!result.complete) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
@@ -142,7 +144,7 @@ private fun ValueRow(
 
 @Composable
 private fun CodesCard(summary: CaptureSummary) {
-    ScanSection(stringResource(R.string.scan_step_codes)) {
+    SectionCard(stringResource(R.string.scan_step_codes)) {
         val groups =
             listOf(
                 R.string.stored_codes to summary.stored,
@@ -180,8 +182,8 @@ private fun CodeGroup(
 
 @Composable
 private fun TestsCard(tests: List<MonitorTest>) {
-    ScanSection(stringResource(R.string.scan_tests_title)) {
-        ScanHint(stringResource(R.string.scan_tests_hint))
+    SectionCard(stringResource(R.string.scan_tests_title)) {
+        Hint(stringResource(R.string.scan_tests_hint))
         // Failed ones first: they are why someone looks here.
         tests.sortedBy { it.passed }.forEach { TestRow(it) }
     }
@@ -222,7 +224,7 @@ private fun TestRow(test: MonitorTest) {
         )
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyMedium)
-            ScanHint(listOfNotNull(format(test.value) + unit, limits).joinToString(" · "))
+            Hint(listOfNotNull(format(test.value) + unit, limits).joinToString(" · "))
         }
         Text(
             stringResource(if (test.passed) R.string.scan_test_passed else R.string.scan_test_failed),
@@ -237,8 +239,8 @@ private const val HEX = 16
 
 @Composable
 private fun PerformanceCard(ratios: List<PerformanceRatio>) {
-    ScanSection(stringResource(R.string.scan_performance_title)) {
-        ScanHint(stringResource(R.string.scan_performance_hint))
+    SectionCard(stringResource(R.string.scan_performance_title)) {
+        Hint(stringResource(R.string.scan_performance_hint))
         ratios.forEach { ratio ->
             val monitor = stringResource(Labels.monitor(ratio.monitor))
             ValueRow(
@@ -252,7 +254,7 @@ private fun PerformanceCard(ratios: List<PerformanceRatio>) {
 @Composable
 private fun ValuesCard(values: List<PidValue>) {
     val locale = LocalConfiguration.current.locales[0]
-    ScanSection(stringResource(R.string.scan_values_title)) {
+    SectionCard(stringResource(R.string.scan_values_title)) {
         values.forEach { (definition, value) ->
             ValueRow(
                 label = pidLabel(definition.key),

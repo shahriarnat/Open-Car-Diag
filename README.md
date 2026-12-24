@@ -23,7 +23,7 @@ It is designed first for **Iranian cars** (Iran Khodro, SAIPA and others), with 
 The app runs **entirely offline**: no account, no server, no tracking.
 
 > [!IMPORTANT]
-> **Early development (v1.6.0).** The app has read its first real car: an Iran Khodro Dena with a Bosch ME7.4.9 ECU, on K-Line, through an ELM327 v1.5 Wi-Fi adapter. Everything else has only been tested against the built-in demo vehicle and a simulated adapter on an emulator: Bluetooth adapters and CAN cars are **not** yet tested for real. Full scans and traffic logs from real vehicles are very welcome; see [Contributing](#contributing).
+> **Early development (v1.7.0).** The app has read its first real car: an Iran Khodro Dena with a Bosch ME7.4.9 ECU, on K-Line, through an ELM327 v1.5 Wi-Fi adapter. Everything else has only been tested against the built-in demo vehicle and a simulated adapter on an emulator: Bluetooth adapters and CAN cars are **not** yet tested for real. Full scans and traffic logs from real vehicles are very welcome; see [Contributing](#contributing).
 
 ## Contents
 
@@ -44,6 +44,7 @@ The app runs **entirely offline**: no account, no server, no tracking.
 | **Connection** | Bluetooth Classic (SPP) and **Wi-Fi** ELM327 adapters, plus a built-in **demo vehicle** to try the app without a car. The Wi-Fi socket is bound to the adapter's network, so the phone does not route around it. |
 | **Car picker** | Choose your car visually: brand logos, model photos and model year. For foreign brands the app explains how likely OBD-II support is for that year; for Iranian cars you choose the engine ECU (Bosch, Siemens, Sagem, Valeo, …), each marked with how reliable its catalog entry is. Choosing "not sure" lets the app detect everything automatically. |
 | **Live data** | A dashboard of the values the car reports: RPM, speed, coolant and intake temperature, voltage, load, throttle, fuel trims, MAF, O₂ sensor and more. About 80 further standard values (lambda, catalyst temperature, fuel-rail pressure, torque, …) can be switched on when the car offers them. **Values outside their normal range are highlighted in red** with an icon and a written warning, never by colour alone. Tap a tile for a live chart; choose which tiles appear and in what order. Only visible values are polled, which keeps slow K-Line links responsive. |
+| **Fuel consumption** | Kilometres per litre right now and for the trip, with L/100 km, distance and fuel used. Uses the best source the car offers: the ECU's own fuel rate, the air flow sensor, absolute load, or manifold pressure (the last two need the engine size, which the app asks for and never guesses). The figure can be corrected with your real, tank-to-tank consumption. Petrol only, and measured only while the page is open. Not yet checked on a moving car; see [how it is calculated](features/04-fuel-consumption.md) (in Persian). |
 | **Trouble codes** | Stored, pending and permanent DTCs with plain-language descriptions in every app language (more than 400 standard codes; the area of the car for the rest), the check-engine (MIL) status, VIN and **freeze frame** data. Clearing codes always requires explicit confirmation. |
 | **Inspection readiness** | Shows which emission monitors (catalyst, O₂ sensor, EVAP, EGR, …) are complete, so you know whether the car is ready for a technical inspection. |
 | **Full vehicle scan** | Reads everything the car is willing to tell and saves it to a JSON file: control units, all advertised sensors, codes, freeze frame, self-test results with their limits, how often each self-test ran, calibration IDs, and the manufacturer's own data blocks. Runs by itself once for each type of car (can be switched off); start it by hand for a second car of the same type. It sends **read requests only**, and the end of the VIN is hidden in the file. |
@@ -119,7 +120,7 @@ The app does not scan for nearby devices, does not use location, and never sends
 
 | Module | Contents |
 |---|---|
-| `core/obd` | Pure Kotlin/JVM: ELM327 session (serialised commands, timeouts, resynchronisation), OBD-II PID and DTC decoding, freeze frame, readiness, Iranian ECU catalog, self-test results, full vehicle scan and replay, demo vehicle, raw traffic log |
+| `core/obd` | Pure Kotlin/JVM: ELM327 session (serialised commands, timeouts, resynchronisation), OBD-II PID and DTC decoding, freeze frame, readiness, Iranian ECU catalog, self-test results, fuel consumption, full vehicle scan and replay, demo vehicle, raw traffic log |
 | `app` | Android app built with Jetpack Compose and Material 3: diagnostics screens, car picker, PDF report, Bluetooth and Wi-Fi transports, service manager, reminders, settings |
 | `features/` | Research notes (in Persian) on diagnostic features, vehicles, ECUs and protocols used in Iranian cars |
 | `config/detekt` | Static analysis configuration |

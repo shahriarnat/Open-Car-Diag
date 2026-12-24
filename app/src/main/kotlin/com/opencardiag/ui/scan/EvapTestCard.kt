@@ -11,6 +11,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.opencardiag.R
 import com.opencardiag.ui.MainEvent
+import com.opencardiag.ui.SectionCard
 
 /** The only test that makes the car do something, so it always asks first. */
 @Composable
@@ -18,7 +19,7 @@ fun EvapTestCard(
     showConfirm: Boolean,
     onEvent: (MainEvent) -> Unit,
 ) {
-    ScanSection(stringResource(R.string.evap_title)) {
+    SectionCard(stringResource(R.string.evap_title)) {
         Text(stringResource(R.string.evap_desc), style = MaterialTheme.typography.bodyMedium)
         OutlinedButton(onClick = { onEvent(MainEvent.RequestEvapTest) }) { Text(stringResource(R.string.evap_start)) }
     }

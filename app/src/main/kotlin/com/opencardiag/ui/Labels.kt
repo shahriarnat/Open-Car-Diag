@@ -221,14 +221,14 @@ object Labels {
                 "V", "g/s", "°", "L/h", "mg" -> 1
                 else -> 0
             }
-        return format(value, digits, digits, locale)
+        return formatNumber(value, digits, digits, locale)
     }
 
     /** Self-test results range from thousandths of a second to thousands of counts: shows up to three decimals. */
     fun formatTestValue(
         value: Double,
         locale: Locale,
-    ): String = format(value, 0, MAX_TEST_DIGITS, locale)
+    ): String = formatNumber(value, 0, MAX_TEST_DIGITS, locale)
 
     private const val MAX_TEST_DIGITS = 3
 
@@ -247,7 +247,8 @@ object Labels {
             }.toMap()
 }
 
-private fun format(
+/** In the user's locale, always drawn left-to-right. */
+internal fun formatNumber(
     value: Double,
     minDigits: Int,
     maxDigits: Int,

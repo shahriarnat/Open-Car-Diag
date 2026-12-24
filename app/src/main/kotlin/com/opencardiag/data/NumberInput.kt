@@ -6,6 +6,7 @@ package com.opencardiag.data
  */
 object NumberInput {
     private const val DECIMAL = 10
+    private val decimalPoints = setOf(',', '٫', '/')
     private val germanGrouping = Regex("""\d{1,3}(\.\d{3})+""")
     private val separators = setOf(',', '٬', '،', '\'', ' ', ' ', ' ', '_', '’')
 
@@ -21,6 +22,17 @@ object NumberInput {
         val cleaned = undotted.filterNot { it in separators }
         if (cleaned.isEmpty() || !cleaned.all { it in '0'..'9' }) return null
         return cleaned.toLongOrNull()
+    }
+
+    private val decimal = Regex("""\d{1,6}(\.\d{1,6})?""")
+
+    /**
+     * A small non-negative number with an optional fraction: 12.5, 12,5, ۱۲٫۵ or ۱۲/۵, as people write it in Persian.
+     * No thousands separators.
+     */
+    fun parseDecimal(text: String): Double? {
+        val ascii = asciiDigits(text.trim()).map { if (it in decimalPoints) '.' else it }.joinToString("")
+        return if (decimal.matches(ascii)) ascii.toDouble() else null
     }
 
     fun parseInt(text: String): Int? = parseLong(text)?.takeIf { it <= Int.MAX_VALUE }?.toInt()

@@ -9,6 +9,7 @@ import com.opencardiag.data.ScanOptions
 import com.opencardiag.ui.ConnectionUi
 import com.opencardiag.ui.FakeCaptureStore
 import com.opencardiag.ui.FakeDashboardSettings
+import com.opencardiag.ui.FakeFuelSettings
 import com.opencardiag.ui.FakeLogStore
 import com.opencardiag.ui.FakeReportStore
 import com.opencardiag.ui.FakeScanSettings
@@ -55,6 +56,7 @@ class ScanFlowTest {
                 FakeLogStore(),
                 FakeReportStore(),
                 ScanDependencies(store, settings, appVersion = "9.9.9"),
+                FakeFuelSettings(),
                 backgroundScope,
                 clock = { testScheduler.currentTime },
                 wallClock = { 1_765_000_000_000L },

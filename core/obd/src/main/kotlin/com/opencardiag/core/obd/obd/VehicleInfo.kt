@@ -172,6 +172,17 @@ enum class FuelType {
                 in 0x11..0x16 -> HYBRID
                 else -> null
             }
+
+        /** What the engine burns now: bi-fuel cars and hybrids say so in the same code. */
+        fun burning(code: Int): FuelType? =
+            when (code) {
+                0x09 -> PETROL
+                0x0A, 0x0B, 0x12 -> ALCOHOL
+                0x0C, 0x0E -> LPG
+                0x0D -> CNG
+                0x13, 0x17 -> DIESEL
+                else -> of(code)
+            }
     }
 }
 

@@ -17,11 +17,15 @@ import com.opencardiag.core.obd.vehicle.ProtocolAttempt
 import com.opencardiag.data.ConnectionSource
 import com.opencardiag.data.DashboardLayout
 import com.opencardiag.data.DashboardSettings
+import com.opencardiag.data.FuelSettings
 import com.opencardiag.data.LogStore
 import com.opencardiag.data.TransportFactory
 import com.opencardiag.data.adapterName
 import com.opencardiag.report.ReportStore
 import com.opencardiag.report.reportOrThrow
+import com.opencardiag.ui.fuel.FuelController
+import com.opencardiag.ui.fuel.FuelHost
+import com.opencardiag.ui.fuel.FuelUiState
 import com.opencardiag.ui.scan.ScanController
 import com.opencardiag.ui.scan.ScanDependencies
 import com.opencardiag.ui.scan.ScanHost
@@ -52,6 +56,7 @@ class MainViewModel(
     private val logStore: LogStore,
     private val reportStore: ReportStore,
     scanDependencies: ScanDependencies,
+    fuelSettings: FuelSettings,
     private val externalScope: CoroutineScope,
     private val clock: () -> Long,
     private val wallClock: () -> Long = System::currentTimeMillis,
@@ -100,6 +105,19 @@ class MainViewModel(
             wallClock,
         )
 
+    private val fuel =
+        FuelController(
+            viewModelScope,
+            fuelSettings,
+            object : FuelHost {
+                override fun updateFuel(change: (FuelUiState) -> FuelUiState) =
+                    state.update { it.copy(fuel = change(it.fuel)) }
+
+                override suspend fun onLinkLost() = fail(ConnectFailure.LINK_LOST)
+            },
+            clock,
+        )
+
     init {
         viewModelScope.launch {
             dashboardSettings.layout.collect {
@@ -133,6 +151,7 @@ class MainViewModel(
             MainEvent.RequestEvapTest -> state.update { it.copy(showEvapConfirm = client != null) }
             MainEvent.ConfirmEvapTest -> runConfirmed(ConfirmedAction.EVAP_TEST)
             MainEvent.DismissEvapTest -> state.update { it.copy(showEvapConfirm = false) }
+            is MainEvent.Fuel -> fuel.onEvent(event.event)
             is MainEvent.Scan -> scan.onEvent(event.event)
             MainEvent.MessageShown -> state.update { it.copy(message = null) }
             MainEvent.ShareLog -> share(MIME_TEXT) { logStore.save(log, sourceKind(lastSource)) }
@@ -216,7 +235,11 @@ class MainViewModel(
             )
         }
         applyLayout()
-        scan.onConnected(ScanTarget(session, link, sourceKind(source), state.value.car, state.value.ecuProfileId))
+        val target = ScanTarget(session, link, sourceKind(source), state.value.car, state.value.ecuProfileId)
+        scan.onConnected(target)
+        // A real car must not inherit what was entered for the demo car, even if both report the same sensors.
+        val kind = if (source == ConnectionSource.Demo) "demo/${target.fingerprint}" else target.fingerprint
+        fuel.onConnected(obd, kind)
     }
 
     /** Rebuilds the dashboard from [supportedPids] and [layout], keeping the values already read. */
@@ -423,6 +446,7 @@ class MainViewModel(
         }
         open?.close()
         scan.onDisconnected()
+        fuel.onDisconnected()
         liveJob?.cancel()
         liveJob = null
     }

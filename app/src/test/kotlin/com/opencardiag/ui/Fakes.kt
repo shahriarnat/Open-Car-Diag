@@ -8,9 +8,11 @@ import com.opencardiag.core.obd.transport.ScriptedTransport
 import com.opencardiag.data.AdapterAvailability
 import com.opencardiag.data.AdapterInfo
 import com.opencardiag.data.CaptureStore
+import com.opencardiag.data.CarFuelSettings
 import com.opencardiag.data.ConnectionSource
 import com.opencardiag.data.DashboardLayout
 import com.opencardiag.data.DashboardSettings
+import com.opencardiag.data.FuelSettings
 import com.opencardiag.data.LogStore
 import com.opencardiag.data.SavedCapture
 import com.opencardiag.data.ScanOptions
@@ -111,5 +113,18 @@ internal class FakeScanSettings(
 
     override suspend fun markScanned(car: String) {
         scanned += car
+    }
+}
+
+internal class FakeFuelSettings : FuelSettings {
+    val saved = mutableMapOf<String, CarFuelSettings>()
+
+    override suspend fun load(car: String): CarFuelSettings = saved[car] ?: CarFuelSettings()
+
+    override suspend fun save(
+        car: String,
+        settings: CarFuelSettings,
+    ) {
+        saved[car] = settings
     }
 }

@@ -171,6 +171,11 @@ val LiveValueStyle: TextStyle
     @Composable get() =
         MaterialTheme.typography.displaySmall.copy(fontFeatureSettings = "tnum", fontWeight = FontWeight.Medium)
 
+/** The one number a page is about. */
+val HeroValueStyle: TextStyle
+    @Composable get() =
+        MaterialTheme.typography.displayLarge.copy(fontFeatureSettings = "tnum", fontWeight = FontWeight.Medium)
+
 @Composable
 fun OcdTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

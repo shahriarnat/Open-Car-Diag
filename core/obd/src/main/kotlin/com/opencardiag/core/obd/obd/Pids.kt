@@ -37,8 +37,14 @@ object Pids {
     val FUEL_LEVEL = percent(0x2F, "fuel_level")
     val BAROMETRIC = PidDefinition(0x33, "barometric", "kPa", 1, 0.0, 255.0) { it[0].toDouble() }
     val MODULE_VOLTAGE = word(0x42, "module_voltage", "V", 1 / 1000.0)
+    val ABSOLUTE_LOAD = word(0x43, "absolute_load", "%", 100.0 / 255)
+    val LAMBDA_COMMANDED = word(0x44, "lambda_commanded", "λ", 1 / 32768.0)
     val AMBIENT_TEMP = temperature(0x46, "ambient_temp")
     val OIL_TEMP = temperature(0x5C, "oil_temp")
+    val FUEL_RATE = word(0x5E, "fuel_rate", "L/h", 1 / 20.0)
+
+    /** Short-term and long-term fuel trims of both banks. */
+    val fuelTrims = listOf(SHORT_FUEL_TRIM_1, LONG_FUEL_TRIM_1, trim(0x08, "stft_b2"), trim(0x09, "ltft_b2"))
 
     /**
      * Sensor positions in PID order for cars that describe their sensors with PID 13 (two banks of up to four), which
@@ -51,10 +57,7 @@ object Pids {
         buildList {
             add(ENGINE_LOAD)
             add(COOLANT_TEMP)
-            add(SHORT_FUEL_TRIM_1)
-            add(LONG_FUEL_TRIM_1)
-            add(trim(0x08, "stft_b2"))
-            add(trim(0x09, "ltft_b2"))
+            addAll(fuelTrims)
             add(PidDefinition(0x0A, "fuel_pressure", "kPa", 1, 0.0, 765.0) { it[0] * 3.0 })
             add(INTAKE_MAP)
             add(ENGINE_RPM)
@@ -97,8 +100,8 @@ object Pids {
                 )
             }
             add(MODULE_VOLTAGE)
-            add(word(0x43, "absolute_load", "%", 100.0 / 255))
-            add(word(0x44, "lambda_commanded", "λ", 1 / 32768.0))
+            add(ABSOLUTE_LOAD)
+            add(LAMBDA_COMMANDED)
             add(percent(0x45, "relative_throttle"))
             add(AMBIENT_TEMP)
             add(percent(0x47, "throttle_b"))
@@ -125,7 +128,7 @@ object Pids {
                     (it[0] * 256 + it[1]) / 128.0 - 210
                 },
             )
-            add(word(0x5E, "fuel_rate", "L/h", 1 / 20.0))
+            add(FUEL_RATE)
             add(torque(0x61, "torque_demand"))
             add(torque(0x62, "torque_actual"))
             add(word(0x63, "torque_reference", "Nm", 1.0))

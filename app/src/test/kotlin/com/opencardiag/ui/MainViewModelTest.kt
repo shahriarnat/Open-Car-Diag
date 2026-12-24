@@ -48,6 +48,7 @@ class MainViewModelTest {
         logStore,
         reportStore,
         ScanDependencies(FakeCaptureStore(), FakeScanSettings(ScanOptions(auto = false)), appVersion = "test"),
+        FakeFuelSettings(),
         backgroundScope,
         clock = { testScheduler.currentTime },
         wallClock = { REPORT_TIME },

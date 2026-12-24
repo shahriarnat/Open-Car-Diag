@@ -11,10 +11,12 @@ import com.opencardiag.data.ContentDocumentStore
 import com.opencardiag.data.DashboardSettings
 import com.opencardiag.data.DataStoreAppSettings
 import com.opencardiag.data.DataStoreDashboardSettings
+import com.opencardiag.data.DataStoreFuelSettings
 import com.opencardiag.data.DataStoreScanSettings
 import com.opencardiag.data.DocumentStore
 import com.opencardiag.data.FileCaptureStore
 import com.opencardiag.data.FileLogStore
+import com.opencardiag.data.FuelSettings
 import com.opencardiag.data.LanguageSettings
 import com.opencardiag.data.LogStore
 import com.opencardiag.data.TransportFactory
@@ -74,6 +76,8 @@ class OcdApplication : Application() {
             appVersion = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty(),
         )
     }
+
+    val fuelSettings: FuelSettings by lazy { DataStoreFuelSettings(settingsDataStore) }
 
     /** The only instance for the garage file; in app files, not the cache, which the system may clear. */
     val garage: GarageRepository by lazy { GarageRepository(File(filesDir, "garage/garage.json"), Dispatchers.IO) }

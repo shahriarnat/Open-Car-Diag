@@ -8,7 +8,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -22,14 +21,9 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
@@ -46,13 +40,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.opencardiag.R
 import com.opencardiag.data.ConnectionSource
 import com.opencardiag.data.FileLogStore
 import com.opencardiag.data.LocalNetworkAccess
+import com.opencardiag.ui.fuel.FuelScreen
 import com.opencardiag.ui.scan.EvapTestCard
 import com.opencardiag.ui.scan.SavedScansScreen
 import com.opencardiag.ui.scan.ScanContent
@@ -68,6 +64,7 @@ private data class TabSpec(
 private val Tabs =
     listOf(
         TabSpec(MainTab.LIVE, R.string.tab_live, R.drawable.ic_dashboard),
+        TabSpec(MainTab.FUEL, R.string.tab_fuel, R.drawable.ic_fuel),
         TabSpec(MainTab.DTC, R.string.tab_dtc, R.drawable.ic_warning),
         TabSpec(MainTab.SCAN, R.string.tab_scan, R.drawable.ic_search),
     )
@@ -204,9 +201,9 @@ private fun ConnectedScaffold(
                         Tab(
                             selected = state.tab == spec.tab,
                             onClick = { onEvent(MainEvent.SelectTab(spec.tab)) },
-                            icon = { Icon(painterResource(spec.icon), contentDescription = null) },
-                            text = { Text(stringResource(spec.label)) },
-                        )
+                        ) {
+                            TabContent(spec)
+                        }
                     }
                 }
                 // Visible on every tab: a scan makes live values update more slowly.
@@ -217,9 +214,30 @@ private fun ConnectedScaffold(
         val contentModifier = Modifier.padding(padding)
         when (state.tab) {
             MainTab.LIVE -> LiveScreen(state, onEvent, contentModifier)
+            MainTab.FUEL -> FuelScreen(state.fuel, { onEvent(MainEvent.Fuel(it)) }, contentModifier)
             MainTab.DTC -> DtcContent(state.dtc, state.showClearConfirm, onEvent, contentModifier)
             MainTab.SCAN -> ScanTab(state, onEvent, contentModifier)
         }
+    }
+}
+
+/**
+ * Four tabs leave little room on a phone, so the label gets the space that a standard tab keeps empty at its sides, and
+ * a long word such as "Fehlercodes" is hyphenated instead of cut anywhere.
+ */
+@Composable
+private fun TabContent(spec: TabSpec) {
+    Column(
+        modifier = Modifier.padding(horizontal = Spacing.xs, vertical = Spacing.md),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
+        Icon(painterResource(spec.icon), contentDescription = null)
+        Text(
+            stringResource(spec.label),
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.titleSmall.copy(hyphens = Hyphens.Auto),
+        )
     }
 }
 

@@ -6,6 +6,8 @@ import com.opencardiag.core.obd.obd.MonitorReadiness
 import com.opencardiag.data.AdapterAvailability
 import com.opencardiag.data.ConnectionSource
 import com.opencardiag.ui.car.CarChoice
+import com.opencardiag.ui.fuel.FuelEvent
+import com.opencardiag.ui.fuel.FuelUiState
 import com.opencardiag.ui.scan.ScanEvent
 import com.opencardiag.ui.scan.ScanUiState
 
@@ -35,7 +37,7 @@ sealed interface ConnectionUi {
     ) : ConnectionUi
 }
 
-enum class MainTab { LIVE, DTC, SCAN }
+enum class MainTab { LIVE, FUEL, DTC, SCAN }
 
 /** One dashboard tile. [key] is the core `PidDefinition.key`; [value] is null until the first answer. */
 data class LiveItem(
@@ -117,6 +119,7 @@ data class MainUiState(
     val dtc: DtcUiState = DtcUiState(),
     val showClearConfirm: Boolean = false,
     val showEvapConfirm: Boolean = false,
+    val fuel: FuelUiState = FuelUiState(),
     val scan: ScanUiState = ScanUiState(),
     val message: UserMessage? = null,
     /** True once a connection was attempted: its raw adapter log can be shared, also after a failure. */
@@ -195,6 +198,10 @@ sealed interface MainEvent {
     data object ConfirmEvapTest : MainEvent
 
     data object DismissEvapTest : MainEvent
+
+    data class Fuel(
+        val event: FuelEvent,
+    ) : MainEvent
 
     data class Scan(
         val event: ScanEvent,

@@ -15,6 +15,7 @@ import com.opencardiag.core.obd.obd.PidDefinition
 import com.opencardiag.core.obd.obd.PidValue
 import com.opencardiag.core.obd.obd.Pids
 import com.opencardiag.core.obd.obd.SupportBitmap
+import com.opencardiag.core.obd.obd.fmt
 import com.opencardiag.core.obd.obd.u
 import com.opencardiag.core.obd.vehicle.ProtocolAttempt
 
@@ -41,6 +42,7 @@ class ObdClient(private val session: ElmSession) {
         /** "Supported PIDs" requests come every 0x20 PIDs: 0100, 0120, ... up to 01C0. */
         const val SUPPORTED_PIDS_STEP = 0x20
         const val LAST_SUPPORTED_PIDS_BASE = 0xC0
+        const val MODE_01_RESPONSE = 0x41
         const val MODE_04_RESPONSE = 0x44
         const val EVAP_SERVICE = 0x08
         const val MODE_08_RESPONSE = 0x48
@@ -120,6 +122,12 @@ class ObdClient(private val session: ElmSession) {
             definitions.mapNotNull { ObdDecoder.decodePid(it, payloads) }.ifEmpty { null }
         }
     }
+
+    /** The first data byte of a PID that carries a code, not a quantity: fuel system status (03), fuel type (51). */
+    suspend fun readCode(pid: Int): ObdResult<Int> =
+        request(fmt("01%02X", pid)) { payloads ->
+            payloads.firstOrNull { it.size > 2 && it[0].u() == MODE_01_RESPONSE && it[1].u() == pid }?.get(2)?.u()
+        }
 
     /**
      * Battery voltage measured by the adapter itself on OBD pin 16 (`ATRV`). Works on every car, including ECUs

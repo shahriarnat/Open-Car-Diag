@@ -35,4 +35,27 @@ class NumberInputTest {
         assertWithMessage("too big for Int").that(NumberInput.parseInt("3000000000")).isNull()
         assertWithMessage("Int").that(NumberInput.parseInt("۱۲۰٬۰۰۰")).isEqualTo(120_000)
     }
+
+    @Test
+    fun `reads decimals with every decimal point in use`() {
+        val cases =
+            listOf(
+                "12.5" to 12.5,
+                "12,5" to 12.5,
+                "۱۲٫۵" to 12.5,
+                "۱۲/۵" to 12.5,
+                "١٢٫٥" to 12.5,
+                " 12 " to 12.0,
+                "0" to 0.0,
+                "" to null,
+                "12." to null,
+                "-5" to null,
+                "1,234.5" to null,
+                "12a" to null,
+                "1/2/3" to null,
+            )
+        cases.forEach { (text, expected) ->
+            assertWithMessage("'$text'").that(NumberInput.parseDecimal(text)).isEqualTo(expected)
+        }
+    }
 }
