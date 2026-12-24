@@ -142,3 +142,14 @@ Contributions are welcome. Please:
 The source code is released under the [MIT Licence](LICENSE).
 
 Car photos are from Wikimedia Commons and keep their original Creative Commons licences; brand logos are trademarks of their owners and are used only to identify vehicles. The full list of authors and licences is in [CREDITS.md](CREDITS.md).
+
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=shahriarnat%2Fopen-car-diag&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=shahriarnat/open-car-diag&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=shahriarnat/open-car-diag&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=shahriarnat/open-car-diag&type=date&legend=top-left" />
+ </picture>
+</a>
