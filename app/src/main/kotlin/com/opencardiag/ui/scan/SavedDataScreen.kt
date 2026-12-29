@@ -16,13 +16,20 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.opencardiag.R
 import com.opencardiag.core.obd.capture.ScanProgress
+import com.opencardiag.ui.history.CodeHistoryCard
+import com.opencardiag.ui.history.HistoryEvent
+import com.opencardiag.ui.history.HistoryUiState
+import com.opencardiag.ui.history.RecordingsCard
+import com.opencardiag.ui.history.SavedTripsCard
 import com.opencardiag.ui.theme.Spacing
 
-/** The saved scans, opened from the connect screen: no car needed to look at them or share them. */
+/** Everything saved on the phone, opened from the connect screen: no car needed to look at it or share it. */
 @Composable
-fun SavedScansScreen(
+fun SavedDataScreen(
     state: ScanUiState,
+    history: HistoryUiState,
     onEvent: (ScanEvent) -> Unit,
+    onHistoryEvent: (HistoryEvent) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -31,7 +38,11 @@ fun SavedScansScreen(
         IconButton(onClick = onBack, modifier = Modifier.padding(start = Spacing.sm, top = Spacing.sm)) {
             Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back))
         }
-        ScanContent(state, isConnected = false, onEvent = onEvent)
+        ScanContent(state, isConnected = false, onEvent = onEvent) {
+            CodeHistoryCard(history.checks, onHistoryEvent)
+            SavedTripsCard(history.trips, onHistoryEvent)
+            RecordingsCard(history.recordings, onHistoryEvent)
+        }
     }
 }
 

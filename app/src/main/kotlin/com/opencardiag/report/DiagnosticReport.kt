@@ -1,6 +1,7 @@
 package com.opencardiag.report
 
 import com.opencardiag.core.obd.obd.DtcCode
+import com.opencardiag.core.obd.obd.DtcKind
 import com.opencardiag.core.obd.obd.MonitorReadiness
 import com.opencardiag.ui.ConnectionUi
 import com.opencardiag.ui.FreezeFrameUi
@@ -24,6 +25,8 @@ data class DiagnosticReport(
     val readiness: List<MonitorReadiness>,
     val diesel: Boolean,
     val freezeFrame: FreezeFrameUi?,
+    /** Codes that couldn't be read: the report must not pass them off as "none". */
+    val unread: Set<DtcKind> = emptySet(),
 )
 
 /** Null until the trouble codes have been read: a report without them would mislead. */
@@ -42,6 +45,7 @@ fun MainUiState.toReport(nowMillis: Long): DiagnosticReport? {
         readiness = dtc.readiness,
         diesel = dtc.diesel,
         freezeFrame = dtc.freezeFrame,
+        unread = dtc.failed,
     )
 }
 

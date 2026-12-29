@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Advice per group of trouble codes. Format: KEY|text, where KEY is a name of DtcUrgency, DtcCaution, DtcCause or DtcCheck. -->
+<resources>
+    <string-array name="dtc_urgencies">
+        <item>STOP|请在安全处尽快熄火</item>
+        <item>SOON|请尽快检查</item>
+        <item>LATER|不紧急，但仍需检查</item>
+    </string-array>
+    <string-array name="dtc_cautions">
+        <item>HOT_COOLANT|发动机高温时切勿打开冷却液盖：沸腾的冷却液可能喷出。</item>
+        <item>FUEL_UNDER_PRESSURE|燃油管路带压且汽油易燃，相关作业请交给维修厂。</item>
+        <item>FLASHING_LIGHT|如果发动机故障灯闪烁，请停止行驶：未燃烧的燃油会使催化器过热并损坏。</item>
+        <item>OIL_LIGHT|如果红色机油灯亮起，请立即熄火：没有机油压力，发动机几分钟内就会损坏。</item>
+        <item>FAN_STARTS|即使发动机已关闭，冷却风扇也可能自行启动，请让手和衣物远离。</item>
+        <item>AIRBAG|切勿自行测量或拔下安全气囊部件：它们可能引爆，请交给维修厂。</item>
+    </string-array>
+    <string-array name="dtc_causes">
+        <item>WIRING|插头松动、脏污或腐蚀，或线路损坏</item>
+        <item>SENSOR|传感器故障</item>
+        <item>DIRTY_AIR_SENSOR|空气流量传感器脏污</item>
+        <item>AIR_FILTER|空气滤清器堵塞</item>
+        <item>AIR_LEAK|空滤之后漏气：软管或垫片开裂</item>
+        <item>DIRTY_THROTTLE|节气门脏污</item>
+        <item>LOW_COOLANT|冷却液不足或泄漏</item>
+        <item>THERMOSTAT|节温器卡滞</item>
+        <item>WATER_PUMP|水泵磨损</item>
+        <item>COOLING_FAN|冷却风扇不工作</item>
+        <item>HEAD_GASKET|气缸垫损坏</item>
+        <item>FUEL_FILTER|燃油滤清器堵塞</item>
+        <item>FUEL_PUMP|燃油泵泵力不足或故障</item>
+        <item>PRESSURE_REGULATOR|燃油压力过高：调压器故障</item>
+        <item>INJECTOR|喷油器脏污、泄漏或故障</item>
+        <item>SPARK_PLUG|火花塞磨损或型号不符</item>
+        <item>IGNITION_COIL|点火线圈或高压线故障</item>
+        <item>LOW_COMPRESSION|气缸压力低：气门、活塞环或气缸垫</item>
+        <item>EXHAUST_LEAK|氧传感器附近排气泄漏</item>
+        <item>OXYGEN_SENSOR|氧传感器老化</item>
+        <item>CATALYST_WORN|三元催化器老化</item>
+        <item>LONG_MISFIRE|之前的失火或烧机油损坏了催化器</item>
+        <item>TIMING_SLIPPED|正时皮带或链条拉长或跳齿</item>
+        <item>OLD_OIL|机油过旧、型号不符或不足</item>
+        <item>LOW_OIL|机油液位过低</item>
+        <item>OIL_VALVE|可变气门正时电磁阀堵塞或故障</item>
+        <item>BOOST_HOSE|涡轮管路松动或开裂</item>
+        <item>WASTEGATE|涡轮增压器或其压力控制故障</item>
+        <item>EGR_SOOT|EGR 阀积碳堵塞或卡滞</item>
+        <item>SECONDARY_AIR_PART|二次空气泵、阀或软管故障</item>
+        <item>FUEL_CAP|油箱盖松动或密封圈老化</item>
+        <item>EVAP_HOSE|燃油蒸气软管或碳罐开裂</item>
+        <item>EVAP_VALVE|碳罐阀故障或常开卡滞</item>
+        <item>RELAY_OR_FUSE|保险丝熔断或继电器故障</item>
+        <item>BATTERY|蓄电池电量不足或接线柱松动</item>
+        <item>ALTERNATOR|发电机、调节器或皮带故障</item>
+        <item>SHORTED_SENSOR|某个传感器短路，拉低了公共供电</item>
+        <item>BULB|仪表盘指示灯故障</item>
+        <item>ECU|控制单元故障（少见；请先排除其他原因）</item>
+        <item>SILENT_UNIT|另一个控制单元故障或无电</item>
+        <item>GEAR_OIL|变速箱油不足、过旧或型号不符</item>
+        <item>GEARBOX_VALVE|变速箱电磁阀故障</item>
+        <item>GEARBOX_WORN|变速箱离合器片磨损</item>
+        <item>OVER_REV|发动机超速，例如错误降挡</item>
+    </string-array>
+    <string-array name="dtc_checks">
+        <item>FIX_OTHERS_FIRST|如有其他故障码，请先处理：此码往往由它们引起。</item>
+        <item>PLUG_AND_WIRES|关闭点火开关：检查该部件的插头和线路，清洁并插紧。</item>
+        <item>COMPARE_LIVE|在实时数据中观察对应数值：是否合理、变化是否平稳？</item>
+        <item>TEST_SENSOR|购买新传感器之前，请先测量旧件。</item>
+        <item>CHECK_AIR_FILTER|检查空气滤清器，脏污则更换。</item>
+        <item>FIND_AIR_LEAK|检查进气和真空软管有无开裂、松动或嘶嘶声。</item>
+        <item>CLEAN_AIR_SENSOR|用专用清洗剂清洁空气流量传感器，切勿触碰热线。</item>
+        <item>CLEAN_THROTTLE|清洗节气门；部分车型清洗后需要重新匹配。</item>
+        <item>LET_COOL|关闭发动机，至少冷却 30 分钟。</item>
+        <item>CHECK_COOLANT|在冷机状态下检查冷却液液位及有无泄漏。</item>
+        <item>CHECK_FAN|观察发动机升温或开空调时冷却风扇是否运转。</item>
+        <item>CHECK_THERMOSTAT|检查节温器，卡滞则更换。</item>
+        <item>CHECK_FUSES|检查该电路的保险丝和继电器；可换一个相同的继电器试试。</item>
+        <item>MEASURE_FUEL_PRESSURE|请维修厂测量燃油压力。</item>
+        <item>TEST_INJECTOR|检测并清洗喷油器。</item>
+        <item>CHECK_PLUGS|检查火花塞，磨损或到期则更换。</item>
+        <item>SWAP_COIL|与其他气缸互换点火线圈：若故障随之转移，说明线圈损坏。</item>
+        <item>MEASURE_COMPRESSION|如仍无效，请测量气缸压力。</item>
+        <item>FIND_EXHAUST_LEAK|冷机时检查排气管有无积碳痕迹或缝隙，并修复泄漏。</item>
+        <item>TEST_CATALYST|最后再检测三元催化器：它价格昂贵，且往往不是原因。</item>
+        <item>CHECK_TIMING|检查正时皮带或链条。如有异响或跳齿，请勿启动发动机。</item>
+        <item>CHECK_OIL|检查机油液位及上次更换时间。</item>
+        <item>MEASURE_OIL_PRESSURE|用压力表测量机油压力。</item>
+        <item>CHECK_HOSES|检查该系统的软管有无开裂、卡箍是否松动。</item>
+        <item>CLEAN_EGR|清洗或更换 EGR 阀。</item>
+        <item>CHECK_FUEL_CAP|将油箱盖拧到发出咔嗒声，并检查密封圈。</item>
+        <item>CHECK_EVAP_VALVE|检测碳罐阀：断电时应处于关闭状态。</item>
+        <item>MEASURE_VOLTAGE|清洁蓄电池接线柱并测量：熄火约 12.6 V，运转时 13.5 至 14.8 V。</item>
+        <item>UNPLUG_SENSORS|逐个拔下该供电回路上的传感器：电压恢复时，最后拔下的即为故障件。</item>
+        <item>ECU_WORKSHOP|若供电和线路正常，请由维修厂检测控制单元。</item>
+        <item>CHECK_GEAR_OIL|检查变速箱油的液位和状态。</item>
+        <item>GEARBOX_WORKSHOP|拆解变速箱前，请先由专业维修厂读取变速箱自身的故障码。</item>
+    </string-array>
+    <string name="advice_show">原因与解决办法</string>
+    <string name="advice_hide">收起</string>
+    <string name="advice_causes">可能的原因（最常见的在前）</string>
+    <string name="advice_checks">处理步骤（由易到难）</string>
+    <string name="advice_urgency_unknown">紧急程度未知：请咨询熟悉该车型的维修厂</string>
+    <string name="advice_pending_hint">仅检测到一次，尚未确认。若故障不再出现，会自动消失。</string>
+    <string name="advice_disclaimer">这是针对此类故障码的一般建议，并非对您车辆的诊断。</string>
+    <string name="codes_not_read">本次未能读取：%1$s</string>
+</resources>

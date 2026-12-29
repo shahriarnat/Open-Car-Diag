@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saved data: trouble-code history, trips, recordings, and the comparison of two scans. -->
+<resources>
+    <string name="saved_data_title">Gespeicherte Daten</string>
+    <string name="delete_forever">Das kann nicht rückgängig gemacht werden.</string>
+    <string name="show_all">Alle anzeigen</string>
+    <string name="show_less">Weniger anzeigen</string>
+    <string name="code_history_title">Fehlercode-Verlauf</string>
+    <string name="history_hint">Bleibt auf diesem Telefon und enthält keine Fahrgestellnummer. Autos desselben Modells teilen sich die Einträge.</string>
+    <string name="history_demo">Demo-Auto</string>
+    <string name="history_car_unknown">Modell nicht ausgewählt</string>
+    <string name="history_period">%1$s bis %2$s</string>
+    <string name="history_times">Jedes Mal dasselbe Ergebnis. Ausgelesen: %1$s-mal</string>
+    <string name="history_cleared">Fehlercodes wurden gelöscht</string>
+    <string name="history_no_codes">Keine Fehlercodes</string>
+    <string name="history_delete">Verlauf löschen</string>
+    <string name="history_delete_title">Gesamten Fehlercode-Verlauf löschen?</string>
+    <string name="history_unreadable">Der gespeicherte Verlauf konnte nicht gelesen werden.</string>
+    <string name="trips_title">Gespeicherte Fahrten</string>
+    <string name="trips_hint">Eine Fahrt wird automatisch gespeichert, sobald sie für einen Durchschnitt lang genug ist.</string>
+    <string name="trip_delete">Diese Fahrt löschen</string>
+    <string name="trip_delete_title">Diese Fahrt löschen?</string>
+    <string name="recording_start">Aufzeichnen</string>
+    <string name="recording_stop">Aufzeichnung beenden</string>
+    <string name="recording_running">Aufzeichnung läuft. Zeilen bisher: %1$s</string>
+    <string name="recording_keep_open">Nur solange diese Seite offen ist. Ein anderer Tab pausiert die Aufzeichnung.</string>
+    <string name="recording_paused">Aufzeichnung pausiert: Zum Fortsetzen Live-Daten öffnen.</string>
+    <string name="recording_saved">Aufzeichnung gespeichert.</string>
+    <string name="recordings_title">Aufzeichnungen</string>
+    <string name="recordings_hint">CSV-Tabellen für Excel oder Google Sheets, ohne Fahrgestellnummer und Adaptername.</string>
+    <string name="recording_share">Diese Aufzeichnung teilen</string>
+    <string name="recording_delete">Diese Aufzeichnung löschen</string>
+    <string name="recording_delete_title">Diese Aufzeichnung löschen?</string>
+    <string name="compare_start">Zwei Scans vergleichen</string>
+    <string name="compare_pick">Zwei Scans zum Vergleichen auswählen.</string>
+    <string name="compare_title">Was sich geändert hat</string>
+    <string name="compare_close">Schließen</string>
+    <string name="compare_new">Neu</string>
+    <string name="compare_confirmed">Jetzt bestätigt</string>
+    <string name="compare_still_there">Weiterhin vorhanden</string>
+    <string name="compare_gone">Nicht mehr vorhanden</string>
+    <string name="compare_uncertain">Unklar: Ein Scan konnte nicht alle Codes lesen</string>
+    <string name="compare_no_codes">Kein Scan hat Fehlercodes gefunden.</string>
+    <string name="compare_tests">Selbsttests mit neuem Ergebnis</string>
+    <string name="compare_warn_car">Diese Scans stammen von zwei verschiedenen Autos.</string>
+    <string name="compare_warn_software">Die Software des Steuergeräts ist verschieden: anderes Auto oder Update.</string>
+    <string name="compare_warn_protocol">Die Scans nutzten verschiedene Protokolle: vermutlich zwei verschiedene Autos.</string>
+    <string name="compare_warn_incomplete">Mindestens ein Scan wurde vorzeitig beendet.</string>
+    <string name="compare_warn_codes">Mindestens ein Scan konnte nicht alle Fehlercodes lesen.</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.opencardiag.ui.scan
 
 import com.google.common.truth.Truth.assertThat
+import com.opencardiag.core.obd.capture.CodeChange
 import com.opencardiag.core.obd.capture.ScanStep
 import com.opencardiag.core.obd.transport.DemoVehicle
 import com.opencardiag.core.obd.transport.ScriptedTransport
@@ -10,7 +11,9 @@ import com.opencardiag.ui.ConnectionUi
 import com.opencardiag.ui.FakeCaptureStore
 import com.opencardiag.ui.FakeDashboardSettings
 import com.opencardiag.ui.FakeFuelSettings
+import com.opencardiag.ui.FakeHistoryStore
 import com.opencardiag.ui.FakeLogStore
+import com.opencardiag.ui.FakeRecordingStore
 import com.opencardiag.ui.FakeReportStore
 import com.opencardiag.ui.FakeScanSettings
 import com.opencardiag.ui.FakeTransportFactory
@@ -19,6 +22,7 @@ import com.opencardiag.ui.MainTab
 import com.opencardiag.ui.MainViewModel
 import com.opencardiag.ui.ShareRequest
 import com.opencardiag.ui.UserMessage
+import com.opencardiag.ui.history.HistoryDependencies
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -36,6 +40,7 @@ import org.junit.Test
 class ScanFlowTest {
     private val dispatcher = StandardTestDispatcher()
     private val store = FakeCaptureStore()
+    private val history = FakeHistoryStore()
     private val settings = FakeScanSettings()
     private val bluetooth = ConnectionSource.Bluetooth(FakeTransportFactory.ADAPTER)
 
@@ -57,6 +62,7 @@ class ScanFlowTest {
                 FakeReportStore(),
                 ScanDependencies(store, settings, appVersion = "9.9.9"),
                 FakeFuelSettings(),
+                HistoryDependencies(history, FakeRecordingStore()),
                 backgroundScope,
                 clock = { testScheduler.currentTime },
                 wallClock = { 1_765_000_000_000L },
@@ -316,5 +322,45 @@ class ScanFlowTest {
             assertThat(sent.filter { it.startsWith("08") }).containsExactly("0800", "08010000000000").inOrder()
             assertThat(viewModel.uiState.value.message).isEqualTo(UserMessage.EVAP_STARTED)
             assertThat(viewModel.uiState.value.showEvapConfirm).isFalse()
+        }
+
+    @Test
+    fun `the codes of a finished scan join the history`() =
+        runTest(dispatcher) {
+            val viewModel = connect(ConnectionSource.Demo)
+            viewModel.scan(ScanEvent.Start)
+            advanceUntilIdle()
+
+            val check =
+                history.history.value.checks
+                    .single()
+            assertThat(check.stored).containsExactly("P0133", "P0301")
+            assertThat(check.car.isDemo).isTrue()
+        }
+
+    @Test
+    fun `picking two scans compares them`() =
+        runTest(dispatcher) {
+            val viewModel = connect(ConnectionSource.Demo)
+            repeat(2) {
+                viewModel.scan(ScanEvent.Start)
+                advanceUntilIdle()
+            }
+            viewModel.scan(ScanEvent.SetPicking(true))
+            viewModel.scan(ScanEvent.Pick("scan-1.json"))
+            viewModel.scan(ScanEvent.Pick("scan-1.json"))
+            assertThat(viewModel.scan.picked).isEmpty()
+
+            viewModel.scan(ScanEvent.Pick("scan-1.json"))
+            viewModel.scan(ScanEvent.Pick("scan-2.json"))
+            advanceUntilIdle()
+
+            assertThat(viewModel.scan.picked).isNull()
+            assertThat(
+                viewModel.scan.comparison
+                    ?.codes
+                    ?.map { it.change }
+                    ?.distinct(),
+            ).containsExactly(CodeChange.STILL_THERE)
         }
 }

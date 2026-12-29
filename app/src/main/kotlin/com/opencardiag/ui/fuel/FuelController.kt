@@ -12,6 +12,8 @@ import com.opencardiag.core.obd.fuel.fuelSupport
 import com.opencardiag.core.obd.transport.TransportClosedException
 import com.opencardiag.data.CarFuelSettings
 import com.opencardiag.data.FuelSettings
+import com.opencardiag.data.HistoryCar
+import com.opencardiag.data.SavedTrip
 import com.opencardiag.ui.MainViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -73,6 +75,12 @@ interface FuelHost {
 
     /** The car stopped answering: closes the connection and says so. */
     suspend fun onLinkLost()
+
+    /** Adds the trip to the history, or replaces its earlier state. */
+    fun saveTrip(trip: SavedTrip)
+
+    /** The trip was calculated with a wrong engine size. */
+    fun discardTrip(startedAt: Long)
 }
 
 /** Measures fuel use on the connection owned by [host], while the fuel page is open. */
@@ -81,6 +89,7 @@ class FuelController(
     private val store: FuelSettings,
     private val host: FuelHost,
     private val clock: () -> Long,
+    private val wallClock: () -> Long,
 ) {
     private class Car(
         val obd: ObdClient,
@@ -96,7 +105,11 @@ class FuelController(
 
     /** Outlives a lost connection: the same car goes on where it stopped. */
     private val trip = FuelTrip()
-    private var tripCarId: String? = null
+    private var tripCar: HistoryCar? = null
+
+    /** Wall-clock times of the trip's first and latest sample; null before the first. */
+    private var tripTimes: LongRange? = null
+    private var savedAt = 0L
 
     fun onEvent(event: FuelEvent) {
         when (event) {
@@ -121,23 +134,27 @@ class FuelController(
             }
 
             FuelEvent.ResetTrip -> {
+                saveTrip()
                 resetTrip()
             }
         }
     }
 
-    /** @param id the kind of car, see [FuelSettings]. */
     fun onConnected(
         obd: ObdClient,
-        id: String,
+        kind: HistoryCar,
     ) {
-        if (id != tripCarId) trip.reset()
-        tripCarId = id
-        car = Car(obd, id)
+        if (kind.id != tripCar?.id) {
+            trip.reset()
+            tripTimes = null
+        }
+        tripCar = kind
+        car = Car(obd, kind.id)
         start()
     }
 
     fun onDisconnected() {
+        saveTrip()
         car = null
         job?.cancel()
         job = null
@@ -163,6 +180,7 @@ class FuelController(
     }
 
     private fun pause() {
+        saveTrip()
         job?.cancel()
         job = null
         host.updateFuel { it.copy(isMeasuring = false, isWaiting = true) }
@@ -181,6 +199,10 @@ class FuelController(
         while (true) {
             val sample = ask(reader::read) ?: return
             trip.add(sample, clock())
+            val now = wallClock()
+            tripTimes = (tripTimes?.first ?: now)..now
+            // Often enough that little is lost when the app is closed in the middle of a drive.
+            if (clock() - savedAt >= SAVE_INTERVAL_MS) saveTrip()
             host.updateFuel { it.copy(use = trip.use(car.settings.correction), isWaiting = false) }
             delay(MainViewModel.LIVE_CYCLE_PAUSE_MS)
         }
@@ -213,6 +235,7 @@ class FuelController(
         if (cc !in FuelUiState.ENGINE_CC || cc == current.engineCc) return
         pause()
         // All fuel so far was calculated with the old size, and so was the correction.
+        tripTimes?.let { host.discardTrip(it.first) }
         resetTrip()
         save(CarFuelSettings(engineCc = cc))
         start()
@@ -228,16 +251,31 @@ class FuelController(
         val connected = car ?: return
         connected.settings = settings
         host.updateFuel { it.copy(settings = settings, use = trip.use(settings.correction)) }
+        saveTrip()
         scope.launch { store.save(connected.id, settings) }
+    }
+
+    /** The current trip only: earlier ones keep the figures they were driven with. */
+    private fun saveTrip() {
+        savedAt = clock()
+        // Until this page was opened the correction isn't loaded: saving would overwrite a good trip with a wrong one.
+        val connected = car?.takeIf { it.support != null } ?: return
+        val times = tripTimes ?: return
+        val kind = tripCar ?: return
+        // Without an average the trip is too short to mean anything.
+        val use = trip.use(connected.settings.correction)?.takeIf { it.averageKmPerLitre != null } ?: return
+        host.saveTrip(SavedTrip(kind, times.first, times.last, use.distanceKm, use.litres))
     }
 
     private fun resetTrip() {
         trip.reset()
+        tripTimes = null
         host.updateFuel { it.copy(use = null, isWaiting = true) }
     }
 
     private companion object {
         const val CC_PER_LITRE = 1000.0
         const val MAX_MISSES = 3
+        const val SAVE_INTERVAL_MS = 30_000L
     }
 }

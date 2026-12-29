@@ -1,15 +1,16 @@
 package com.opencardiag.ui
 
 import com.google.common.truth.Truth.assertThat
-import com.google.common.truth.Truth.assertWithMessage
+import com.opencardiag.core.obd.obd.DtcAdvice
 import com.opencardiag.core.obd.obd.DtcArea
+import com.opencardiag.core.obd.obd.DtcCause
+import com.opencardiag.core.obd.obd.DtcCaution
+import com.opencardiag.core.obd.obd.DtcCheck
 import com.opencardiag.core.obd.obd.DtcCode
 import com.opencardiag.core.obd.obd.DtcFault
 import com.opencardiag.core.obd.obd.DtcPart
+import com.opencardiag.core.obd.obd.DtcUrgency
 import org.junit.Test
-import org.w3c.dom.Element
-import java.io.File
-import javax.xml.parsers.DocumentBuilderFactory
 
 class DtcTextsTest {
     private val texts =
@@ -33,33 +34,34 @@ class DtcTextsTest {
     }
 
     @Test
+    fun `every urgency, caution, cause and check has a text in every language`() {
+        ResourceTexts.assertNamed(
+            "dtc_advice.xml",
+            mapOf(
+                "dtc_urgencies" to DtcUrgency.entries.map { it.name },
+                "dtc_cautions" to DtcCaution.entries.map { it.name },
+                "dtc_causes" to DtcCause.entries.map { it.name },
+                "dtc_checks" to DtcCheck.entries.map { it.name },
+            ),
+        )
+    }
+
+    @Test
+    fun `every code with its own description has advice`() {
+        val codes = ResourceTexts.keyed("values", "dtc_descriptions.xml").getValue("dtc_descriptions").keys
+
+        assertThat(codes.filter { DtcAdvice.of(DtcCode(it)) == null }).isEmpty()
+    }
+
+    @Test
     fun `every part, fault and area is named in every language`() {
-        val expected =
+        ResourceTexts.assertNamed(
+            "dtc_meanings.xml",
             mapOf(
                 "dtc_parts" to DtcPart.entries.map { it.name },
                 "dtc_faults" to DtcFault.entries.map { it.name },
                 "dtc_areas" to DtcArea.entries.map { it.name },
-            )
-        for (language in listOf("values", "values-fa", "values-de", "values-fr", "values-zh")) {
-            val arrays = arrays(File("src/main/res/$language/dtc_meanings.xml"))
-            for ((name, keys) in expected) {
-                val items = Labels.parseKeyedItems(arrays.getValue(name).toTypedArray())
-                assertWithMessage("$language $name").that(items.keys).containsExactlyElementsIn(keys)
-                assertWithMessage("$language $name").that(items.values.filter { it.isBlank() }).isEmpty()
-            }
-        }
-    }
-
-    private fun arrays(file: File): Map<String, List<String>> {
-        val nodes =
-            DocumentBuilderFactory
-                .newInstance()
-                .newDocumentBuilder()
-                .parse(file)
-                .getElementsByTagName("string-array")
-        return (0 until nodes.length).map { nodes.item(it) as Element }.associate { array ->
-            val items = array.getElementsByTagName("item")
-            array.getAttribute("name") to (0 until items.length).map { items.item(it).textContent }
-        }
+            ),
+        )
     }
 }

@@ -1,6 +1,7 @@
 package com.opencardiag.ui
 
 import com.opencardiag.core.obd.obd.DtcCode
+import com.opencardiag.core.obd.obd.DtcKind
 import com.opencardiag.core.obd.obd.FreezeFrame
 import com.opencardiag.core.obd.obd.MonitorReadiness
 import com.opencardiag.data.AdapterAvailability
@@ -8,6 +9,9 @@ import com.opencardiag.data.ConnectionSource
 import com.opencardiag.ui.car.CarChoice
 import com.opencardiag.ui.fuel.FuelEvent
 import com.opencardiag.ui.fuel.FuelUiState
+import com.opencardiag.ui.history.HistoryEvent
+import com.opencardiag.ui.history.HistoryUiState
+import com.opencardiag.ui.history.RecordingUiState
 import com.opencardiag.ui.scan.ScanEvent
 import com.opencardiag.ui.scan.ScanUiState
 
@@ -84,6 +88,10 @@ data class DtcUiState(
     /** Readiness monitors the ECU supports; empty when it reports none or PID 01 couldn't be read. */
     val readiness: List<MonitorReadiness> = emptyList(),
     val diesel: Boolean = false,
+    /** Kinds of codes that couldn't be read or that the car doesn't have: their empty list doesn't mean "none". */
+    val unread: Set<DtcKind> = emptySet(),
+    /** The part of [unread] worth telling: the car should have answered. */
+    val failed: Set<DtcKind> = emptySet(),
 )
 
 /** A saved file waiting for the system share sheet. */
@@ -102,6 +110,8 @@ enum class UserMessage {
     EVAP_STARTED,
     EVAP_FAILED,
     EVAP_NOT_SUPPORTED,
+    RECORDING_SAVED,
+    HISTORY_UNREADABLE,
 }
 
 data class MainUiState(
@@ -121,6 +131,8 @@ data class MainUiState(
     val showEvapConfirm: Boolean = false,
     val fuel: FuelUiState = FuelUiState(),
     val scan: ScanUiState = ScanUiState(),
+    val history: HistoryUiState = HistoryUiState(),
+    val recording: RecordingUiState = RecordingUiState(),
     val message: UserMessage? = null,
     /** True once a connection was attempted: its raw adapter log can be shared, also after a failure. */
     val canShareLog: Boolean = false,
@@ -206,6 +218,15 @@ sealed interface MainEvent {
     data class Scan(
         val event: ScanEvent,
     ) : MainEvent
+
+    data class History(
+        val event: HistoryEvent,
+    ) : MainEvent
+
+    /** Writes the dashboard's values to a file while the live page is open. */
+    data object StartRecording : MainEvent
+
+    data object StopRecording : MainEvent
 
     data object MessageShown : MainEvent
 

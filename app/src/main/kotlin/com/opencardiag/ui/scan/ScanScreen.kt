@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -52,7 +53,7 @@ import com.opencardiag.ui.theme.Spacing
  * The full vehicle scan: start and progress, the result, and the saved files.
  *
  * @param isConnected false when opened from the connect screen, where only the saved scans can be used.
- * @param actuators shown below the scan while connected: tests that do more than read.
+ * @param footer more cards at the end of the page.
  */
 @Composable
 fun ScanContent(
@@ -60,24 +61,26 @@ fun ScanContent(
     isConnected: Boolean,
     onEvent: (ScanEvent) -> Unit,
     modifier: Modifier = Modifier,
-    actuators: @Composable () -> Unit = {},
+    footer: @Composable () -> Unit = {},
 ) {
+    val scroll = rememberScrollState()
+    LaunchedEffect(state.comparison) { if (state.comparison != null) scroll.animateScrollTo(0) }
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
             modifier =
                 Modifier
                     .widthIn(max = Spacing.maxContentWidth)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scroll)
                     .padding(Spacing.lg),
             verticalArrangement = Arrangement.spacedBy(Spacing.lg),
         ) {
+            // First on the page, so that it is in view as soon as it is ready.
+            state.comparison?.let { ScanComparisonCard(it, onClose = { onEvent(ScanEvent.CloseComparison) }) }
             if (isConnected) ScanCard(state, onEvent)
             state.result?.let { ScanResultCards(it, onShare = { name -> onEvent(ScanEvent.Share(name)) }) }
-            SavedScansCard(state.saved, onEvent)
-            if (isConnected) {
-                OptionsCard(state.options, onEvent)
-                actuators()
-            }
+            SavedScansCard(state.saved, state.picked, onEvent)
+            if (isConnected) OptionsCard(state.options, onEvent)
+            footer()
         }
     }
     state.confirmDelete?.let { DeleteDialog(onEvent) }
@@ -133,6 +136,7 @@ private val ScanStep.label: Int
 @Composable
 private fun SavedScansCard(
     saved: List<SavedCapture>,
+    picked: List<String>?,
     onEvent: (ScanEvent) -> Unit,
 ) {
     val locale = LocalConfiguration.current.locales[0]
@@ -140,6 +144,10 @@ private fun SavedScansCard(
     SectionCard(stringResource(R.string.scan_saved_title)) {
         if (saved.isEmpty()) {
             Text(stringResource(R.string.scan_saved_none), style = MaterialTheme.typography.bodyMedium)
+            return@SectionCard
+        }
+        if (picked != null) {
+            ScanPicker(saved, picked, onEvent)
             return@SectionCard
         }
         saved.forEach { file ->
@@ -155,6 +163,11 @@ private fun SavedScansCard(
                 IconButton(onClick = { onEvent(ScanEvent.RequestDelete(file.name)) }) {
                     Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.scan_delete))
                 }
+            }
+        }
+        if (saved.size > 1) {
+            OutlinedButton(onClick = { onEvent(ScanEvent.SetPicking(true)) }) {
+                Text(stringResource(R.string.compare_start))
             }
         }
         Hint(stringResource(R.string.scan_saved_hint))

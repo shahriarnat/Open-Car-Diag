@@ -81,7 +81,7 @@ fun AppRoot(
     val context = LocalContext.current
     // Here, not on the scan's own tab: an automatic scan starts while the live values are showing.
     val keepScreenOn by remember(mainViewModel) {
-        mainViewModel.uiState.map { it.scan.isRunning || it.fuel.isMeasuring }
+        mainViewModel.uiState.map { it.scan.isRunning || it.fuel.isMeasuring || it.recording.isRecording }
     }.collectAsStateWithLifecycle(initialValue = false)
     KeepScreenOn(keepScreenOn)
 

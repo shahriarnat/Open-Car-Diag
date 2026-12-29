@@ -11,6 +11,7 @@ import com.opencardiag.data.ScanOptions
 import com.opencardiag.data.WifiEndpoint
 import com.opencardiag.ui.car.CarChoice
 import com.opencardiag.ui.car.YearBand
+import com.opencardiag.ui.history.HistoryDependencies
 import com.opencardiag.ui.scan.ScanDependencies
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -49,6 +50,7 @@ class MainViewModelTest {
         reportStore,
         ScanDependencies(FakeCaptureStore(), FakeScanSettings(ScanOptions(auto = false)), appVersion = "test"),
         FakeFuelSettings(),
+        HistoryDependencies(FakeHistoryStore(), FakeRecordingStore()),
         backgroundScope,
         clock = { testScheduler.currentTime },
         wallClock = { REPORT_TIME },

@@ -62,7 +62,8 @@ fun ConnectContent(
     onRequestPermission: () -> Unit,
     onConnectWifi: (ConnectionSource.Wifi) -> Unit,
     onShowPortGuide: () -> Unit,
-    onShowSavedScans: () -> Unit,
+    onShowSavedData: () -> Unit,
+    onShowLights: () -> Unit,
     modifier: Modifier = Modifier,
     localNetworkDenied: Boolean = false,
 ) {
@@ -107,9 +108,10 @@ fun ConnectContent(
             }
             AdapterSection(state, onEvent, onRequestPermission)
             WifiCard(enabled = !state.isBusy, permissionDenied = localNetworkDenied, onConnect = onConnectWifi)
+            LinkButton(R.string.lights_open, R.drawable.light_engine, onShowLights)
             LinkButton(R.string.port_guide_open, R.drawable.ic_info, onShowPortGuide)
-            if (state.scan.saved.isNotEmpty()) {
-                LinkButton(R.string.scan_saved_title, R.drawable.ic_search, onShowSavedScans)
+            if (state.scan.saved.isNotEmpty() || !state.history.isEmpty) {
+                LinkButton(R.string.saved_data_title, R.drawable.ic_search, onShowSavedData)
             }
         }
     }
@@ -403,7 +405,8 @@ private fun ConnectPreview() {
             onRequestPermission = {},
             onConnectWifi = {},
             onShowPortGuide = {},
-            onShowSavedScans = {},
+            onShowSavedData = {},
+            onShowLights = {},
         )
     }
 }

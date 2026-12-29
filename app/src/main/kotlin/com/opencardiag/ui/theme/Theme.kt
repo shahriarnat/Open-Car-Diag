@@ -122,6 +122,21 @@ val LocalStatusColors = staticCompositionLocalOf { LightStatus }
 /** Brand logos keep their own colors, so they always sit on white, in the dark theme too. */
 val LogoBackground = Color(0xFFFFFFFF)
 
+/**
+ * The colors of a car's warning lights. They sit on [cluster], dark like an instrument cluster in both themes, where
+ * each has a contrast above 6:1. Always name the color in words too.
+ */
+object LampColors {
+    val cluster = Color(0xFF11181B)
+    val red = Color(0xFFFF6B5E)
+    val amber = Color(0xFFFFB938)
+    val green = Color(0xFF55D37A)
+    val blue = Color(0xFF7DB2FF)
+
+    /** For a light whose color no source names. */
+    val unknown = Color(0xFFDDE4E6)
+}
+
 /** Soft, generous corners: cards read as instrument panels rather than paper. */
 private val OcdShapes =
     Shapes(

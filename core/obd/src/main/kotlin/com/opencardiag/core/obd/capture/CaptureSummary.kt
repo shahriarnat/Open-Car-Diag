@@ -33,6 +33,10 @@ data class CaptureSummary(
     val stored: List<DtcCode>,
     val pending: List<DtcCode>,
     val permanent: List<DtcCode>,
+    /** Kinds of codes the car was not asked for or didn't answer: their empty list does not mean "no codes". */
+    val unread: Set<DtcKind>,
+    /** The part of [unread] worth telling: only CAN cars have permanent codes. */
+    val failed: Set<DtcKind>,
     val tests: List<MonitorTest>,
     val performance: PerformanceTracking?,
     /** Requests the car answered but the app can't decode yet: the to-do list for the next version. */
@@ -80,6 +84,11 @@ fun VehicleCapture.summarize(): CaptureSummary {
         stored = codes(DtcKind.STORED),
         pending = codes(DtcKind.PENDING),
         permanent = codes(DtcKind.PERMANENT),
+        unread = DtcKind.entries.filterNot(::wasRead).toSet(),
+        failed =
+            DtcKind.entries
+                .filterNot { wasRead(it) || (it == DtcKind.PERMANENT && !protocol.isCan) }
+                .toSet(),
         tests =
             monitorAnswers.flatMap {
                 val monitorTests =
@@ -100,6 +109,14 @@ fun VehicleCapture.summarize(): CaptureSummary {
         undecoded = answers.filter { it.isUndecoded() },
     )
 }
+
+/** NO DATA counts: it is how many ECUs say that there are no codes (see `ObdClient.readDtcs`). */
+private fun VehicleCapture.wasRead(kind: DtcKind): Boolean =
+    exchanges.any {
+        it.step == ScanStep.CODES &&
+            it.command == kind.requestCommand &&
+            (it.status == ExchangeStatus.OK || it.status == ExchangeStatus.NO_DATA)
+    }
 
 /** The PID, monitor or test asked for: the byte after the service. */
 private val CapturedExchange.number: Int get() = command.substring(2, 4).toInt(HEX)

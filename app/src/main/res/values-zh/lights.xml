@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide to dashboard lights. Array format: KEY|text, where KEY is a name of WarningLight, LampColor or DtcUrgency. Sources: features/05-dashboard-lights.md. -->
+<resources>
+    <string-array name="light_colors">
+        <item>RED|红色</item>
+        <item>AMBER|黄色</item>
+        <item>GREEN|绿色</item>
+        <item>BLUE|蓝色</item>
+    </string-array>
+    <string-array name="light_urgencies">
+        <item>STOP|请在最近的安全地点停车</item>
+        <item>SOON|请尽快处理</item>
+        <item>LATER|不紧急，但请勿忽视</item>
+    </string-array>
+    <string-array name="light_names">
+        <item>OIL|机油压力</item>
+        <item>COOLANT|发动机温度</item>
+        <item>STOP|STOP（立即停车）</item>
+        <item>BRAKE|制动与手刹</item>
+        <item>DOORS|车门未关</item>
+        <item>CHECK_ENGINE|发动机故障灯</item>
+        <item>BATTERY|蓄电池充电</item>
+        <item>ABS|ABS（防抱死制动）</item>
+        <item>AIRBAG|安全气囊</item>
+        <item>STEERING|助力转向（EPS）</item>
+        <item>TYRES|胎压（TPMS）</item>
+        <item>GEARBOX|自动变速箱</item>
+        <item>ESP|车身稳定控制（ESP）</item>
+        <item>SEAT_BELT|安全带</item>
+        <item>FUEL|燃油不足</item>
+        <item>IMMOBILISER|防盗系统</item>
+        <item>SERVICE|保养</item>
+        <item>LAMP_FAULT|灯泡故障</item>
+        <item>AIRBAG_OFF|副驾驶气囊已关闭</item>
+        <item>CRUISE|定速巡航</item>
+        <item>REAR_FOG|后雾灯</item>
+        <item>FRONT_FOG|前雾灯</item>
+        <item>LOW_BEAM|近光灯</item>
+        <item>HIGH_BEAM|远光灯</item>
+        <item>INDICATORS|转向灯与危险警示灯</item>
+        <item>CNG|使用天然气（CNG）</item>
+        <item>EBD|EBD（制动力分配）</item>
+        <item>WIPERS|自动雨刮</item>
+    </string-array>
+    <string-array name="light_looks">
+        <item>OIL|带一滴油的油壶</item>
+        <item>COOLANT|水波中的温度计，或水温表旁的圆点</item>
+        <item>STOP|“STOP”字样</item>
+        <item>BRAKE|两道弧线之间的圆圈，内有感叹号或字母 P</item>
+        <item>DOORS|车门打开的汽车俯视图</item>
+        <item>CHECK_ENGINE|发动机轮廓，有时带有“CHECK”字样</item>
+        <item>BATTERY|带正负号的蓄电池</item>
+        <item>ABS|圆圈内的字母 ABS</item>
+        <item>AIRBAG|坐着的人，胸前有一个圆球</item>
+        <item>STEERING|方向盘，通常带感叹号</item>
+        <item>TYRES|轮胎截面，内有感叹号</item>
+        <item>GEARBOX|齿轮，通常带感叹号</item>
+        <item>ESP|带打滑痕迹的汽车，有时带“OFF”，或字母 ESP、ESC、ASR</item>
+        <item>SEAT_BELT|系着安全带的人</item>
+        <item>FUEL|加油机，或油量表旁的圆点</item>
+        <item>IMMOBILISER|钥匙，有时带汽车图案</item>
+        <item>SERVICE|扳手</item>
+        <item>LAMP_FAULT|带感叹号的灯泡，或显示屏上的提示</item>
+        <item>AIRBAG_OFF|被划掉的气囊图标，有时带数字 2</item>
+        <item>CRUISE|带箭头的车速表、箭头内的汽车，或“CRUISE”字样</item>
+        <item>REAR_FOG|光线水平并被波浪线穿过的车灯</item>
+        <item>FRONT_FOG|光线倾斜并被波浪线穿过的车灯</item>
+        <item>LOW_BEAM|光线向下倾斜的车灯</item>
+        <item>HIGH_BEAM|光线水平的车灯</item>
+        <item>INDICATORS|一个或两个箭头</item>
+        <item>CNG|带字母 CNG 的气瓶</item>
+        <item>EBD|字母 ABS，下方为 EBD</item>
+        <item>WIPERS|带“AUTO”字样的雨刮</item>
+    </string-array>
+    <string-array name="light_meanings">
+        <item>OIL|发动机机油压力不足。继续运转可能在几分钟内损坏发动机。</item>
+        <item>COOLANT|发动机过热。继续行驶可能使缸盖变形并烧坏缸垫。</item>
+        <item>STOP|存在严重故障。它通常与另一个指示灯同时亮起，后者说明问题所在。</item>
+        <item>BRAKE|手刹已拉起，或制动液不足。如果 ABS 灯同时亮起，则制动力分配（EBD）失效，制动时车辆可能打滑。</item>
+        <item>DOORS|车门、发动机盖或行李箱未完全关闭。</item>
+        <item>CHECK_ENGINE|发动机电脑发现喷油、点火或排放系统故障，并已存储故障码。</item>
+        <item>BATTERY|蓄电池未在充电。车辆依靠剩余电量行驶，耗尽后会熄火。</item>
+        <item>ABS|防抱死系统故障。普通制动仍有效，但急刹车时车轮可能抱死。</item>
+        <item>AIRBAG|安全气囊或安全带预紧器有故障，发生碰撞时可能不起作用。</item>
+        <item>STEERING|电动助力转向有故障。方向盘可能变重，但仍可转向。</item>
+        <item>TYRES|至少有一个轮胎气压不正常，通常是过低。</item>
+        <item>GEARBOX|变速箱电脑发现故障。</item>
+        <item>ESP|常亮：稳定控制或牵引力控制已关闭或有故障。</item>
+        <item>SEAT_BELT|驾驶员未系安全带；部分车型也包括前排乘客。</item>
+        <item>FUEL|燃油已进入备用油量。</item>
+        <item>IMMOBILISER|如果常亮且发动机无法启动，说明车辆未识别钥匙。</item>
+        <item>SERVICE|需要保养，或车辆某个系统有故障。</item>
+        <item>LAMP_FAULT|有一个外部车灯不亮。</item>
+        <item>AIRBAG_OFF|前排乘客安全气囊已关闭。仅在使用后向式儿童座椅时才应如此；其他乘客乘坐时请重新开启。</item>
+        <item>CRUISE|定速巡航已开启。并非所有车型都配备。</item>
+        <item>REAR_FOG|后雾灯已开启。雾散后请关闭，以免使后车驾驶员眩目。</item>
+        <item>FRONT_FOG|前雾灯已开启。</item>
+        <item>LOW_BEAM|近光灯已开启。</item>
+        <item>HIGH_BEAM|远光灯已开启。会车时请切换为近光灯。</item>
+        <item>INDICATORS|转向灯已开启；两个箭头同时亮起表示危险警示灯。</item>
+        <item>CNG|车辆正在使用天然气（双燃料车型）。</item>
+        <item>EBD|电子制动力分配有故障。急刹车时车辆可能打滑。</item>
+        <item>WIPERS|自动雨刮已开启。</item>
+    </string-array>
+    <string-array name="light_actions">
+        <item>OIL|停车并立即熄火。将车停在平地上等待几分钟并检查机油液位。如果偏低，请补充后启动一次：若几秒内灯仍未熄灭，请立即熄火并拖车送修。如果液位正常，请勿启动，应拖车送修。</item>
+        <item>COOLANT|停车、熄火，并至少冷却 30 分钟。高温时切勿打开冷却液盖：沸腾的冷却液会喷出。之后检查冷却液液位。</item>
+        <item>STOP|停车，在找到原因前请勿继续行驶，即使另一个灯的说明允许行驶。查看还有哪个灯亮起：如果是机油灯，请立即熄火。然后呼叫救援。</item>
+        <item>BRAKE|完全松开手刹。如果灯仍亮，请勿行驶，并检查制动液。液位低可能意味着泄漏，再次行驶前请检查制动系统。</item>
+        <item>DOORS|停车，并关紧所有车门、发动机盖和行李箱。</item>
+        <item>CHECK_ENGINE|如果车辆行驶正常，请尽快去维修厂。如果抖动或动力不足，请低速直接前往。故障码会指明检查方向。</item>
+        <item>BATTERY|如果 STOP 灯也亮起，请勿继续行驶：停车并呼叫救援。否则请关闭空调、后窗加热等不必要的用电设备，不要熄火，直接开往维修厂。如果水温升高或方向盘变重，请停车：皮带可能已断裂。</item>
+        <item>ABS|加大车距、轻踩制动，并尽快检查。如果红色制动灯也亮起，请停车。</item>
+        <item>AIRBAG|请尽快到维修厂检查。切勿自行测量或拔下气囊部件：可能会引爆。</item>
+        <item>STEERING|如果方向盘变重，请减速并在安全处停车，然后重新启动发动机。如果灯再次亮起，请低速开往维修厂；若无法安全转向，请呼叫救援。</item>
+        <item>TYRES|减速，在安全处停车并检查四个轮胎。在轮胎冷态下，按车内标签（通常在驾驶员车门处）调整气压。</item>
+        <item>GEARBOX|请平稳驾驶、避免急加速，直接前往变速箱维修厂。变速箱可能为自我保护而保持在某一挡位（跛行模式）。如果车辆顿挫、打滑或无法正常行驶，请停车并拖车。</item>
+        <item>ESP|按一次 ESP 或 ASR 按钮，可能只是被关闭。如果灯仍亮，请在湿滑路面和弯道更加小心，并进行检查。</item>
+        <item>SEAT_BELT|行车前系好安全带。如果正在行驶，请先在安全处停车。</item>
+        <item>FUEL|请在下一个加油站加油。油箱用尽可能损坏燃油泵。</item>
+        <item>IMMOBILISER|关闭点火开关，将其他钥匙和感应卡移开后重试，或使用备用钥匙。若仍无效，请联系厂家服务。</item>
+        <item>SERVICE|如果到了保养时间，请保养并重置提醒。否则请到维修厂读取车辆电脑。</item>
+        <item>LAMP_FAULT|打开车灯、制动灯和转向灯，绕车一圈找出不亮的灯泡，并在夜间行车前更换。</item>
+        <item>EBD|加大车距、轻踩制动，低速直接开往维修厂。如果制动警告也亮起，请停车。</item>
+    </string-array>
+    <string-array name="light_causes">
+        <item>OIL|机油不足或泄漏、机油泵磨损、机油过稀或过旧，或机油压力开关故障。</item>
+        <item>COOLANT|冷却液不足或泄漏、风扇不转（检查保险丝）、节温器卡滞或水泵故障。</item>
+        <item>BRAKE|手刹未完全松开、刹车片磨损、制动液泄漏或液位传感器故障。</item>
+        <item>CHECK_ENGINE|原因很多：油箱盖松动、火花塞老化、传感器故障等。更换任何零件前请先读取故障码。</item>
+        <item>BATTERY|发电机皮带断裂或松弛、发电机故障、电瓶接线柱松动或腐蚀，或蓄电池老化。</item>
+        <item>ABS|轮速传感器脏污或损坏、线路故障、保险丝熔断或 ABS 单元故障。</item>
+        <item>AIRBAG|常见原因：座椅下插头松动、方向盘后的游丝故障，或碰撞后系统未复位。</item>
+        <item>STEERING|蓄电池电量弱、保险丝熔断、线路松动，或转向电机、传感器故障。</item>
+        <item>TYRES|轮胎被扎、天气变冷，或充气、换胎后未复位系统。</item>
+        <item>GEARBOX|变速箱油不足或老化、压力电磁阀故障、过热或蓄电池电量弱。</item>
+        <item>IMMOBILISER|钥匙芯片损坏、附近有其他钥匙、蓄电池电量弱，或点火锁周围的天线故障。</item>
+        <item>LAMP_FAULT|灯泡烧坏、保险丝熔断、灯座腐蚀，或换装了车辆无法识别的 LED 灯泡。</item>
+        <item>EBD|与 ABS 相同：轮速传感器或其线路、保险丝，或 ABS 单元。</item>
+    </string-array>
+    <string-array name="light_flashing">
+        <item>OIL|热机怠速时闪烁是机油压力偏低的早期信号，应与常亮同样处理。</item>
+        <item>STOP|发动机运转时闪烁与常亮含义相同：请停车。</item>
+        <item>CHECK_ENGINE|发动机失火。请停止行驶：未燃烧的燃油会使催化器过热并损坏。</item>
+        <item>TYRES|先闪烁后常亮：通常是系统本身故障，而非轮胎问题。</item>
+        <item>ESP|行驶中闪烁表示车轮正在打滑、系统正在工作。请减速。</item>
+        <item>IMMOBILISER|熄火后每隔几秒闪一次属正常：系统已启用。</item>
+        <item>AIRBAG_OFF|系统有故障：请到维修厂检查。</item>
+        <item>INDICATORS|闪烁异常快表示该侧前或后转向灯灯泡损坏。</item>
+        <item>CNG|短暂闪烁表示正在从汽油切换到天然气。如果热车后仍不停止，则燃气系统有故障。</item>
+        <item>FUEL|Dena 和部分 Samand 车型表示剩余不足 3 升：请立即加油。</item>
+    </string-array>
+    <string-array name="light_cars">
+        <item>COOLANT|Samand 和 Dena：手册要求停车但不要熄火，并联系专业人员。本应用补充：如果看到蒸汽、冷却液流失或机油灯亮起，仍应熄火。</item>
+        <item>STOP|Samand 和 Dena：手册要求在发动机运转状态下停车并联系经销商；但机油灯亮起时必须熄火。</item>
+        <item>ABS|Dena：如果启动时完全不亮，同样表示有故障。标致 206：显示屏可能出现“ABS fault”等提示。打开点火开关时亮约 3 秒只是自检。</item>
+        <item>AIRBAG|Samand 和 Dena：启动时闪烁 6 次后应熄灭。如果常亮或完全不亮，则系统有故障。在 Dena 上，行驶中闪烁也表示故障。</item>
+        <item>GEARBOX|Dena 自动挡：此灯为红色。显示屏上的 S 或雪花不是故障，只是所选的驾驶模式。“PRESS BRAKE”：踩下制动踏板才能离开 P 挡。“SHIFT TO P”：将挡杆置于 P 或 N。据维修网站介绍，较早的标致自动挡（AL4 变速箱：206、207、Pars）没有齿轮图标，而是 S 灯和雪花灯闪烁。</item>
+        <item>FUEL|Samand：视仪表型号，约剩 7 或 8 升。Dena：不足 8 升。标致 206：至少可行驶 50 公里。</item>
+        <item>LAMP_FAULT|Samand 和 Dena：前部或后部灯泡有问题时，显示屏显示“LAMPS FAULT”。</item>
+        <item>AIRBAG_OFF|标致 206：显示屏可能出现“Passenger air bag deactivated”等提示。</item>
+        <item>OIL|Dena：手册要求在继续行驶前联系道路救援。</item>
+        <item>BRAKE|Dena：圆圈内的 P 表示手刹未完全松开。ABS 单元故障也可能触发制动警告。</item>
+        <item>DOORS|Dena：显示屏会显示哪扇门未关，车速超过 10 公里/小时时会发出提示音。</item>
+        <item>CHECK_ENGINE|Dena Plus 涡轮版：如果常亮，手册要求立即前往最近的经销商，并避免长途行驶。</item>
+        <item>BATTERY|Samand 和 Dena：手册说明 STOP 灯会与此灯同时亮起。此时请勿继续行驶。</item>
+        <item>EBD|Dena：位于 ABS 灯旁的独立黄色灯。如果启动时完全不亮，同样表示有故障。</item>
+        <item>STEERING|配备电动转向的 Dena：如果频繁打方向后转向变重但此灯未亮，只是系统的过热保护。停止转动方向盘约 5 分钟后恢复正常。</item>
+        <item>TYRES|配备 TPMS 的 Dena：常亮并伴有提示音表示胎压过低或过高、轮胎过热或传感器电池电量低，详情见车载屏幕。闪烁 5 次后常亮且无提示音，表示系统故障，请联系经销商。</item>
+        <item>ESP|配备 ESP 的 Dena 有两个灯。带 OFF 的灯：已用按钮关闭，车速约 50 公里/小时或下次启动时会自动恢复。带 ESP 的灯常亮：有故障，请联系经销商。</item>
+        <item>SEAT_BELT|Dena：车速超过 5 公里/小时时提示音响一分钟，之后仅保留图标。</item>
+        <item>SERVICE|Dena：仅表示到了定期保养时间。</item>
+        <item>CRUISE|Dena：CRUISE 表示已开启，SET 表示正在保持车速。另一种 Dena 仪表用车速表图标表示已开启，旁边的 OFF 表示未在保持车速。</item>
+        <item>INDICATORS|Dena：急刹车后危险警示灯会自动亮起 5 秒。</item>
+        <item>WIPERS|Dena：转动雨刮拨杆上的控制件即可关闭。手册未说明此灯的颜色。</item>
+    </string-array>
+    <string name="lights_open">这个仪表盘指示灯是什么意思？</string>
+    <string name="lights_title">仪表盘指示灯</string>
+    <string name="lights_stop_first">如果行驶中红灯亮起，请先在安全处停车，再阅读本页。</string>
+    <string name="lights_colors_hint">红色：危险，请停车。黄色：请尽快检查。绿色或蓝色：某功能已开启。</string>
+    <string name="lights_check_hint">打开点火开关时，大多数警告灯会亮几秒后熄灭，这只是自检。</string>
+    <string name="lights_search">名称或形状，例如钥匙或机油</string>
+    <string name="lights_search_clear">清除搜索</string>
+    <string name="lights_all_colors">全部</string>
+    <string name="lights_none_found">没有匹配的指示灯。请尝试其他词语或颜色。</string>
+    <string name="light_information">仅供提示，并非故障</string>
+    <string name="light_action_title">怎么办</string>
+    <string name="light_flashing_title">如果闪烁</string>
+    <string name="light_cars_title">部分车型</string>
+    <string name="light_causes_title">可能原因</string>
+    <string name="light_looks_title">图标样式</string>
+    <string name="light_more">更多</string>
+    <string name="light_less">收起</string>
+    <string name="light_source_handbook">含义来自 Samand、Dena 或标致 206 用户手册。原因和建议也参考通用知识，可能比手册更严格。</string>
+    <string name="light_source_sites">来自维修网站和通用知识，并非我们读过的用户手册。</string>
+    <string name="light_mil_unread">尚未从车辆读取此灯的状态。</string>
+    <string name="light_mil_connect">连接车辆即可查看此灯对应的故障码。</string>
+    <string name="light_show_codes">查看故障码</string>
+    <string name="lights_disclaimer">车辆配备哪些指示灯及其颜色取决于车型和年份。目前已阅读 Samand LX 和 Dena（含 Plus 与涡轮版）手册的警告灯章节，以及标致 206 手册的一部分，尚未阅读 Tara、Rana、Shahin、Quick、Saina、Tiba 或 Pride 的手册。如与您的车辆手册不符，请以手册为准。</string>
+    <string name="lights_display_hint">Dena：机油、温度、STOP、制动、蓄电池、安全带和车门警告以图标形式显示在中间的显示屏上，请勿根据颜色判断。</string>
+</resources>

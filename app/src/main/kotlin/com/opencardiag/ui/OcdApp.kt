@@ -49,8 +49,14 @@ import com.opencardiag.data.ConnectionSource
 import com.opencardiag.data.FileLogStore
 import com.opencardiag.data.LocalNetworkAccess
 import com.opencardiag.ui.fuel.FuelScreen
+import com.opencardiag.ui.history.HistoryDeleteDialog
+import com.opencardiag.ui.history.RecordingPausedBar
+import com.opencardiag.ui.history.SavedTripsCard
+import com.opencardiag.ui.lights.LightGuideScreen
+import com.opencardiag.ui.lights.WarningLight
+import com.opencardiag.ui.lights.milReading
 import com.opencardiag.ui.scan.EvapTestCard
-import com.opencardiag.ui.scan.SavedScansScreen
+import com.opencardiag.ui.scan.SavedDataScreen
 import com.opencardiag.ui.scan.ScanContent
 import com.opencardiag.ui.scan.ScanProgressBar
 import com.opencardiag.ui.theme.Spacing
@@ -69,6 +75,9 @@ private val Tabs =
         TabSpec(MainTab.SCAN, R.string.tab_scan, R.drawable.ic_search),
     )
 
+/** The guide to dashboard lights, over whatever is open. */
+private enum class LightGuide { CLOSED, ALL, CHECK_ENGINE }
+
 /** The Diagnostics section: connect screen, or live data and trouble codes once connected. */
 @Composable
 fun OcdApp(
@@ -79,7 +88,8 @@ fun OcdApp(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val onEvent = viewModel::onEvent
     var showPortGuide by rememberSaveable { mutableStateOf(false) }
-    var showSavedScans by rememberSaveable { mutableStateOf(false) }
+    var showSavedData by rememberSaveable { mutableStateOf(false) }
+    var lightGuide by rememberSaveable { mutableStateOf(LightGuide.CLOSED) }
 
     val permissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -123,10 +133,28 @@ fun OcdApp(
         }
     }
 
+    state.history.confirmDelete?.let { item -> HistoryDeleteDialog(item) { onEvent(MainEvent.History(it)) } }
+
     val connection = state.connection
     when {
+        // First: it opens from a connected car too, which stays connected behind it.
+        lightGuide != LightGuide.CLOSED -> {
+            Scaffold(modifier = modifier, contentWindowInsets = SectionInsets) { padding ->
+                LightGuideScreen(
+                    mil = state.milReading,
+                    onBack = { lightGuide = LightGuide.CLOSED },
+                    onShowCodes = {
+                        lightGuide = LightGuide.CLOSED
+                        onEvent(MainEvent.SelectTab(MainTab.DTC))
+                    },
+                    modifier = Modifier.padding(padding),
+                    focus = WarningLight.CHECK_ENGINE.takeIf { lightGuide == LightGuide.CHECK_ENGINE },
+                )
+            }
+        }
+
         connection is ConnectionUi.Connected -> {
-            ConnectedScaffold(state, connection, onEvent, modifier)
+            ConnectedScaffold(state, connection, onEvent, { lightGuide = LightGuide.CHECK_ENGINE }, modifier)
         }
 
         showPortGuide -> {
@@ -135,12 +163,14 @@ fun OcdApp(
             }
         }
 
-        showSavedScans -> {
+        showSavedData -> {
             Scaffold(modifier = modifier, contentWindowInsets = SectionInsets) { padding ->
-                SavedScansScreen(
+                SavedDataScreen(
                     state = state.scan,
+                    history = state.history,
                     onEvent = { onEvent(MainEvent.Scan(it)) },
-                    onBack = { showSavedScans = false },
+                    onHistoryEvent = { onEvent(MainEvent.History(it)) },
+                    onBack = { showSavedData = false },
                     modifier = Modifier.padding(padding),
                 )
             }
@@ -155,7 +185,8 @@ fun OcdApp(
                     onConnectWifi = connectWifi,
                     localNetworkDenied = localNetworkDenied,
                     onShowPortGuide = { showPortGuide = true },
-                    onShowSavedScans = { showSavedScans = true },
+                    onShowSavedData = { showSavedData = true },
+                    onShowLights = { lightGuide = LightGuide.ALL },
                     modifier = Modifier.padding(padding),
                 )
             }
@@ -176,6 +207,8 @@ private val UserMessage.text: Int
             UserMessage.EVAP_STARTED -> R.string.evap_started
             UserMessage.EVAP_FAILED -> R.string.evap_failed
             UserMessage.EVAP_NOT_SUPPORTED -> R.string.evap_not_supported
+            UserMessage.RECORDING_SAVED -> R.string.recording_saved
+            UserMessage.HISTORY_UNREADABLE -> R.string.history_unreadable
         }
 
 @Composable
@@ -183,6 +216,7 @@ private fun ConnectedScaffold(
     state: MainUiState,
     connection: ConnectionUi.Connected,
     onEvent: (MainEvent) -> Unit,
+    onExplainLight: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -208,15 +242,34 @@ private fun ConnectedScaffold(
                 }
                 // Visible on every tab: a scan makes live values update more slowly.
                 state.scan.progress?.let { ScanProgressBar(it) }
+                RecordingPausedBar(state.recording)
             }
         },
     ) { padding ->
         val contentModifier = Modifier.padding(padding)
         when (state.tab) {
-            MainTab.LIVE -> LiveScreen(state, onEvent, contentModifier)
-            MainTab.FUEL -> FuelScreen(state.fuel, { onEvent(MainEvent.Fuel(it)) }, contentModifier)
-            MainTab.DTC -> DtcContent(state.dtc, state.showClearConfirm, onEvent, contentModifier)
-            MainTab.SCAN -> ScanTab(state, onEvent, contentModifier)
+            MainTab.LIVE -> {
+                LiveScreen(state, onEvent, contentModifier)
+            }
+
+            MainTab.FUEL -> {
+                FuelTab(state, onEvent, contentModifier)
+            }
+
+            MainTab.DTC -> {
+                DtcContent(
+                    state.dtc,
+                    state.showClearConfirm,
+                    onEvent,
+                    contentModifier,
+                    state.history.checks,
+                    onExplainLight,
+                )
+            }
+
+            MainTab.SCAN -> {
+                ScanTab(state, onEvent, contentModifier)
+            }
         }
     }
 }
@@ -242,6 +295,17 @@ private fun TabContent(spec: TabSpec) {
 }
 
 @Composable
+private fun FuelTab(
+    state: MainUiState,
+    onEvent: (MainEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FuelScreen(state.fuel, { onEvent(MainEvent.Fuel(it)) }, modifier) {
+        SavedTripsCard(state.history.trips) { onEvent(MainEvent.History(it)) }
+    }
+}
+
+@Composable
 private fun ScanTab(
     state: MainUiState,
     onEvent: (MainEvent) -> Unit,
@@ -252,7 +316,7 @@ private fun ScanTab(
         isConnected = true,
         onEvent = { onEvent(MainEvent.Scan(it)) },
         modifier = modifier,
-        actuators = { EvapTestCard(state.showEvapConfirm, onEvent) },
+        footer = { EvapTestCard(state.showEvapConfirm, onEvent) },
     )
 }
 

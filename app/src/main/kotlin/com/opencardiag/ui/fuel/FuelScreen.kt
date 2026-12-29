@@ -52,13 +52,14 @@ fun FuelScreen(
     state: FuelUiState,
     onEvent: (FuelEvent) -> Unit,
     modifier: Modifier = Modifier,
+    footer: @Composable () -> Unit = {},
 ) {
     LifecycleStartEffect(Unit) {
         onEvent(FuelEvent.SetActive(true))
         onStopOrDispose { onEvent(FuelEvent.SetActive(false)) }
     }
     var dialog by rememberSaveable { mutableStateOf<FuelDialog?>(null) }
-    FuelContent(state, onEvent, onOpen = { dialog = it }, modifier = modifier)
+    FuelContent(state, onEvent, onOpen = { dialog = it }, modifier = modifier, footer = footer)
     // Nobody should type while driving: a dialog left open goes away as soon as the car moves.
     dialog?.takeIf { state.canEdit }?.let { FuelDialogHost(it, state, onEvent, onDismiss = { dialog = null }) }
 }
@@ -69,6 +70,7 @@ internal fun FuelContent(
     onEvent: (FuelEvent) -> Unit,
     onOpen: (FuelDialog) -> Unit,
     modifier: Modifier = Modifier,
+    footer: @Composable () -> Unit = {},
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -103,6 +105,7 @@ internal fun FuelContent(
                     Hint(stringResource(R.string.economy_safety))
                 }
             }
+            footer()
         }
     }
 }

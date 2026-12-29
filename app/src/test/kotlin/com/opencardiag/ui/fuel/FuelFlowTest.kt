@@ -14,12 +14,17 @@ import com.opencardiag.ui.ConnectionUi
 import com.opencardiag.ui.FakeCaptureStore
 import com.opencardiag.ui.FakeDashboardSettings
 import com.opencardiag.ui.FakeFuelSettings
+import com.opencardiag.ui.FakeHistoryStore
 import com.opencardiag.ui.FakeLogStore
+import com.opencardiag.ui.FakeRecordingStore
 import com.opencardiag.ui.FakeReportStore
 import com.opencardiag.ui.FakeScanSettings
 import com.opencardiag.ui.FakeTransportFactory
 import com.opencardiag.ui.MainEvent
 import com.opencardiag.ui.MainViewModel
+import com.opencardiag.ui.history.HistoryDependencies
+import com.opencardiag.ui.history.HistoryEvent
+import com.opencardiag.ui.history.HistoryItem
 import com.opencardiag.ui.scan.ScanDependencies
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -39,6 +44,8 @@ import org.junit.Test
 class FuelFlowTest {
     private val dispatcher = StandardTestDispatcher()
     private val settings = FakeFuelSettings()
+    private val history = FakeHistoryStore()
+    private val trips get() = history.history.value.trips
     private val bluetooth = ConnectionSource.Bluetooth(FakeTransportFactory.ADAPTER)
 
     @Before
@@ -79,8 +86,10 @@ class FuelFlowTest {
                 FakeReportStore(),
                 ScanDependencies(FakeCaptureStore(), FakeScanSettings(ScanOptions(auto = false)), appVersion = "test"),
                 settings,
+                HistoryDependencies(history, FakeRecordingStore()),
                 backgroundScope,
                 clock = { testScheduler.currentTime },
+                wallClock = { testScheduler.currentTime },
             )
         connect(viewModel, source)
         return viewModel
@@ -354,5 +363,83 @@ class FuelFlowTest {
                 assertThat(viewModel.fuel.support).isEqualTo(FuelSupport.Unavailable(obstacle))
                 assertThat(viewModel.fuel.isMeasuring).isFalse()
             }
+        }
+
+    @Test
+    fun `a trip is saved while it goes on, once, and continues after a reconnect`() =
+        runTest(dispatcher) {
+            val car = SteadyCar()
+            val viewModel = open(car)
+            viewModel.fuel(FuelEvent.SetEngineSize(1600))
+            drive(seconds = 5)
+            assertThat(trips).isEmpty()
+
+            drive(seconds = 120)
+            val first = trips.single()
+            assertThat(first.km).isGreaterThan(1.0)
+            assertThat(first.kmPerLitre).isGreaterThan(5.0)
+
+            viewModel.onEvent(MainEvent.Disconnect)
+            viewModel.fuel(FuelEvent.SetActive(false))
+            runCurrent()
+            connect(viewModel)
+            drive(seconds = 60)
+            viewModel.fuel(FuelEvent.SetActive(false))
+            runCurrent()
+            assertThat(trips.single().startedAt).isEqualTo(first.startedAt)
+            assertThat(trips.single().km).isGreaterThan(first.km + 1)
+        }
+
+    @Test
+    fun `a reset keeps the old trip, a new engine size discards the wrong one`() =
+        runTest(dispatcher) {
+            val viewModel = open(SteadyCar())
+            viewModel.fuel(FuelEvent.SetEngineSize(1600))
+            drive(seconds = 60)
+            viewModel.fuel(FuelEvent.ResetTrip)
+            drive(seconds = 60)
+            assertThat(trips).hasSize(2)
+            val kept = trips.last()
+
+            viewModel.fuel(FuelEvent.SetEngineSize(2000))
+            runCurrent()
+            assertThat(trips).containsExactly(kept)
+            viewModel.fuel(FuelEvent.SetActive(false))
+        }
+
+    @Test
+    fun `a deleted trip does not come back while it goes on`() =
+        runTest(dispatcher) {
+            val viewModel = open(SteadyCar())
+            viewModel.fuel(FuelEvent.SetEngineSize(1600))
+            drive(seconds = 60)
+            val item = HistoryItem.Trip(trips.single().startedAt)
+
+            viewModel.onEvent(MainEvent.History(HistoryEvent.RequestDelete(item)))
+            assertThat(trips).hasSize(1)
+            viewModel.onEvent(MainEvent.History(HistoryEvent.ConfirmDelete))
+            drive(seconds = 60)
+            assertThat(trips).isEmpty()
+            viewModel.fuel(FuelEvent.SetActive(false))
+        }
+
+    @Test
+    fun `reconnecting without opening the page leaves the corrected trip alone`() =
+        runTest(dispatcher) {
+            val viewModel = open(SteadyCar())
+            viewModel.fuel(FuelEvent.SetEngineSize(1600))
+            drive(seconds = 200)
+            viewModel.fuel(FuelEvent.Correct(realKmPerLitre = 12.0))
+            viewModel.fuel(FuelEvent.SetActive(false))
+            viewModel.onEvent(MainEvent.Disconnect)
+            runCurrent()
+            val saved = trips.single()
+            assertThat(saved.kmPerLitre).isWithin(0.1).of(12.0)
+
+            viewModel.onEvent(MainEvent.Connect(bluetooth))
+            advanceUntilIdle()
+            viewModel.onEvent(MainEvent.Disconnect)
+            runCurrent()
+            assertThat(trips).containsExactly(saved)
         }
 }

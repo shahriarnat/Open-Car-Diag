@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saved data: trouble-code history, trips, recordings, and the comparison of two scans. -->
+<resources>
+    <string name="saved_data_title">Données enregistrées</string>
+    <string name="delete_forever">Cette action est définitive.</string>
+    <string name="show_all">Tout afficher</string>
+    <string name="show_less">Afficher moins</string>
+    <string name="code_history_title">Historique des codes défaut</string>
+    <string name="history_hint">Reste sur ce téléphone et ne contient aucun VIN. Les voitures du même modèle partagent leurs entrées.</string>
+    <string name="history_demo">Voiture de démonstration</string>
+    <string name="history_car_unknown">Modèle non choisi</string>
+    <string name="history_period">Du %1$s au %2$s</string>
+    <string name="history_times">Même résultat à chaque fois. Lectures : %1$s</string>
+    <string name="history_cleared">Codes défaut effacés</string>
+    <string name="history_no_codes">Aucun code défaut</string>
+    <string name="history_delete">Supprimer l’historique</string>
+    <string name="history_delete_title">Supprimer tout l’historique des codes défaut ?</string>
+    <string name="history_unreadable">Impossible de lire l’historique enregistré.</string>
+    <string name="trips_title">Trajets enregistrés</string>
+    <string name="trips_hint">Un trajet est enregistré automatiquement dès qu’il est assez long pour une moyenne.</string>
+    <string name="trip_delete">Supprimer ce trajet</string>
+    <string name="trip_delete_title">Supprimer ce trajet ?</string>
+    <string name="recording_start">Enregistrer</string>
+    <string name="recording_stop">Arrêter l’enregistrement</string>
+    <string name="recording_running">Enregistrement en cours. Lignes : %1$s</string>
+    <string name="recording_keep_open">Seulement tant que cette page est ouverte. Un autre onglet la met en pause.</string>
+    <string name="recording_paused">Enregistrement en pause : ouvrez les données en direct pour continuer.</string>
+    <string name="recording_saved">Enregistrement sauvegardé.</string>
+    <string name="recordings_title">Enregistrements</string>
+    <string name="recordings_hint">Tableaux CSV pour Excel ou Google Sheets, sans VIN ni nom d’adaptateur.</string>
+    <string name="recording_share">Partager cet enregistrement</string>
+    <string name="recording_delete">Supprimer cet enregistrement</string>
+    <string name="recording_delete_title">Supprimer cet enregistrement ?</string>
+    <string name="compare_start">Comparer deux scans</string>
+    <string name="compare_pick">Choisissez deux scans à comparer.</string>
+    <string name="compare_title">Ce qui a changé</string>
+    <string name="compare_close">Fermer</string>
+    <string name="compare_new">Nouveau</string>
+    <string name="compare_confirmed">Maintenant confirmé</string>
+    <string name="compare_still_there">Toujours présent</string>
+    <string name="compare_gone">Disparu</string>
+    <string name="compare_uncertain">Incertain : un scan n’a pas pu lire tous les codes</string>
+    <string name="compare_no_codes">Aucun des deux scans n’a trouvé de code défaut.</string>
+    <string name="compare_tests">Autotests dont le résultat a changé</string>
+    <string name="compare_warn_car">Ces scans viennent de deux voitures différentes.</string>
+    <string name="compare_warn_software">Le logiciel du calculateur diffère : autre voiture ou mise à jour.</string>
+    <string name="compare_warn_protocol">Les protocoles diffèrent : il s’agit probablement de deux voitures.</string>
+    <string name="compare_warn_incomplete">Au moins un scan a été interrompu.</string>
+    <string name="compare_warn_codes">Au moins un scan n’a pas pu lire tous les codes défaut.</string>
+</resources>

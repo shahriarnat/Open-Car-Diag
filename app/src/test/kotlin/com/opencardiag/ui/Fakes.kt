@@ -13,8 +13,12 @@ import com.opencardiag.data.ConnectionSource
 import com.opencardiag.data.DashboardLayout
 import com.opencardiag.data.DashboardSettings
 import com.opencardiag.data.FuelSettings
+import com.opencardiag.data.History
+import com.opencardiag.data.HistoryStore
 import com.opencardiag.data.LogStore
+import com.opencardiag.data.RecordingStore
 import com.opencardiag.data.SavedCapture
+import com.opencardiag.data.SavedRecording
 import com.opencardiag.data.ScanOptions
 import com.opencardiag.data.ScanSettings
 import com.opencardiag.data.TransportFactory
@@ -127,4 +131,41 @@ internal class FakeFuelSettings : FuelSettings {
     ) {
         saved[car] = settings
     }
+}
+
+internal class FakeHistoryStore : HistoryStore {
+    override val history = MutableStateFlow(History())
+
+    override suspend fun load() = Unit
+
+    override suspend fun update(change: (History) -> History) {
+        history.value = change(history.value)
+    }
+}
+
+internal class FakeRecordingStore : RecordingStore {
+    val files = linkedMapOf<String, String>()
+    var failAppend = false
+
+    override suspend fun list(): List<SavedRecording> =
+        files.map { (name, text) -> SavedRecording(name, 0, text.length.toLong()) }
+
+    override suspend fun create(
+        atMillis: Long,
+        text: String,
+    ): String = "recording-${files.size + 1}.csv".also { files[it] = text }
+
+    override suspend fun append(
+        name: String,
+        text: String,
+    ) {
+        if (failAppend) throw IOException("disk full")
+        files[name] = files.getValue(name) + text
+    }
+
+    override suspend fun delete(name: String) {
+        files -= name
+    }
+
+    override suspend fun uri(name: String): String = "content://test/$name"
 }

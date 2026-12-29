@@ -37,6 +37,8 @@ import com.opencardiag.R
 import com.opencardiag.core.obd.obd.DtcCode
 import com.opencardiag.core.obd.obd.MonitorReadiness
 import com.opencardiag.core.obd.obd.ReadinessMonitor
+import com.opencardiag.data.CodeCheck
+import com.opencardiag.ui.history.CodeHistoryCard
 import com.opencardiag.ui.theme.LocalStatusColors
 import com.opencardiag.ui.theme.OcdTheme
 import com.opencardiag.ui.theme.Spacing
@@ -47,6 +49,8 @@ fun DtcContent(
     showClearConfirm: Boolean,
     onEvent: (MainEvent) -> Unit,
     modifier: Modifier = Modifier,
+    checks: List<CodeCheck> = emptyList(),
+    onExplainLight: () -> Unit = {},
 ) {
     val texts = rememberDtcTexts()
 
@@ -96,16 +100,20 @@ fun DtcContent(
 
                 dtc.loaded -> {
                     StatusCard(milOn = dtc.milOn, hasCodes = dtc.stored.isNotEmpty())
+                    TextButton(onClick = onExplainLight) { Text(stringResource(R.string.lights_open)) }
                     VinRow(dtc.vin)
                     ReadinessCard(dtc.readiness, dtc.diesel)
                     CodeSection(stringResource(R.string.stored_codes), dtc.stored, texts)
                     if (dtc.stored.isEmpty()) Text(stringResource(R.string.no_stored_codes))
-                    CodeSection(stringResource(R.string.pending_codes), dtc.pending, texts)
+                    val pendingHint = stringResource(R.string.advice_pending_hint)
+                    CodeSection(stringResource(R.string.pending_codes), dtc.pending, texts, hint = pendingHint)
                     val permanentHint = stringResource(R.string.permanent_hint)
                     CodeSection(stringResource(R.string.permanent_codes), dtc.permanent, texts, hint = permanentHint)
+                    UnreadCodes(dtc.failed)
                     dtc.freezeFrame?.let { FreezeFrameCard(it) }
                 }
             }
+            CodeHistoryCard(checks) { onEvent(MainEvent.History(it)) }
         }
     }
 
@@ -178,52 +186,6 @@ private fun VinRow(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(vin ?: stringResource(R.string.not_available), style = MaterialTheme.typography.bodyLarge)
-    }
-}
-
-@Composable
-private fun CodeSection(
-    title: String,
-    codes: List<DtcCode>,
-    texts: DtcTexts,
-    modifier: Modifier = Modifier,
-    hint: String? = null,
-) {
-    if (codes.isEmpty()) return
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-        Text(title, style = MaterialTheme.typography.titleMedium)
-        if (hint != null) {
-            Text(
-                hint,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        codes.forEach { code -> CodeCard(code, texts.describe(code)) }
-    }
-}
-
-@Composable
-private fun CodeCard(
-    code: DtcCode,
-    description: String,
-    modifier: Modifier = Modifier,
-) {
-    OutlinedCard(modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
-        Column(modifier = Modifier.padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(code.value, style = MaterialTheme.typography.titleLarge)
-                Text(
-                    stringResource(Labels.dtcSystem(code.system)),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Text(description, style = MaterialTheme.typography.bodyMedium)
-        }
     }
 }
 

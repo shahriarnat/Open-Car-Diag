@@ -19,6 +19,7 @@ import com.opencardiag.ui.Dates
 import com.opencardiag.ui.DtcTexts
 import com.opencardiag.ui.Labels
 import com.opencardiag.ui.pidLabel
+import com.opencardiag.ui.title
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -80,6 +81,10 @@ class PdfReportStore(
         blocks += codeBlocks(ctx.getString(R.string.stored_codes), report.stored, texts)
         blocks += codeBlocks(ctx.getString(R.string.pending_codes), report.pending, texts)
         blocks += codeBlocks(ctx.getString(R.string.permanent_codes), report.permanent, texts)
+        report.unread.forEach {
+            val text = ctx.getString(R.string.codes_not_read, ctx.getString(it.title))
+            blocks += Block(Style.BODY, text, alert = true)
+        }
 
         blocks += readinessBlocks(ctx, report)
 

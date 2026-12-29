@@ -29,6 +29,7 @@ import com.opencardiag.core.obd.obd.PidValue
 import com.opencardiag.ui.Hint
 import com.opencardiag.ui.Labels
 import com.opencardiag.ui.SectionCard
+import com.opencardiag.ui.UnreadCodes
 import com.opencardiag.ui.pidLabel
 import com.opencardiag.ui.rememberDtcTexts
 import com.opencardiag.ui.theme.Spacing
@@ -151,7 +152,8 @@ private fun CodesCard(summary: CaptureSummary) {
                 R.string.pending_codes to summary.pending - summary.stored.toSet(),
                 R.string.permanent_codes to summary.permanent,
             )
-        if (groups.all { it.second.isEmpty() }) {
+        UnreadCodes(summary.failed)
+        if (summary.failed.isEmpty() && groups.all { it.second.isEmpty() }) {
             Text(stringResource(R.string.scan_no_codes), style = MaterialTheme.typography.bodyMedium)
         }
         groups.filter { it.second.isNotEmpty() }.forEach { (title, codes) -> CodeGroup(title, codes) }
@@ -190,7 +192,7 @@ private fun TestsCard(tests: List<MonitorTest>) {
 }
 
 @Composable
-private fun TestRow(test: MonitorTest) {
+internal fun TestRow(test: MonitorTest) {
     val locale = LocalConfiguration.current.locales[0]
     val format = { value: Double -> Labels.formatTestValue(value, locale) }
     val subject = stringResource(Labels.testSubject(test.subject))

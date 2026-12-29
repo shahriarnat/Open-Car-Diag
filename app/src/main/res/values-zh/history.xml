@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saved data: trouble-code history, trips, recordings, and the comparison of two scans. -->
+<resources>
+    <string name="saved_data_title">已保存的数据</string>
+    <string name="delete_forever">此操作无法撤销。</string>
+    <string name="show_all">显示全部</string>
+    <string name="show_less">收起</string>
+    <string name="code_history_title">故障码历史</string>
+    <string name="history_hint">仅保存在本手机上，不含车架号。同型号车辆共用记录。</string>
+    <string name="history_demo">演示车辆</string>
+    <string name="history_car_unknown">未选择车型</string>
+    <string name="history_period">%1$s 至 %2$s</string>
+    <string name="history_times">每次结果相同。读取次数：%1$s</string>
+    <string name="history_cleared">故障码已清除</string>
+    <string name="history_no_codes">无故障码</string>
+    <string name="history_delete">删除历史</string>
+    <string name="history_delete_title">删除全部故障码历史？</string>
+    <string name="history_unreadable">无法读取已保存的历史。</string>
+    <string name="trips_title">已保存的行程</string>
+    <string name="trips_hint">行程长到足以计算平均值时会自动保存。</string>
+    <string name="trip_delete">删除此行程</string>
+    <string name="trip_delete_title">删除此行程？</string>
+    <string name="recording_start">记录</string>
+    <string name="recording_stop">停止记录</string>
+    <string name="recording_running">正在记录。已有行数：%1$s</string>
+    <string name="recording_keep_open">仅在此页面打开时记录，切换标签页会暂停。</string>
+    <string name="recording_paused">记录已暂停：打开实时数据即可继续。</string>
+    <string name="recording_saved">记录已保存。</string>
+    <string name="recordings_title">记录文件</string>
+    <string name="recordings_hint">CSV 表格，可用 Excel 或 Google 表格打开，不含车架号和适配器名称。</string>
+    <string name="recording_share">分享此记录</string>
+    <string name="recording_delete">删除此记录</string>
+    <string name="recording_delete_title">删除此记录？</string>
+    <string name="compare_start">比较两次扫描</string>
+    <string name="compare_pick">请选择两次扫描进行比较。</string>
+    <string name="compare_title">变化情况</string>
+    <string name="compare_close">关闭</string>
+    <string name="compare_new">新出现</string>
+    <string name="compare_confirmed">现已确认</string>
+    <string name="compare_still_there">仍然存在</string>
+    <string name="compare_gone">已消失</string>
+    <string name="compare_uncertain">不确定：其中一次扫描未能读取全部故障码</string>
+    <string name="compare_no_codes">两次扫描均未发现故障码。</string>
+    <string name="compare_tests">结果发生变化的自检项目</string>
+    <string name="compare_warn_car">这两次扫描来自不同的车辆。</string>
+    <string name="compare_warn_software">控制单元软件不同：可能是另一辆车，或已更新。</string>
+    <string name="compare_warn_protocol">两次扫描使用的协议不同：可能是两辆不同的车。</string>
+    <string name="compare_warn_incomplete">至少有一次扫描提前结束。</string>
+    <string name="compare_warn_codes">至少有一次扫描未能读取全部故障码。</string>
+</resources>
