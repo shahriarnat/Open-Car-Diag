@@ -16,7 +16,10 @@ import com.opencardiag.R
 import com.opencardiag.core.obd.obd.DtcCode
 import com.opencardiag.data.LanguageSettings
 import com.opencardiag.ui.Dates
+import com.opencardiag.ui.DtcTexts
 import com.opencardiag.ui.Labels
+import com.opencardiag.ui.pidLabel
+import com.opencardiag.ui.title
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -55,7 +58,7 @@ class PdfReportStore(
         report: DiagnosticReport,
     ): List<Block> {
         val locale = ctx.resources.configuration.locales[0]
-        val descriptions = Labels.parseDtcDescriptions(ctx.resources.getStringArray(R.array.dtc_descriptions))
+        val texts = DtcTexts.from(ctx.resources)
         val blocks = mutableListOf<Block>()
         blocks += Block(Style.TITLE, ctx.getString(R.string.report_title))
         val created = Dates.formatDateTime(report.createdAtMillis, locale)
@@ -75,8 +78,13 @@ class PdfReportStore(
             null -> Unit
         }
         if (report.stored.isEmpty()) blocks += Block(Style.BODY, ctx.getString(R.string.no_stored_codes))
-        blocks += codeBlocks(ctx, ctx.getString(R.string.stored_codes), report.stored, descriptions)
-        blocks += codeBlocks(ctx, ctx.getString(R.string.pending_codes), report.pending, descriptions)
+        blocks += codeBlocks(ctx.getString(R.string.stored_codes), report.stored, texts)
+        blocks += codeBlocks(ctx.getString(R.string.pending_codes), report.pending, texts)
+        blocks += codeBlocks(ctx.getString(R.string.permanent_codes), report.permanent, texts)
+        report.unread.forEach {
+            val text = ctx.getString(R.string.codes_not_read, ctx.getString(it.title))
+            blocks += Block(Style.BODY, text, alert = true)
+        }
 
         blocks += readinessBlocks(ctx, report)
 
@@ -89,7 +97,7 @@ class PdfReportStore(
                         "${Labels.formatValue(it, item.unit, locale)} ${ctx.getString(Labels.unit(item.unit))}"
                     }
                         ?: ctx.getString(R.string.value_unknown)
-                blocks += Block(Style.ROW, ctx.getString(Labels.pid(item.key)), value)
+                blocks += Block(Style.ROW, ctx.resources.pidLabel(item.key), value)
             }
         }
         blocks += Block(Style.MUTED, ctx.getString(R.string.report_footer))
@@ -135,22 +143,13 @@ class PdfReportStore(
     }
 
     private fun codeBlocks(
-        ctx: Context,
         title: String,
         codes: List<DtcCode>,
-        descriptions: Map<String, String>,
+        texts: DtcTexts,
     ): List<Block> {
         if (codes.isEmpty()) return emptyList()
         return listOf(Block(Style.BODY, title)) +
-            codes.map { code ->
-                val fallback =
-                    when {
-                        code.isManufacturerSpecific -> R.string.dtc_manufacturer_specific
-                        else -> R.string.dtc_unknown_description
-                    }
-                val description = descriptions[code.value] ?: ctx.getString(fallback)
-                Block(Style.ROW, description, code.value, alert = true)
-            }
+            codes.map { code -> Block(Style.ROW, texts.describe(code), code.value, alert = true) }
     }
 
     private fun render(

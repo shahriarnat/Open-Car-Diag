@@ -72,7 +72,7 @@ fun LiveChartContent(
     val current = format(chart.samples.lastOrNull { it.value != null }?.value)
     val low = format(values.minOrNull())
     val high = format(values.maxOrNull())
-    val label = stringResource(Labels.pid(chart.key))
+    val label = pidLabel(chart.key)
     val unit = stringResource(Labels.unit(chart.unit))
     val description = stringResource(R.string.chart_description, label, current, low, high, unit)
     val seconds = NumberFormat.getIntegerInstance(locale).format(chart.windowMs / MS_PER_SECOND)

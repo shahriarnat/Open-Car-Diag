@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Words from which descriptions of generic (SAE J2012) codes are built: "part position: fault". Format: KEY|text,
+  where KEY is a name of DtcPart, DtcFault or DtcArea. Hand-written texts in dtc_descriptions.xml take precedence.
+-->
+<resources>
+    <string-array name="dtc_parts">
+        <item>AIR_FLOW_SENSOR|空气流量传感器（MAF）</item>
+        <item>MANIFOLD_PRESSURE_SENSOR|进气压力传感器（MAP）</item>
+        <item>INTAKE_TEMP_SENSOR|进气温度传感器</item>
+        <item>COOLANT_TEMP_SENSOR|冷却液温度传感器</item>
+        <item>COOLANT_TEMP|冷却液温度</item>
+        <item>THERMOSTAT|节温器，冷却液温度</item>
+        <item>THROTTLE_SENSOR|节气门位置传感器</item>
+        <item>THROTTLE_MOTOR|节气门电机</item>
+        <item>PEDAL_SENSOR|加速踏板传感器</item>
+        <item>FUEL_TEMP_SENSOR|燃油温度传感器</item>
+        <item>FUEL_RAIL_SENSOR|燃油轨压力传感器</item>
+        <item>FUEL_RAIL_PRESSURE|燃油轨压力</item>
+        <item>OIL_TEMP_SENSOR|机油温度传感器</item>
+        <item>OIL_PRESSURE_SENSOR|机油压力传感器</item>
+        <item>OXYGEN_SENSOR|氧传感器</item>
+        <item>OXYGEN_SENSOR_HEATER|氧传感器加热器</item>
+        <item>FUEL_MIXTURE|混合气</item>
+        <item>FUEL_MIXTURE_IDLE|怠速混合气</item>
+        <item>FUEL_MIXTURE_REAR|催化器后混合气</item>
+        <item>INJECTOR|喷油器</item>
+        <item>FUEL_PUMP|燃油泵</item>
+        <item>BOOST_PRESSURE|增压压力</item>
+        <item>BOOST_SENSOR|增压压力传感器</item>
+        <item>ENGINE_SPEED|发动机转速</item>
+        <item>CYLINDER|气缸</item>
+        <item>CYLINDERS|多个或随机气缸</item>
+        <item>KNOCK_SENSOR|爆震传感器</item>
+        <item>CRANKSHAFT_SENSOR|曲轴位置传感器</item>
+        <item>CAMSHAFT_SENSOR|凸轮轴位置传感器</item>
+        <item>CAMSHAFT_TIMING|凸轮轴正时</item>
+        <item>VALVE_TIMING_ACTUATOR|可变气门正时执行器</item>
+        <item>IGNITION_COIL|点火线圈</item>
+        <item>EGR|EGR 系统</item>
+        <item>EGR_SENSOR|EGR 传感器</item>
+        <item>SECONDARY_AIR|二次空气系统</item>
+        <item>CATALYST|催化转化器</item>
+        <item>EVAP_SYSTEM|燃油蒸气（EVAP）系统</item>
+        <item>PURGE_VALVE|炭罐电磁阀</item>
+        <item>VENT_VALVE|炭罐通风阀</item>
+        <item>EVAP_PRESSURE_SENSOR|蒸发系统压力传感器</item>
+        <item>FUEL_LEVEL_SENSOR|燃油液位传感器</item>
+        <item>EXHAUST_PRESSURE_SENSOR|排气压力传感器</item>
+        <item>COOLING_FAN|冷却风扇</item>
+        <item>SPEED_SENSOR|车速传感器</item>
+        <item>IDLE_SPEED|怠速</item>
+        <item>AC_PRESSURE_SENSOR|空调压力传感器</item>
+        <item>AC_RELAY|空调离合器继电器</item>
+        <item>STEERING_PRESSURE_SENSOR|动力转向压力传感器</item>
+        <item>SYSTEM_VOLTAGE|系统电压</item>
+        <item>ECU|发动机控制单元</item>
+        <item>SENSOR_SUPPLY|传感器供电</item>
+        <item>ALTERNATOR|发电机</item>
+        <item>STARTER_RELAY|起动机继电器</item>
+        <item>MAIN_RELAY|主继电器</item>
+        <item>WARNING_LIGHT|发动机故障灯</item>
+        <item>TRANSMISSION|变速箱</item>
+        <item>GEAR_SELECTOR_SENSOR|挡位传感器</item>
+        <item>TRANSMISSION_TEMP_SENSOR|变速箱油温传感器</item>
+        <item>INPUT_SPEED_SENSOR|变速箱输入转速传感器</item>
+        <item>OUTPUT_SPEED_SENSOR|变速箱输出转速传感器</item>
+        <item>GEAR|挡位</item>
+        <item>CONVERTER_CLUTCH|变矩器离合器</item>
+        <item>PRESSURE_SOLENOID|压力控制电磁阀</item>
+        <item>SHIFT_SOLENOID|换挡电磁阀</item>
+        <item>DATA_BUS|数据总线</item>
+        <item>ABS_UNIT|ABS 控制单元</item>
+        <item>STEERING_UNIT|转向控制单元</item>
+        <item>BODY_UNIT|车身控制单元</item>
+        <item>AIRBAG_UNIT|安全气囊控制单元</item>
+        <item>INSTRUMENT_CLUSTER|组合仪表</item>
+    </string-array>
+    <string-array name="dtc_faults">
+        <item>MALFUNCTION|功能异常</item>
+        <item>CIRCUIT|电路故障</item>
+        <item>RANGE|数值不合理</item>
+        <item>LOW|信号过低</item>
+        <item>HIGH|信号过高</item>
+        <item>INTERMITTENT|信号间歇</item>
+        <item>NO_SIGNAL|无信号</item>
+        <item>SLOW|响应缓慢</item>
+        <item>NO_ACTIVITY|无活动</item>
+        <item>LEAN|过稀</item>
+        <item>RICH|过浓</item>
+        <item>BALANCE|做功不均</item>
+        <item>MISFIRE|失火</item>
+        <item>EFFICIENCY|效率过低</item>
+        <item>FLOW_LOW|流量不足</item>
+        <item>FLOW_HIGH|流量过大</item>
+        <item>LEAK|泄漏</item>
+        <item>TOO_LOW|过低</item>
+        <item>TOO_HIGH|过高</item>
+        <item>ADVANCED|过度提前</item>
+        <item>RETARDED|过度滞后</item>
+        <item>CORRELATION|信号不一致</item>
+        <item>STUCK_OFF|卡在关闭位置</item>
+        <item>STUCK_ON|卡在开启位置</item>
+        <item>WRONG_RATIO|传动比错误</item>
+        <item>INTERNAL|内部故障</item>
+        <item>LOST|通信中断</item>
+    </string-array>
+    <string-array name="dtc_areas">
+        <item>FUEL_AIR|燃油和空气</item>
+        <item>IGNITION|点火</item>
+        <item>EMISSIONS|排放控制</item>
+        <item>SPEED_IDLE|车速、怠速和电气</item>
+        <item>COMPUTER|控制单元</item>
+        <item>TRANSMISSION|变速箱</item>
+        <item>HYBRID|混合动力系统</item>
+    </string-array>
+</resources>

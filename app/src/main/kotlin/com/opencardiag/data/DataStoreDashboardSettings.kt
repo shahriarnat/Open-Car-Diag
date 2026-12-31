@@ -16,6 +16,7 @@ class DataStoreDashboardSettings(
             DashboardLayout(
                 order = prefs[ORDER]?.split(SEPARATOR)?.filter { it.isNotEmpty() }.orEmpty(),
                 hidden = prefs[HIDDEN].orEmpty(),
+                extra = prefs[EXTRA].orEmpty(),
             )
         }
 
@@ -23,6 +24,7 @@ class DataStoreDashboardSettings(
         dataStore.edit { prefs ->
             prefs[ORDER] = layout.order.joinToString(SEPARATOR)
             prefs[HIDDEN] = layout.hidden
+            prefs[EXTRA] = layout.extra
         }
     }
 
@@ -31,5 +33,6 @@ class DataStoreDashboardSettings(
         const val SEPARATOR = ","
         val ORDER = stringPreferencesKey("tile_order")
         val HIDDEN = stringSetPreferencesKey("hidden_tiles")
+        val EXTRA = stringSetPreferencesKey("extra_tiles")
     }
 }

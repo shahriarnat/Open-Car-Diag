@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide to dashboard lights. Array format: KEY|text, where KEY is a name of WarningLight, LampColor or DtcUrgency. Sources: features/05-dashboard-lights.md. -->
+<resources>
+    <string-array name="light_colors">
+        <item>RED|Red</item>
+        <item>AMBER|Yellow</item>
+        <item>GREEN|Green</item>
+        <item>BLUE|Blue</item>
+    </string-array>
+    <string-array name="light_urgencies">
+        <item>STOP|Stop at the first safe place</item>
+        <item>SOON|See to it as soon as possible</item>
+        <item>LATER|Not urgent, but don’t forget it</item>
+    </string-array>
+    <string-array name="light_names">
+        <item>OIL|Oil pressure</item>
+        <item>COOLANT|Engine temperature</item>
+        <item>STOP|STOP</item>
+        <item>BRAKE|Brakes and handbrake</item>
+        <item>DOORS|Door open</item>
+        <item>CHECK_ENGINE|Check engine</item>
+        <item>BATTERY|Battery charging</item>
+        <item>ABS|ABS (anti-lock brakes)</item>
+        <item>AIRBAG|Airbag</item>
+        <item>STEERING|Power steering (EPS)</item>
+        <item>TYRES|Tyre pressure (TPMS)</item>
+        <item>GEARBOX|Automatic gearbox</item>
+        <item>ESP|Stability control (ESP)</item>
+        <item>SEAT_BELT|Seat belt</item>
+        <item>FUEL|Low fuel</item>
+        <item>IMMOBILISER|Immobiliser</item>
+        <item>SERVICE|Service</item>
+        <item>LAMP_FAULT|Bulb failure</item>
+        <item>AIRBAG_OFF|Passenger airbag off</item>
+        <item>CRUISE|Cruise control</item>
+        <item>REAR_FOG|Rear fog light</item>
+        <item>FRONT_FOG|Front fog lights</item>
+        <item>LOW_BEAM|Low beam</item>
+        <item>HIGH_BEAM|High beam</item>
+        <item>INDICATORS|Turn signals</item>
+        <item>CNG|Running on CNG</item>
+        <item>EBD|EBD (brake force distribution)</item>
+        <item>WIPERS|Automatic wipers</item>
+    </string-array>
+    <string-array name="light_looks">
+        <item>OIL|An oil can with a drop</item>
+        <item>COOLANT|A thermometer standing in waves, or a dot beside the temperature gauge</item>
+        <item>STOP|The word STOP</item>
+        <item>BRAKE|A circle between two arcs, with an exclamation mark or the letter P</item>
+        <item>DOORS|A car from above with its doors open</item>
+        <item>CHECK_ENGINE|The outline of an engine, sometimes with the word CHECK</item>
+        <item>BATTERY|A battery with plus and minus</item>
+        <item>ABS|The letters ABS in a circle</item>
+        <item>AIRBAG|A seated person with a ball in front of the chest</item>
+        <item>STEERING|A steering wheel, often with an exclamation mark</item>
+        <item>TYRES|A tyre in cross-section with an exclamation mark</item>
+        <item>GEARBOX|A gear wheel, often with an exclamation mark</item>
+        <item>ESP|A car with skid marks, sometimes with OFF, or the letters ESP, ESC or ASR</item>
+        <item>SEAT_BELT|A person wearing a belt</item>
+        <item>FUEL|A fuel pump, or a dot beside the fuel gauge</item>
+        <item>IMMOBILISER|A key, sometimes with a car</item>
+        <item>SERVICE|A wrench</item>
+        <item>LAMP_FAULT|A bulb with an exclamation mark, or a message on the display</item>
+        <item>AIRBAG_OFF|The airbag symbol crossed out, sometimes with the number 2</item>
+        <item>CRUISE|A speedometer with an arrow, a car inside an arrow, or the word CRUISE</item>
+        <item>REAR_FOG|A lamp with level rays crossed by a wavy line</item>
+        <item>FRONT_FOG|A lamp with slanting rays crossed by a wavy line</item>
+        <item>LOW_BEAM|A lamp with slanting rays</item>
+        <item>HIGH_BEAM|A lamp with level rays</item>
+        <item>INDICATORS|One or two arrows</item>
+        <item>CNG|A gas cylinder with the letters CNG</item>
+        <item>EBD|The letters ABS above EBD</item>
+        <item>WIPERS|A windscreen wiper with the word AUTO</item>
+    </string-array>
+    <string-array name="light_meanings">
+        <item>OIL|The engine is not getting enough oil pressure. If it keeps running, it can be destroyed within minutes.</item>
+        <item>COOLANT|The engine is overheating. Driving on can warp the cylinder head and burn its gasket.</item>
+        <item>STOP|A serious fault. It usually comes on together with another light, which tells what is wrong.</item>
+        <item>BRAKE|The handbrake is on, or the brake fluid is low. If ABS is lit too, the brake force distribution (EBD) has failed and the car can skid when braking.</item>
+        <item>DOORS|A door, the bonnet or the boot is not fully closed.</item>
+        <item>CHECK_ENGINE|The engine computer has found a fault in the injection, ignition or emission system and stored a code.</item>
+        <item>BATTERY|The battery is not being charged. The car runs on what is left in it and will stall when it is empty.</item>
+        <item>ABS|The anti-lock brakes have a fault. Normal braking still works, but the wheels can lock in hard braking.</item>
+        <item>AIRBAG|The airbags or belt tensioners have a fault. In a crash they may not work.</item>
+        <item>STEERING|The electric power steering has a fault. The steering can become heavy, but it still works.</item>
+        <item>TYRES|The pressure in at least one tyre is wrong, usually too low.</item>
+        <item>GEARBOX|The gearbox computer has found a fault.</item>
+        <item>ESP|Steady: the stability or traction control is switched off or has a fault.</item>
+        <item>SEAT_BELT|The driver’s seat belt is not fastened; in some cars also the passenger’s.</item>
+        <item>FUEL|The fuel has reached the reserve.</item>
+        <item>IMMOBILISER|If it stays on and the engine doesn’t start, the car doesn’t recognise the key.</item>
+        <item>SERVICE|A service is due, or one of the car’s systems has a fault.</item>
+        <item>LAMP_FAULT|One of the outside lights is not working.</item>
+        <item>AIRBAG_OFF|The front passenger’s airbag is switched off. That is right only for a rear-facing child seat; switch it on again for anyone else.</item>
+        <item>CRUISE|The cruise control is switched on. Not every car has it.</item>
+        <item>REAR_FOG|The rear fog light is on. Switch it off when the fog clears: it dazzles the driver behind you.</item>
+        <item>FRONT_FOG|The front fog lights are on.</item>
+        <item>LOW_BEAM|The low beam is on.</item>
+        <item>HIGH_BEAM|The high beam is on. Dip it for oncoming cars.</item>
+        <item>INDICATORS|The turn signals are on; both arrows together are the hazard lights.</item>
+        <item>CNG|The car is running on gas (dual-fuel cars).</item>
+        <item>EBD|The electronic brake force distribution has a fault. The car can skid when you brake hard.</item>
+        <item>WIPERS|The automatic wipers are switched on.</item>
+    </string-array>
+    <string-array name="light_actions">
+        <item>OIL|Stop and switch the engine off at once. With the car level, wait a few minutes and check the oil. If it is low, top it up and start the engine once: if the light isn’t out within a few seconds, switch off at once and have the car towed. If the level was fine, don’t start it: have it towed.</item>
+        <item>COOLANT|Stop, switch the engine off and let it cool for at least 30 minutes. Never open the coolant cap while it is hot: boiling coolant sprays out. Then check the coolant level.</item>
+        <item>STOP|Stop and don’t drive on until the cause is found, whatever the other light’s advice says. See which other light is on: with the oil light, switch the engine off at once. Then call for help.</item>
+        <item>BRAKE|Release the handbrake fully. If the light stays on, don’t drive on: check the brake fluid. Low fluid can mean a leak, so have the brakes checked before you drive again.</item>
+        <item>DOORS|Stop, then close every door, the bonnet and the boot firmly.</item>
+        <item>CHECK_ENGINE|If the car drives normally, go to a workshop soon. If it shakes or has lost power, drive slowly straight to one. The trouble code tells where to look.</item>
+        <item>BATTERY|If STOP is lit too, don’t drive on: stop and call for help. Otherwise switch off what you don’t need, such as the air conditioning and rear heater, and drive straight to a workshop without stopping the engine. If the temperature rises or the steering gets heavy, stop: the belt may have broken.</item>
+        <item>ABS|Keep a longer distance, brake gently and have it checked soon. If the red brake light is on too, stop.</item>
+        <item>AIRBAG|Have it checked in a workshop soon. Never measure or unplug airbag parts yourself: they can go off.</item>
+        <item>STEERING|If the steering is heavy, slow down, stop at a safe place and restart the engine. If the light comes back, drive slowly to a workshop, or call for help if you can’t steer safely.</item>
+        <item>TYRES|Slow down, stop at a safe place and look at all four tyres. Set the pressure with cold tyres to the figure on the sticker in the car, usually at the driver’s door.</item>
+        <item>GEARBOX|Drive gently, without hard acceleration, straight to a gearbox workshop. The gearbox may stay in one gear to protect itself (limp mode). If the car jerks, slips or won’t move properly, stop and have it towed.</item>
+        <item>ESP|Press the ESP or ASR button once, in case it was switched off. If the light stays on, drive more carefully on wet roads and in bends and have it checked.</item>
+        <item>SEAT_BELT|Fasten the belt before driving. If you are already driving, stop at a safe place first.</item>
+        <item>FUEL|Refuel at the next station. Running the tank dry can damage the fuel pump.</item>
+        <item>IMMOBILISER|Switch off, take other keys and tags away from the key and try again, or try the spare key. If that doesn’t help, call the maker’s service.</item>
+        <item>SERVICE|If the service is due, have it done and reset the reminder. If not, have the car’s computers read in a workshop.</item>
+        <item>LAMP_FAULT|Walk round the car with the lights, brakes and turn signals on to find the dead bulb, and replace it before driving at night.</item>
+        <item>EBD|Keep a long distance, brake gently and drive slowly straight to a workshop. If the brake warning is on too, stop.</item>
+    </string-array>
+    <string-array name="light_causes">
+        <item>OIL|Low oil level or a leak, a worn oil pump, very thin or old oil, or a faulty oil pressure switch.</item>
+        <item>COOLANT|Low coolant or a leak, a fan that doesn’t run (check its fuse), a stuck thermostat, or a failed water pump.</item>
+        <item>BRAKE|Handbrake not fully released, worn pads, a brake fluid leak, or a faulty level sensor.</item>
+        <item>CHECK_ENGINE|Very many: from a loose fuel cap or worn spark plugs to a bad sensor. Read the code before replacing any part.</item>
+        <item>BATTERY|A broken or slack alternator belt, a faulty alternator, loose or corroded battery terminals, or an old battery.</item>
+        <item>ABS|A dirty or broken wheel sensor or its wiring, a blown fuse, or a fault in the ABS unit.</item>
+        <item>AIRBAG|Often a loose plug under a seat, the coil behind the steering wheel, or a system that wasn’t reset after a crash.</item>
+        <item>STEERING|A weak battery, a blown fuse, loose wiring, or a faulty steering motor or sensor.</item>
+        <item>TYRES|A puncture, colder weather, or no reset after the tyres were inflated or changed.</item>
+        <item>GEARBOX|Low or old gearbox oil, a faulty pressure valve, overheating, or a weak battery.</item>
+        <item>IMMOBILISER|A damaged key chip, another key close by, a weak battery, or a faulty antenna around the ignition lock.</item>
+        <item>LAMP_FAULT|A burnt bulb, a blown fuse, a corroded socket, or an LED bulb the car doesn’t expect.</item>
+        <item>EBD|The same as for ABS: a wheel sensor or its wiring, a blown fuse, or the ABS unit.</item>
+    </string-array>
+    <string-array name="light_flashing">
+        <item>OIL|Flickering at idle with a hot engine is an early sign of low oil pressure. Treat it like a steady light.</item>
+        <item>STOP|With the engine running it means the same as a steady light: stop.</item>
+        <item>CHECK_ENGINE|The engine is misfiring. Stop driving: unburnt fuel overheats and destroys the catalytic converter.</item>
+        <item>TYRES|First flashing, then steady: usually a fault in the system itself, not in the tyres.</item>
+        <item>ESP|While driving it means the system is working right now because a wheel is slipping. Slow down.</item>
+        <item>IMMOBILISER|One flash every few seconds with the car switched off is normal: the system is armed.</item>
+        <item>AIRBAG_OFF|The system has a fault: have it checked in a workshop.</item>
+        <item>INDICATORS|Unusually fast flashing means a front or rear turn signal bulb on that side is out.</item>
+        <item>CNG|Flashing for a while means the car is changing from petrol to gas. If it never stops, even with a warm engine, the gas system has a fault.</item>
+        <item>FUEL|In the Dena and some Samands it means less than 3 litres are left: refuel right away.</item>
+    </string-array>
+    <string-array name="light_cars">
+        <item>COOLANT|Samand and Dena: the handbook says to stop but leave the engine running and call an expert. Our own addition: with steam, lost coolant or the oil light, switch it off anyway.</item>
+        <item>STOP|Samand and Dena: the handbook says to stop with the engine running and call the dealer; the exception is the oil light, when the engine must be switched off.</item>
+        <item>ABS|Dena: if it doesn’t come on at all when you start the car, that is a fault too. Peugeot 206: a message such as “ABS fault” can appear on the display. If the light comes on for about 3 seconds at start, that is only a check.</item>
+        <item>AIRBAG|Samand and Dena: it flashes 6 times at start and must then go out. If it stays on, or doesn’t light at all, the system has a fault. In the Dena, so does flashing while driving.</item>
+        <item>GEARBOX|Dena automatic: this light is red. S or a snowflake on the display is no fault, only the chosen driving program. “PRESS BRAKE”: press the brake to leave P. “SHIFT TO P”: move the lever to P or N. Older Peugeot automatics (AL4 gearbox: 206, 207, Pars), according to repair sites: instead of a gear wheel, the S and snowflake lights flash.</item>
+        <item>FUEL|Samand: about 7 or 8 litres are left, depending on the cluster. Dena: less than 8 litres. Peugeot 206: enough for at least 50 km.</item>
+        <item>LAMP_FAULT|Samand and Dena: the display shows “LAMPS FAULT” when a front or rear bulb has a problem.</item>
+        <item>AIRBAG_OFF|Peugeot 206: the display can show a message such as “Passenger air bag deactivated”.</item>
+        <item>OIL|Dena: the handbook says to call roadside assistance before you drive on.</item>
+        <item>BRAKE|Dena: a P in the circle means the handbrake is not fully released. A faulty ABS unit can bring up the brake warning too.</item>
+        <item>DOORS|Dena: the display shows which one is open, and a beep sounds above 10 km/h.</item>
+        <item>CHECK_ENGINE|Dena Plus turbo: if it stays on, the handbook says to go to the nearest dealer at once and avoid long trips.</item>
+        <item>BATTERY|Samand and Dena: the handbook says that STOP comes on together with this light. Then don’t drive on.</item>
+        <item>EBD|Dena: a separate yellow light beside the ABS one. If it doesn’t come on at all when you start the car, that is a fault too.</item>
+        <item>STEERING|Dena with electric steering: if the steering gets heavy after a lot of turning but this light is off, it is only protecting itself from overheating. It recovers about 5 minutes after you stop turning.</item>
+        <item>TYRES|Dena with TPMS: steady with a beep means too low or too high pressure, an overheated tyre or a weak sensor battery; the car’s screen shows the details. Five flashes and then steady, without a beep, means a fault in the system: see a dealer.</item>
+        <item>ESP|Dena with ESP: there are two lights. The one with OFF: switched off with the button; it comes back by itself at about 50 km/h or at the next start. The one with ESP, lit steadily: a fault, see a dealer.</item>
+        <item>SEAT_BELT|Dena: above 5 km/h a beep sounds for one minute; after that only the symbol stays.</item>
+        <item>SERVICE|Dena: it only means that a periodic service is due.</item>
+        <item>CRUISE|Dena: CRUISE means it is switched on and SET that it is holding the speed. Other Denas have a speedometer for switched on; OFF beside it means it is not holding the speed.</item>
+        <item>INDICATORS|Dena: after very hard braking the hazard lights come on by themselves for 5 seconds.</item>
+        <item>WIPERS|Dena: to switch them off, turn the control on the wiper stalk. The handbook doesn’t say what color this light has.</item>
+    </string-array>
+    <string name="lights_open">What does this dashboard light mean?</string>
+    <string name="lights_title">Dashboard lights</string>
+    <string name="lights_stop_first">If a red light comes on while driving, first stop at a safe place; read this only then.</string>
+    <string name="lights_colors_hint">Red: danger, stop. Yellow: have it checked soon. Green or blue: something is switched on.</string>
+    <string name="lights_check_hint">When you switch the ignition on, most warning lights come on for a few seconds and go out. That is only a check.</string>
+    <string name="lights_search">Name or shape, such as key or oil</string>
+    <string name="lights_search_clear">Clear the search</string>
+    <string name="lights_all_colors">All</string>
+    <string name="lights_none_found">No light matches. Try another word or color.</string>
+    <string name="light_information">For information, not a fault</string>
+    <string name="light_action_title">What to do</string>
+    <string name="light_flashing_title">If it flashes</string>
+    <string name="light_cars_title">In some cars</string>
+    <string name="light_causes_title">Possible causes</string>
+    <string name="light_looks_title">What it looks like</string>
+    <string name="light_more">More</string>
+    <string name="light_less">Less</string>
+    <string name="light_source_handbook">The meaning is from the handbook of the Samand, the Dena or the Peugeot 206. The causes and the advice also use general knowledge and can be stricter than the handbook.</string>
+    <string name="light_source_sites">From repair websites and general knowledge, not from a handbook we have read.</string>
+    <string name="light_mil_unread">The state of this light has not been read from the car yet.</string>
+    <string name="light_mil_connect">Connect to the car to see which trouble code is behind this light.</string>
+    <string name="light_show_codes">Show the trouble codes</string>
+    <string name="lights_disclaimer">Which lights a car has, and their colors, depend on the model and year. So far the warning light chapters of the Samand LX and Dena handbooks (also Dena Plus and turbo) and part of the Peugeot 206 handbook were read, but none for Tara, Rana, Shahin, Quick, Saina, Tiba or Pride. If your car’s handbook says something else, follow the handbook.</string>
+    <string name="lights_display_hint">Dena: the oil, temperature, STOP, brake, battery, seat belt and door warnings are symbols on the middle display. Don’t judge them by color.</string>
+</resources>

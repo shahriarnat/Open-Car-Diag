@@ -18,7 +18,7 @@ complexity:
 
 style:
   MagicNumber:
-    excludes: ['**/test/**', '**/theme/**', '**/DemoVehicle.kt', '**/Pids.kt', '**/ObdDecoder.kt', '**/Dtc.kt', '**/GarageModel.kt']
+    excludes: ['**/test/**', '**/theme/**', '**/DemoVehicle.kt', '**/Pids.kt', '**/ObdDecoder.kt', '**/Dtc.kt', '**/DtcMeanings.kt', '**/MonitorTests.kt', '**/VehicleInfo.kt', '**/obd/capture/**', '**/GarageModel.kt']
     ignoreAnnotated: ['Composable', 'Preview']
   UnusedPrivateFunction:
     ignoreAnnotated: ['Preview', 'PreviewLightDark', 'PreviewFontScale']

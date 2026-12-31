@@ -1,5 +1,7 @@
 package com.opencardiag.ui
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -60,6 +62,8 @@ fun ConnectContent(
     onRequestPermission: () -> Unit,
     onConnectWifi: (ConnectionSource.Wifi) -> Unit,
     onShowPortGuide: () -> Unit,
+    onShowSavedData: () -> Unit,
+    onShowLights: () -> Unit,
     modifier: Modifier = Modifier,
     localNetworkDenied: Boolean = false,
 ) {
@@ -104,15 +108,24 @@ fun ConnectContent(
             }
             AdapterSection(state, onEvent, onRequestPermission)
             WifiCard(enabled = !state.isBusy, permissionDenied = localNetworkDenied, onConnect = onConnectWifi)
-            TextButton(onClick = onShowPortGuide) {
-                Icon(
-                    painterResource(R.drawable.ic_info),
-                    contentDescription = null,
-                    modifier = Modifier.size(ButtonDefaults.IconSize),
-                )
-                Text(stringResource(R.string.port_guide_open), modifier = Modifier.padding(start = Spacing.sm))
+            LinkButton(R.string.lights_open, R.drawable.light_engine, onShowLights)
+            LinkButton(R.string.port_guide_open, R.drawable.ic_info, onShowPortGuide)
+            if (state.scan.saved.isNotEmpty() || !state.history.isEmpty) {
+                LinkButton(R.string.saved_data_title, R.drawable.ic_search, onShowSavedData)
             }
         }
+    }
+}
+
+@Composable
+private fun LinkButton(
+    @StringRes text: Int,
+    @DrawableRes icon: Int,
+    onClick: () -> Unit,
+) {
+    TextButton(onClick = onClick) {
+        Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+        Text(stringResource(text), modifier = Modifier.padding(start = Spacing.sm))
     }
 }
 
@@ -392,6 +405,8 @@ private fun ConnectPreview() {
             onRequestPermission = {},
             onConnectWifi = {},
             onShowPortGuide = {},
+            onShowSavedData = {},
+            onShowLights = {},
         )
     }
 }

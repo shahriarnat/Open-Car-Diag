@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Advice per group of trouble codes. Format: KEY|text, where KEY is a name of DtcUrgency, DtcCaution, DtcCause or DtcCheck. -->
+<resources>
+    <string-array name="dtc_urgencies">
+        <item>STOP|در اولین جای امن موتور را خاموش کنید</item>
+        <item>SOON|به‌زودی بررسی کنید</item>
+        <item>LATER|فوری نیست، ولی بررسی کنید</item>
+    </string-array>
+    <string-array name="dtc_cautions">
+        <item>HOT_COOLANT|هرگز درِ رادیاتور یا منبع انبساط را با موتور داغ باز نکنید؛ مایع جوشان بیرون می‌پاشد.</item>
+        <item>FUEL_UNDER_PRESSURE|لوله‌های سوخت تحت فشارند و بنزین به‌راحتی آتش می‌گیرد. کار روی آن‌ها را به تعمیرگاه بسپارید.</item>
+        <item>FLASHING_LIGHT|اگر چراغ چک چشمک می‌زند، رانندگی را متوقف کنید؛ سوخت نسوخته کاتالیست را داغ و خراب می‌کند.</item>
+        <item>OIL_LIGHT|اگر چراغ قرمز روغن روشن است، فوراً موتور را خاموش کنید؛ بدون فشار روغن در چند دقیقه از بین می‌رود.</item>
+        <item>FAN_STARTS|فن ممکن است حتی با موتور خاموش خودبه‌خود روشن شود. دست و لباس را دور نگه دارید.</item>
+        <item>AIRBAG|هرگز خودتان قطعات ایربگ را اندازه‌گیری یا جدا نکنید؛ ممکن است منفجر شوند. این کار را به تعمیرگاه بسپارید.</item>
+    </string-array>
+    <string-array name="dtc_causes">
+        <item>WIRING|سوکت شل، کثیف یا سولفاته، یا سیم آسیب‌دیده</item>
+        <item>SENSOR|خرابی سنسور</item>
+        <item>DIRTY_AIR_SENSOR|کثیفی سنسور جریان هوا</item>
+        <item>AIR_FILTER|گرفتگی فیلتر هوا</item>
+        <item>AIR_LEAK|هواکشی پس از فیلتر هوا: ترک شلنگ یا واشر منیفولد</item>
+        <item>DIRTY_THROTTLE|کثیفی دریچهٔ گاز</item>
+        <item>LOW_COOLANT|کم بودن یا نشتی مایع خنک‌کننده</item>
+        <item>THERMOSTAT|گیر کردن ترموستات</item>
+        <item>WATER_PUMP|خرابی واترپمپ</item>
+        <item>COOLING_FAN|کار نکردن فن</item>
+        <item>HEAD_GASKET|سوختن واشر سرسیلندر</item>
+        <item>FUEL_FILTER|گرفتگی فیلتر بنزین</item>
+        <item>FUEL_PUMP|ضعف یا خرابی پمپ بنزین</item>
+        <item>PRESSURE_REGULATOR|بالا بودن فشار سوخت: خرابی رگولاتور</item>
+        <item>INJECTOR|کثیفی، نشتی یا خرابی انژکتور</item>
+        <item>SPARK_PLUG|فرسودگی یا نامناسب بودن شمع‌ها</item>
+        <item>IGNITION_COIL|خرابی کویل یا وایر</item>
+        <item>LOW_COMPRESSION|کمپرس پایین: سوپاپ، رینگ یا واشر سرسیلندر</item>
+        <item>EXHAUST_LEAK|نشتی اگزوز نزدیک سنسور اکسیژن</item>
+        <item>OXYGEN_SENSOR|فرسودگی سنسور اکسیژن</item>
+        <item>CATALYST_WORN|فرسودگی کاتالیست</item>
+        <item>LONG_MISFIRE|آسیب کاتالیست از احتراق ناقص یا روغن‌سوزی قبلی</item>
+        <item>TIMING_SLIPPED|کش آمدن یا رد کردن تسمه یا زنجیر تایم</item>
+        <item>OLD_OIL|روغن موتور کهنه، نامناسب یا کم</item>
+        <item>LOW_OIL|پایین بودن سطح روغن</item>
+        <item>OIL_VALVE|گرفتگی یا خرابی شیر برقی زمان‌بندی سوپاپ</item>
+        <item>BOOST_HOSE|شل بودن یا ترک شلنگ توربو</item>
+        <item>WASTEGATE|خرابی توربو یا کنترل فشار آن</item>
+        <item>EGR_SOOT|دوده گرفتن یا گیر کردن شیر EGR</item>
+        <item>SECONDARY_AIR_PART|خرابی پمپ، شیر یا شلنگ هوای ثانویه</item>
+        <item>FUEL_CAP|شل بودن درِ باک یا خرابی واشر آن</item>
+        <item>EVAP_HOSE|ترک شلنگ بخار بنزین یا کنیستر</item>
+        <item>EVAP_VALVE|خرابی یا باز ماندن شیر کنیستر</item>
+        <item>RELAY_OR_FUSE|سوختن فیوز یا خرابی رله</item>
+        <item>BATTERY|ضعف باتری یا شل بودن سر باتری</item>
+        <item>ALTERNATOR|خرابی دینام، آفتامات یا تسمهٔ آن</item>
+        <item>SHORTED_SENSOR|اتصالی یک سنسور که تغذیهٔ مشترک را پایین می‌کشد</item>
+        <item>BULB|خرابی چراغ در پشت‌آمپر</item>
+        <item>ECU|خرابی واحد کنترل (نادر است؛ اول بقیه را رد کنید)</item>
+        <item>SILENT_UNIT|واحد کنترل دیگر خراب یا بدون برق است</item>
+        <item>GEAR_OIL|روغن گیربکس کم، کهنه یا نامناسب</item>
+        <item>GEARBOX_VALVE|خرابی شیر برقی گیربکس</item>
+        <item>GEARBOX_WORN|فرسودگی کلاچ‌ها یا صفحه‌های گیربکس</item>
+        <item>OVER_REV|دور بیش از حد، مثلاً با معکوس اشتباه</item>
+    </string-array>
+    <string-array name="dtc_checks">
+        <item>FIX_OTHERS_FIRST|اگر کد دیگری هم هست، اول آن را رفع کنید؛ این کد اغلب نتیجهٔ آن است.</item>
+        <item>PLUG_AND_WIRES|سوئیچ بسته: سوکت و سیم قطعه را بررسی، تمیز و محکم کنید.</item>
+        <item>COMPARE_LIVE|مقدار مربوط را در «دادهٔ زنده» ببینید: منطقی است و نرم تغییر می‌کند؟</item>
+        <item>TEST_SENSOR|پیش از خرید سنسور نو، آن را اندازه‌گیری کنید.</item>
+        <item>CHECK_AIR_FILTER|فیلتر هوا را ببینید و اگر کثیف است عوض کنید.</item>
+        <item>FIND_AIR_LEAK|شلنگ‌های هوا و وکیوم را برای ترک، شل بودن یا صدای هیس بررسی کنید.</item>
+        <item>CLEAN_AIR_SENSOR|سنسور جریان هوا را فقط با اسپری مخصوص تمیز کنید و به سیم آن دست نزنید.</item>
+        <item>CLEAN_THROTTLE|دریچهٔ گاز را سرویس کنید؛ بعضی خودروها بعد از آن به تنظیم مجدد نیاز دارند.</item>
+        <item>LET_COOL|موتور را خاموش کنید و دست‌کم ۳۰ دقیقه بگذارید خنک شود.</item>
+        <item>CHECK_COOLANT|با موتور سرد، سطح مایع خنک‌کننده و نشتی را بررسی کنید.</item>
+        <item>CHECK_FAN|ببینید با داغ شدن موتور یا روشن کردن کولر، فن کار می‌کند یا نه.</item>
+        <item>CHECK_THERMOSTAT|ترموستات را بررسی و در صورت گیر کردن عوض کنید.</item>
+        <item>CHECK_FUSES|فیوز و رلهٔ این مدار را بررسی کنید و رله را با یک رلهٔ مشابه جابه‌جا کنید.</item>
+        <item>MEASURE_FUEL_PRESSURE|فشار سوخت را اندازه‌گیری کنید (در تعمیرگاه).</item>
+        <item>TEST_INJECTOR|انژکتورها را تست و شست‌وشو کنید.</item>
+        <item>CHECK_PLUGS|شمع‌ها را بررسی و در صورت فرسودگی عوض کنید.</item>
+        <item>SWAP_COIL|کویل را با سیلندر دیگر جابه‌جا کنید؛ اگر خطا هم جابه‌جا شد، کویل خراب است.</item>
+        <item>MEASURE_COMPRESSION|اگر نتیجه نداد، کمپرس موتور را اندازه بگیرید.</item>
+        <item>FIND_EXHAUST_LEAK|با موتور سرد، اگزوز را برای رد دوده یا درز بررسی و نشتی را رفع کنید.</item>
+        <item>TEST_CATALYST|کاتالیست را آخر از همه تست کنید؛ گران است و اغلب مقصر نیست.</item>
+        <item>CHECK_TIMING|تسمه یا زنجیر تایم را بررسی کنید. اگر صدا می‌دهد یا رد کرده، موتور را روشن نکنید.</item>
+        <item>CHECK_OIL|سطح روغن موتور و زمان آخرین تعویض آن را بررسی کنید.</item>
+        <item>MEASURE_OIL_PRESSURE|فشار روغن را با گیج اندازه بگیرید.</item>
+        <item>CHECK_HOSES|شلنگ‌های این سیستم را برای ترک و شل بودن بست‌ها بررسی کنید.</item>
+        <item>CLEAN_EGR|شیر EGR را تمیز یا تعویض کنید.</item>
+        <item>CHECK_FUEL_CAP|درِ باک را تا شنیدن صدای کلیک ببندید و واشر آن را ببینید.</item>
+        <item>CHECK_EVAP_VALVE|شیر کنیستر را تست کنید؛ بدون برق باید بسته باشد.</item>
+        <item>MEASURE_VOLTAGE|سر باتری را تمیز و ولتاژ را اندازه بگیرید: خاموش حدود ۱۲٫۶ و روشن ۱۳٫۵ تا ۱۴٫۸ ولت.</item>
+        <item>UNPLUG_SENSORS|سنسورهای این تغذیه را یکی‌یکی جدا کنید؛ وقتی ولتاژ برگشت، آخرین سنسور مقصر است.</item>
+        <item>ECU_WORKSHOP|اگر برق و سیم‌کشی سالم است، واحد کنترل را در تعمیرگاه تست کنید.</item>
+        <item>CHECK_GEAR_OIL|سطح و وضعیت روغن گیربکس را بررسی کنید.</item>
+        <item>GEARBOX_WORKSHOP|پیش از باز کردن گیربکس، کدهای خود آن را در تعمیرگاه تخصصی بخوانید.</item>
+    </string-array>
+    <string name="advice_show">علت‌ها و راه‌حل</string>
+    <string name="advice_hide">بستن</string>
+    <string name="advice_causes">علت‌های احتمالی، از رایج‌ترین</string>
+    <string name="advice_checks">چه کنید؟ از ساده‌ترین</string>
+    <string name="advice_urgency_unknown">فوریت نامشخص: از تعمیرگاه آشنا با این خودرو بپرسید</string>
+    <string name="advice_pending_hint">یک بار دیده شده و هنوز قطعی نیست. اگر تکرار نشود خودش پاک می‌شود.</string>
+    <string name="advice_disclaimer">راهنمای کلی این نوع کد است، نه تشخیص قطعی خودروی شما.</string>
+    <string name="codes_not_read">این بار خوانده نشد: %1$s</string>
+</resources>

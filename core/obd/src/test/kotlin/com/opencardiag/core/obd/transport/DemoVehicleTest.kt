@@ -10,7 +10,11 @@ class DemoVehicleTest {
     /** Regression: the demo car claimed fuel trims (0x06, 0x07) in 0100 but answered NO DATA, showing "—". */
     @Test
     fun everyClaimedPidThatTheAppKnowsGetsADecodableAnswer() {
-        val car = DemoVehicle()
+        checkClaims(DemoVehicle())
+        checkClaims(DemoVehicle(driving = true))
+    }
+
+    private fun checkClaims(car: DemoVehicle) {
         val supported =
             listOf(0x00, 0x20, 0x40).flatMap { base ->
                 val answer = car.respond(Pids.supportedPidsCommand(base))

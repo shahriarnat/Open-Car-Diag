@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Advice per group of trouble codes. Format: KEY|text, where KEY is a name of DtcUrgency, DtcCaution, DtcCause or DtcCheck. -->
+<resources>
+    <string-array name="dtc_urgencies">
+        <item>STOP|Arrêtez le moteur dès que possible en sécurité</item>
+        <item>SOON|À faire contrôler rapidement</item>
+        <item>LATER|Pas urgent, mais à faire contrôler</item>
+    </string-array>
+    <string-array name="dtc_cautions">
+        <item>HOT_COOLANT|N’ouvrez jamais le bouchon du liquide de refroidissement moteur chaud : du liquide bouillant peut jaillir.</item>
+        <item>FUEL_UNDER_PRESSURE|Les conduites de carburant sont sous pression et l’essence s’enflamme facilement. Confiez ces travaux à un garage.</item>
+        <item>FLASHING_LIGHT|Si le voyant moteur clignote, arrêtez-vous : le carburant imbrûlé surchauffe et détruit le catalyseur.</item>
+        <item>OIL_LIGHT|Si le voyant d’huile rouge est allumé, coupez le moteur immédiatement : sans pression d’huile, il est détruit en quelques minutes.</item>
+        <item>FAN_STARTS|Le ventilateur peut démarrer seul, même moteur arrêté. Éloignez mains et vêtements.</item>
+        <item>AIRBAG|Ne mesurez ni ne débranchez jamais vous-même les pièces d’airbag : elles peuvent se déclencher. Confiez-les à un garage.</item>
+    </string-array>
+    <string-array name="dtc_causes">
+        <item>WIRING|Connecteur desserré, sale ou corrodé, ou fil endommagé</item>
+        <item>SENSOR|Capteur défectueux</item>
+        <item>DIRTY_AIR_SENSOR|Débitmètre d’air encrassé</item>
+        <item>AIR_FILTER|Filtre à air colmaté</item>
+        <item>AIR_LEAK|Prise d’air après le filtre : durite ou joint fissuré</item>
+        <item>DIRTY_THROTTLE|Boîtier papillon encrassé</item>
+        <item>LOW_COOLANT|Niveau de liquide de refroidissement bas ou fuite</item>
+        <item>THERMOSTAT|Thermostat bloqué</item>
+        <item>WATER_PUMP|Pompe à eau usée</item>
+        <item>COOLING_FAN|Ventilateur de refroidissement en panne</item>
+        <item>HEAD_GASKET|Joint de culasse endommagé</item>
+        <item>FUEL_FILTER|Filtre à carburant colmaté</item>
+        <item>FUEL_PUMP|Pompe à carburant faible ou défectueuse</item>
+        <item>PRESSURE_REGULATOR|Pression de carburant trop élevée : régulateur défectueux</item>
+        <item>INJECTOR|Injecteur encrassé, qui fuit ou défectueux</item>
+        <item>SPARK_PLUG|Bougies usées ou inadaptées</item>
+        <item>IGNITION_COIL|Bobine ou câble d’allumage défectueux</item>
+        <item>LOW_COMPRESSION|Compression faible : soupapes, segments ou joint de culasse</item>
+        <item>EXHAUST_LEAK|Fuite d’échappement près de la sonde à oxygène</item>
+        <item>OXYGEN_SENSOR|Sonde à oxygène vieillie</item>
+        <item>CATALYST_WORN|Catalyseur usé</item>
+        <item>LONG_MISFIRE|Catalyseur abîmé par d’anciens ratés ou une consommation d’huile</item>
+        <item>TIMING_SLIPPED|Courroie ou chaîne de distribution détendue ou décalée</item>
+        <item>OLD_OIL|Huile moteur vieille, inadaptée ou insuffisante</item>
+        <item>LOW_OIL|Niveau d’huile bas</item>
+        <item>OIL_VALVE|Électrovanne de calage variable bouchée ou défectueuse</item>
+        <item>BOOST_HOSE|Durite de turbo desserrée ou fissurée</item>
+        <item>WASTEGATE|Turbo ou sa régulation de pression défectueux</item>
+        <item>EGR_SOOT|Vanne EGR encrassée ou bloquée</item>
+        <item>SECONDARY_AIR_PART|Pompe, soupape ou durite d’air secondaire défectueuse</item>
+        <item>FUEL_CAP|Bouchon de réservoir desserré ou joint usé</item>
+        <item>EVAP_HOSE|Durite de vapeurs ou canister fissuré</item>
+        <item>EVAP_VALVE|Vanne de canister défectueuse ou bloquée ouverte</item>
+        <item>RELAY_OR_FUSE|Fusible grillé ou relais défectueux</item>
+        <item>BATTERY|Batterie faible ou cosses desserrées</item>
+        <item>ALTERNATOR|Alternateur, régulateur ou courroie défectueux</item>
+        <item>SHORTED_SENSOR|Un capteur défectueux qui fait chuter l’alimentation commune</item>
+        <item>BULB|Voyant défectueux au tableau de bord</item>
+        <item>ECU|Calculateur défectueux (rare ; éliminez d’abord le reste)</item>
+        <item>SILENT_UNIT|L’autre calculateur est défectueux ou non alimenté</item>
+        <item>GEAR_OIL|Huile de boîte insuffisante, vieille ou inadaptée</item>
+        <item>GEARBOX_VALVE|Électrovanne de boîte défectueuse</item>
+        <item>GEARBOX_WORN|Embrayages de boîte usés</item>
+        <item>OVER_REV|Surrégime, par exemple après un mauvais rétrogradage</item>
+    </string-array>
+    <string-array name="dtc_checks">
+        <item>FIX_OTHERS_FIRST|S’il y a d’autres codes, traitez-les d’abord : celui-ci en est souvent la conséquence.</item>
+        <item>PLUG_AND_WIRES|Contact coupé : vérifiez le connecteur et les fils de la pièce, nettoyez et enfoncez bien.</item>
+        <item>COMPARE_LIVE|Observez la valeur correspondante dans les données en direct : est-elle plausible et régulière ?</item>
+        <item>TEST_SENSOR|Faites mesurer le capteur avant d’en acheter un neuf.</item>
+        <item>CHECK_AIR_FILTER|Vérifiez le filtre à air et remplacez-le s’il est sale.</item>
+        <item>FIND_AIR_LEAK|Cherchez des durites d’admission ou de dépression fissurées, desserrées ou qui sifflent.</item>
+        <item>CLEAN_AIR_SENSOR|Nettoyez le débitmètre avec l’aérosol prévu ; ne touchez jamais le fil.</item>
+        <item>CLEAN_THROTTLE|Faites nettoyer le boîtier papillon ; certaines voitures exigent ensuite un réapprentissage.</item>
+        <item>LET_COOL|Coupez le moteur et laissez-le refroidir au moins 30 minutes.</item>
+        <item>CHECK_COOLANT|Moteur froid, vérifiez le niveau de liquide de refroidissement et cherchez les fuites.</item>
+        <item>CHECK_FAN|Vérifiez que le ventilateur tourne quand le moteur chauffe ou que la climatisation est allumée.</item>
+        <item>CHECK_THERMOSTAT|Faites contrôler le thermostat ; remplacez-le s’il se bloque.</item>
+        <item>CHECK_FUSES|Vérifiez le fusible et le relais du circuit ; échangez le relais contre un identique.</item>
+        <item>MEASURE_FUEL_PRESSURE|Faites mesurer la pression de carburant.</item>
+        <item>TEST_INJECTOR|Faites tester et nettoyer les injecteurs.</item>
+        <item>CHECK_PLUGS|Contrôlez les bougies ; remplacez-les si elles sont usées ou à échéance.</item>
+        <item>SWAP_COIL|Échangez la bobine avec un autre cylindre : si le défaut suit, la bobine est en cause.</item>
+        <item>MEASURE_COMPRESSION|Si rien n’y fait, faites mesurer les compressions.</item>
+        <item>FIND_EXHAUST_LEAK|Moteur froid, cherchez des traces de suie ou des jeux sur l’échappement ; faites réparer les fuites.</item>
+        <item>TEST_CATALYST|Faites tester le catalyseur en dernier : il est cher et souvent hors de cause.</item>
+        <item>CHECK_TIMING|Faites contrôler la courroie ou la chaîne de distribution. Si elle claque ou a sauté, ne démarrez pas.</item>
+        <item>CHECK_OIL|Vérifiez le niveau d’huile et la date de la dernière vidange.</item>
+        <item>MEASURE_OIL_PRESSURE|Faites mesurer la pression d’huile au manomètre.</item>
+        <item>CHECK_HOSES|Vérifiez les durites de ce système : fissures, colliers desserrés.</item>
+        <item>CLEAN_EGR|Faites nettoyer ou remplacer la vanne EGR.</item>
+        <item>CHECK_FUEL_CAP|Serrez le bouchon du réservoir jusqu’au clic et vérifiez son joint.</item>
+        <item>CHECK_EVAP_VALVE|Faites tester la vanne de canister : sans courant, elle doit être fermée.</item>
+        <item>MEASURE_VOLTAGE|Nettoyez les cosses et mesurez : environ 12,6 V moteur arrêté, 13,5 à 14,8 V moteur tournant.</item>
+        <item>UNPLUG_SENSORS|Faites débrancher un à un les capteurs de cette alimentation : quand la tension revient, le dernier est en cause.</item>
+        <item>ECU_WORKSHOP|Si l’alimentation et le câblage sont bons, faites tester le calculateur par un garage.</item>
+        <item>CHECK_GEAR_OIL|Faites contrôler le niveau et l’état de l’huile de boîte.</item>
+        <item>GEARBOX_WORKSHOP|Avant toute ouverture, faites lire les codes de la boîte par un spécialiste.</item>
+    </string-array>
+    <string name="advice_show">Causes et solutions</string>
+    <string name="advice_hide">Masquer</string>
+    <string name="advice_causes">Causes possibles, les plus courantes d’abord</string>
+    <string name="advice_checks">Que faire, du plus simple au plus difficile</string>
+    <string name="advice_urgency_unknown">Urgence inconnue : demandez à un garage qui connaît cette voiture</string>
+    <string name="advice_pending_hint">Détecté une fois, non confirmé. Disparaît seul si le défaut ne revient pas.</string>
+    <string name="advice_disclaimer">Conseils généraux pour ce type de code, pas un diagnostic de votre voiture.</string>
+    <string name="codes_not_read">Lecture impossible cette fois : %1$s</string>
+</resources>

@@ -11,9 +11,21 @@ class LabelsTest {
     @Test
     fun `every dashboard pid and unit has a Persian label`() {
         for (pid in MainViewModel.DASHBOARD_PIDS + Pids.all) {
-            assertThat(Labels.pid(pid.key)).isNotEqualTo(R.string.value_unknown)
+            assertThat(Labels.pid(pid.key).text).isNotEqualTo(R.string.value_unknown)
             assertThat(Labels.unit(pid.unit)).isNotEqualTo(R.string.value_unknown)
         }
+    }
+
+    @Test
+    fun `sensors of the same kind are told apart, a lone bank is not named`() {
+        assertThat(Labels.pid("stft_b1").position).isNull()
+        assertThat(Labels.pid("stft_b2").position).isEqualTo("B2")
+        assertThat(Labels.pid("o2_b1s2").position).isEqualTo("B1S2")
+        assertThat(Labels.pid("pedal_d").position).isEqualTo("D")
+        assertThat(Labels.pid("engine_rpm").position).isNull()
+        val names = Pids.all.map { Labels.pid(it.key) }
+        // Different scalings of the same quantity share a name; a car offers one of them.
+        assertThat(names.distinct().size).isAtLeast(names.size - 24)
     }
 
     @Test
@@ -40,7 +52,7 @@ class LabelsTest {
 
     @Test
     fun `dtc description items are parsed`() {
-        val parsed = Labels.parseDtcDescriptions(arrayOf("P0133|slow O2", "broken", " P0301 | misfire 1 "))
+        val parsed = Labels.parseKeyedItems(arrayOf("P0133|slow O2", "broken", " P0301 | misfire 1 "))
         assertThat(parsed).containsExactly("P0133", "slow O2", "P0301", "misfire 1")
     }
 }

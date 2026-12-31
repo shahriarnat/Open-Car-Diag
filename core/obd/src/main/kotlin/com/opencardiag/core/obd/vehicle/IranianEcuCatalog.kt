@@ -30,8 +30,8 @@ data class EcuProfile(
 /**
  * Engine ECUs found in Iranian cars, from the research in `features/02-vehicles-ecus-protocols.md`.
  *
- * None of these entries are verified on a real car yet. Promote an entry to [Confidence.VERIFIED] only after
- * adding a captured session fixture to the tests.
+ * Only entries marked [Confidence.VERIFIED] were seen on a real car. Mark one so only after adding a scan of that
+ * car to the tests, with the protocol and header that scan used.
  */
 object IranianEcuCatalog {
     private const val KWP_ECU_10 = "81 10 F1"
@@ -79,6 +79,17 @@ object IranianEcuCatalog {
                 protocol = ElmProtocol.ISO_14230_4_KWP_FAST,
                 header = KWP_ECU_10,
                 confidence = Confidence.UNOFFICIAL,
+            ),
+            // The same ECU as above, but reached with the adapter's default header; it answers from address 11, not 10.
+            // Kept apart because the scans say nothing about the other cars.
+            // Those scans found it by automatic detection.
+            EcuProfile(
+                id = "bosch_me749_dena",
+                ecuName = "Bosch ME7.4.9",
+                vehicles = listOf("Dena"),
+                protocol = ElmProtocol.ISO_14230_4_KWP_FAST,
+                header = null,
+                confidence = Confidence.VERIFIED,
             ),
             EcuProfile(
                 id = "siemens_c1x_ef7",

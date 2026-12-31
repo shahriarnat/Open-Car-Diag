@@ -3,6 +3,7 @@ package com.opencardiag.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +38,11 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.opencardiag.R
+import com.opencardiag.data.SavedRecording
+import com.opencardiag.ui.history.RecordButton
+import com.opencardiag.ui.history.RecordingStatus
+import com.opencardiag.ui.history.RecordingUiState
+import com.opencardiag.ui.history.RecordingsCard
 import com.opencardiag.ui.theme.LiveValueStyle
 import com.opencardiag.ui.theme.OcdTheme
 import com.opencardiag.ui.theme.Spacing
@@ -52,7 +58,7 @@ fun LiveScreen(
         onEvent(MainEvent.SetLiveActive(true))
         onStopOrDispose { onEvent(MainEvent.SetLiveActive(false)) }
     }
-    LiveContent(state.live, supportedCount = state.tileChoices.size, onEvent = onEvent, modifier = modifier)
+    LiveContent(state.live, state.tileChoices.size, onEvent, modifier, state.recording, state.history.recordings)
     state.chart?.let { LiveChartSheet(it, onDismiss = { onEvent(MainEvent.CloseChart) }) }
     if (state.showTileEditor) TileEditorSheet(state.tileChoices, onEvent)
 }
@@ -64,6 +70,8 @@ fun LiveContent(
     supportedCount: Int,
     onEvent: (MainEvent) -> Unit,
     modifier: Modifier = Modifier,
+    recording: RecordingUiState = RecordingUiState(),
+    recordings: List<SavedRecording> = emptyList(),
 ) {
     if (supportedCount == 0) {
         Text(
@@ -81,7 +89,9 @@ fun LiveContent(
         verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
         item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            // Wraps with large fonts.
+            FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                RecordButton(recording, items.isNotEmpty(), onStart = { onEvent(MainEvent.StartRecording) })
                 TextButton(onClick = { onEvent(MainEvent.OpenTileEditor) }) {
                     Icon(
                         painterResource(R.drawable.ic_edit),
@@ -92,6 +102,11 @@ fun LiveContent(
                 }
             }
         }
+        if (recording.isRecording) {
+            item(key = "recording", span = { GridItemSpan(maxLineSpan) }) {
+                RecordingStatus(recording, onStop = { onEvent(MainEvent.StopRecording) })
+            }
+        }
         if (items.isEmpty()) {
             item(key = "all_hidden", span = { GridItemSpan(maxLineSpan) }) {
                 Text(stringResource(R.string.live_all_hidden), style = MaterialTheme.typography.bodyLarge)
@@ -99,6 +114,9 @@ fun LiveContent(
         }
         items(items, key = { it.key }) { item ->
             LiveTile(item, onClick = { onEvent(MainEvent.OpenChart(item.key)) })
+        }
+        item(key = "recordings", span = { GridItemSpan(maxLineSpan) }) {
+            RecordingsCard(recordings) { onEvent(MainEvent.History(it)) }
         }
     }
 }
@@ -139,7 +157,7 @@ private fun LiveTile(
         ) {
             val secondary = if (abnormal) LocalContentColor.current else MaterialTheme.colorScheme.onSurfaceVariant
             Text(
-                stringResource(Labels.pid(item.key)),
+                pidLabel(item.key),
                 style = MaterialTheme.typography.labelLarge,
                 color = secondary,
             )

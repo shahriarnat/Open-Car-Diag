@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide to dashboard lights. Array format: KEY|text, where KEY is a name of WarningLight, LampColor or DtcUrgency. Sources: features/05-dashboard-lights.md. -->
+<resources>
+    <string-array name="light_colors">
+        <item>RED|Rot</item>
+        <item>AMBER|Gelb</item>
+        <item>GREEN|Grün</item>
+        <item>BLUE|Blau</item>
+    </string-array>
+    <string-array name="light_urgencies">
+        <item>STOP|Am nächsten sicheren Ort anhalten</item>
+        <item>SOON|So bald wie möglich darum kümmern</item>
+        <item>LATER|Nicht dringend, aber nicht vergessen</item>
+    </string-array>
+    <string-array name="light_names">
+        <item>OIL|Öldruck</item>
+        <item>COOLANT|Motortemperatur</item>
+        <item>STOP|STOP</item>
+        <item>BRAKE|Bremse und Handbremse</item>
+        <item>DOORS|Tür offen</item>
+        <item>CHECK_ENGINE|Motorkontrollleuchte</item>
+        <item>BATTERY|Batterieladung</item>
+        <item>ABS|ABS (Antiblockiersystem)</item>
+        <item>AIRBAG|Airbag</item>
+        <item>STEERING|Servolenkung (EPS)</item>
+        <item>TYRES|Reifendruck (RDKS)</item>
+        <item>GEARBOX|Automatikgetriebe</item>
+        <item>ESP|Stabilitätskontrolle (ESP)</item>
+        <item>SEAT_BELT|Sicherheitsgurt</item>
+        <item>FUEL|Kraftstoffreserve</item>
+        <item>IMMOBILISER|Wegfahrsperre</item>
+        <item>SERVICE|Service</item>
+        <item>LAMP_FAULT|Lampe defekt</item>
+        <item>AIRBAG_OFF|Beifahrerairbag aus</item>
+        <item>CRUISE|Tempomat</item>
+        <item>REAR_FOG|Nebelschlussleuchte</item>
+        <item>FRONT_FOG|Nebelscheinwerfer</item>
+        <item>LOW_BEAM|Abblendlicht</item>
+        <item>HIGH_BEAM|Fernlicht</item>
+        <item>INDICATORS|Blinker und Warnblinker</item>
+        <item>CNG|Erdgasbetrieb (CNG)</item>
+        <item>EBD|EBD (Bremskraftverteilung)</item>
+        <item>WIPERS|Automatische Scheibenwischer</item>
+    </string-array>
+    <string-array name="light_looks">
+        <item>OIL|Eine Ölkanne mit Tropfen</item>
+        <item>COOLANT|Ein Thermometer in Wellen oder ein Punkt neben der Temperaturanzeige</item>
+        <item>STOP|Das Wort STOP</item>
+        <item>BRAKE|Ein Kreis zwischen zwei Bögen, mit Ausrufezeichen oder P</item>
+        <item>DOORS|Ein Auto von oben mit offenen Türen</item>
+        <item>CHECK_ENGINE|Der Umriss eines Motors, manchmal mit dem Wort CHECK</item>
+        <item>BATTERY|Eine Batterie mit Plus und Minus</item>
+        <item>ABS|Die Buchstaben ABS in einem Kreis</item>
+        <item>AIRBAG|Eine sitzende Person mit einem Ball vor der Brust</item>
+        <item>STEERING|Ein Lenkrad, oft mit Ausrufezeichen</item>
+        <item>TYRES|Ein Reifenquerschnitt mit Ausrufezeichen</item>
+        <item>GEARBOX|Ein Zahnrad, oft mit Ausrufezeichen</item>
+        <item>ESP|Ein Auto mit Schleuderspuren, manchmal mit OFF, oder die Buchstaben ESP, ESC oder ASR</item>
+        <item>SEAT_BELT|Eine angeschnallte Person</item>
+        <item>FUEL|Eine Zapfsäule oder ein Punkt neben der Tankanzeige</item>
+        <item>IMMOBILISER|Ein Schlüssel, manchmal mit einem Auto</item>
+        <item>SERVICE|Ein Schraubenschlüssel</item>
+        <item>LAMP_FAULT|Eine Glühlampe mit Ausrufezeichen oder eine Meldung im Display</item>
+        <item>AIRBAG_OFF|Das durchgestrichene Airbag-Symbol, manchmal mit der Zahl 2</item>
+        <item>CRUISE|Ein Tacho mit Pfeil, ein Auto in einem Pfeil oder das Wort CRUISE</item>
+        <item>REAR_FOG|Eine Lampe mit waagerechten Strahlen und Wellenlinie</item>
+        <item>FRONT_FOG|Eine Lampe mit schrägen Strahlen und Wellenlinie</item>
+        <item>LOW_BEAM|Eine Lampe mit schrägen Strahlen</item>
+        <item>HIGH_BEAM|Eine Lampe mit waagerechten Strahlen</item>
+        <item>INDICATORS|Ein oder zwei Pfeile</item>
+        <item>CNG|Eine Gasflasche mit den Buchstaben CNG</item>
+        <item>EBD|Die Buchstaben ABS über EBD</item>
+        <item>WIPERS|Ein Scheibenwischer mit dem Wort AUTO</item>
+    </string-array>
+    <string-array name="light_meanings">
+        <item>OIL|Der Motor bekommt nicht genug Öldruck. Läuft er weiter, kann er in Minuten zerstört sein.</item>
+        <item>COOLANT|Der Motor überhitzt. Weiterfahren kann den Zylinderkopf verziehen und seine Dichtung zerstören.</item>
+        <item>STOP|Ein schwerer Fehler. Sie leuchtet meist zusammen mit einer anderen Leuchte, die zeigt, was nicht stimmt.</item>
+        <item>BRAKE|Die Handbremse ist angezogen oder es fehlt Bremsflüssigkeit. Leuchtet auch ABS, ist die Bremskraftverteilung (EBD) ausgefallen und das Auto kann beim Bremsen schleudern.</item>
+        <item>DOORS|Eine Tür, die Motorhaube oder der Kofferraum ist nicht ganz geschlossen.</item>
+        <item>CHECK_ENGINE|Das Motorsteuergerät hat einen Fehler in Einspritzung, Zündung oder Abgasreinigung gefunden und einen Code gespeichert.</item>
+        <item>BATTERY|Die Batterie wird nicht geladen. Das Auto fährt mit der Restladung und bleibt stehen, wenn sie leer ist.</item>
+        <item>ABS|Das Antiblockiersystem ist gestört. Normales Bremsen geht, aber bei starkem Bremsen können die Räder blockieren.</item>
+        <item>AIRBAG|Airbags oder Gurtstraffer sind gestört. Bei einem Unfall lösen sie vielleicht nicht aus.</item>
+        <item>STEERING|Die elektrische Servolenkung ist gestört. Die Lenkung kann schwergängig werden, funktioniert aber.</item>
+        <item>TYRES|In mindestens einem Reifen stimmt der Druck nicht, meist ist er zu niedrig.</item>
+        <item>GEARBOX|Das Getriebesteuergerät hat einen Fehler gefunden.</item>
+        <item>ESP|Dauerlicht: Die Stabilitäts- oder Traktionskontrolle ist ausgeschaltet oder gestört.</item>
+        <item>SEAT_BELT|Der Fahrer ist nicht angeschnallt, bei manchen Autos auch der Beifahrer.</item>
+        <item>FUEL|Der Kraftstoff ist auf Reserve.</item>
+        <item>IMMOBILISER|Bleibt sie an und der Motor startet nicht, erkennt das Auto den Schlüssel nicht.</item>
+        <item>SERVICE|Ein Service ist fällig, oder ein System des Autos hat einen Fehler.</item>
+        <item>LAMP_FAULT|Eine Außenleuchte funktioniert nicht.</item>
+        <item>AIRBAG_OFF|Der Beifahrerairbag ist ausgeschaltet. Das ist nur mit einem rückwärtsgerichteten Kindersitz richtig; für alle anderen wieder einschalten.</item>
+        <item>CRUISE|Der Tempomat ist eingeschaltet. Nicht jedes Auto hat ihn.</item>
+        <item>REAR_FOG|Die Nebelschlussleuchte ist an. Ohne Nebel ausschalten: Sie blendet den Verkehr hinter Ihnen.</item>
+        <item>FRONT_FOG|Die Nebelscheinwerfer sind an.</item>
+        <item>LOW_BEAM|Das Abblendlicht ist an.</item>
+        <item>HIGH_BEAM|Das Fernlicht ist an. Bei Gegenverkehr abblenden.</item>
+        <item>INDICATORS|Der Blinker ist an; beide Pfeile zusammen sind die Warnblinkanlage.</item>
+        <item>CNG|Das Auto fährt mit Gas (bivalente Autos).</item>
+        <item>EBD|Die elektronische Bremskraftverteilung ist gestört. Das Auto kann bei starkem Bremsen schleudern.</item>
+        <item>WIPERS|Die automatischen Scheibenwischer sind eingeschaltet.</item>
+    </string-array>
+    <string-array name="light_actions">
+        <item>OIL|Anhalten und den Motor sofort abstellen. Auf ebener Fläche einige Minuten warten und den Ölstand prüfen. Ist er niedrig, auffüllen und den Motor einmal starten: Geht die Leuchte nicht in wenigen Sekunden aus, sofort abstellen und abschleppen lassen. War der Ölstand in Ordnung, nicht starten, sondern abschleppen lassen.</item>
+        <item>COOLANT|Anhalten, den Motor abstellen und mindestens 30 Minuten abkühlen lassen. Den Kühlmitteldeckel nie heiß öffnen: Kochendes Kühlmittel spritzt heraus. Danach den Kühlmittelstand prüfen.</item>
+        <item>STOP|Anhalten und nicht weiterfahren, bis die Ursache gefunden ist, auch wenn der Rat zur anderen Leuchte das erlaubt. Sehen, welche andere Leuchte an ist: Bei der Öllampe den Motor sofort abstellen. Dann Hilfe rufen.</item>
+        <item>BRAKE|Die Handbremse ganz lösen. Bleibt die Leuchte an, nicht weiterfahren: Bremsflüssigkeit prüfen. Zu wenig kann ein Leck bedeuten, also die Bremsen vor der Weiterfahrt prüfen lassen.</item>
+        <item>DOORS|Anhalten und alle Türen, die Motorhaube und den Kofferraum fest schließen.</item>
+        <item>CHECK_ENGINE|Fährt das Auto normal, bald in die Werkstatt. Ruckelt es oder fehlt Leistung, langsam auf direktem Weg dorthin. Der Fehlercode zeigt, wo zu suchen ist.</item>
+        <item>BATTERY|Leuchtet auch STOP, nicht weiterfahren: anhalten und Hilfe rufen. Sonst Unnötiges wie Klimaanlage und Heckscheibenheizung ausschalten und ohne den Motor abzustellen direkt in eine Werkstatt fahren. Steigt die Temperatur oder wird die Lenkung schwer, anhalten: Vielleicht ist der Riemen gerissen.</item>
+        <item>ABS|Mehr Abstand halten, sanft bremsen und bald prüfen lassen. Leuchtet auch die rote Bremsleuchte, anhalten.</item>
+        <item>AIRBAG|Bald in einer Werkstatt prüfen lassen. Airbagteile nie selbst messen oder abstecken: Sie können auslösen.</item>
+        <item>STEERING|Ist die Lenkung schwer, langsamer fahren, sicher anhalten und den Motor neu starten. Kommt die Leuchte wieder, langsam in die Werkstatt fahren oder Hilfe rufen, wenn sicheres Lenken nicht möglich ist.</item>
+        <item>TYRES|Langsamer fahren, sicher anhalten und alle vier Reifen ansehen. Den Druck bei kalten Reifen nach dem Aufkleber im Auto einstellen, meist an der Fahrertür.</item>
+        <item>GEARBOX|Sanft und ohne starkes Gasgeben direkt in eine Getriebewerkstatt fahren. Das Getriebe kann zum Schutz in einem Gang bleiben (Notlauf). Ruckt oder rutscht es, anhalten und abschleppen lassen.</item>
+        <item>ESP|Einmal die ESP- oder ASR-Taste drücken, falls es ausgeschaltet war. Bleibt die Leuchte an, bei Nässe und in Kurven vorsichtiger fahren und prüfen lassen.</item>
+        <item>SEAT_BELT|Vor der Fahrt anschnallen. Während der Fahrt zuerst sicher anhalten.</item>
+        <item>FUEL|An der nächsten Tankstelle tanken. Ein leerer Tank kann die Kraftstoffpumpe beschädigen.</item>
+        <item>IMMOBILISER|Zündung aus, andere Schlüssel und Anhänger entfernen und neu versuchen oder den Ersatzschlüssel nehmen. Hilft das nicht, den Kundendienst rufen.</item>
+        <item>SERVICE|Ist der Service fällig, durchführen und die Anzeige zurücksetzen. Sonst die Steuergeräte in einer Werkstatt auslesen lassen.</item>
+        <item>LAMP_FAULT|Mit Licht, Bremse und Blinker um das Auto gehen, die defekte Lampe finden und vor der nächsten Nachtfahrt ersetzen.</item>
+        <item>EBD|Viel Abstand halten, sanft bremsen und langsam direkt in eine Werkstatt fahren. Leuchtet auch die Bremswarnung, anhalten.</item>
+    </string-array>
+    <string-array name="light_causes">
+        <item>OIL|Niedriger Ölstand oder Leck, verschlissene Ölpumpe, sehr dünnes oder altes Öl oder defekter Öldruckschalter.</item>
+        <item>COOLANT|Zu wenig Kühlmittel oder Leck, stehender Lüfter (Sicherung prüfen), klemmender Thermostat oder defekte Wasserpumpe.</item>
+        <item>BRAKE|Handbremse nicht ganz gelöst, abgenutzte Beläge, Leck in der Bremsanlage oder defekter Füllstandsensor.</item>
+        <item>CHECK_ENGINE|Sehr viele: vom losen Tankdeckel über alte Zündkerzen bis zum defekten Sensor. Vor jedem Teiletausch den Code lesen.</item>
+        <item>BATTERY|Gerissener oder loser Riemen, defekte Lichtmaschine, lose oder korrodierte Batteriepole oder alte Batterie.</item>
+        <item>ABS|Verschmutzter oder defekter Radsensor oder dessen Kabel, durchgebrannte Sicherung oder Fehler im ABS-Block.</item>
+        <item>AIRBAG|Oft ein loser Stecker unter dem Sitz, die Wickelfeder hinter dem Lenkrad oder ein nach einem Unfall nicht zurückgesetztes System.</item>
+        <item>STEERING|Schwache Batterie, durchgebrannte Sicherung, lose Kabel oder defekter Lenkmotor oder Sensor.</item>
+        <item>TYRES|Reifenpanne, kälteres Wetter oder kein Zurücksetzen nach dem Aufpumpen oder Reifenwechsel.</item>
+        <item>GEARBOX|Zu wenig oder altes Getriebeöl, defektes Druckventil, Überhitzung oder schwache Batterie.</item>
+        <item>IMMOBILISER|Beschädigter Schlüsselchip, ein anderer Schlüssel in der Nähe, schwache Batterie oder defekte Antenne am Zündschloss.</item>
+        <item>LAMP_FAULT|Durchgebrannte Lampe oder Sicherung, korrodierte Fassung oder eine LED-Lampe, die das Auto nicht kennt.</item>
+        <item>EBD|Wie bei ABS: ein Radsensor oder dessen Kabel, eine Sicherung oder der ABS-Block.</item>
+    </string-array>
+    <string-array name="light_flashing">
+        <item>OIL|Flackern im Leerlauf bei heißem Motor ist ein frühes Zeichen für zu wenig Öldruck. Wie Dauerlicht behandeln.</item>
+        <item>STOP|Bei laufendem Motor bedeutet es dasselbe wie Dauerlicht: anhalten.</item>
+        <item>CHECK_ENGINE|Der Motor hat Zündaussetzer. Nicht weiterfahren: Unverbrannter Kraftstoff überhitzt und zerstört den Katalysator.</item>
+        <item>TYRES|Erst Blinken, dann Dauerlicht: meist ein Fehler im System selbst, nicht im Reifen.</item>
+        <item>ESP|Während der Fahrt bedeutet es, dass gerade ein Rad rutscht und das System eingreift. Langsamer fahren.</item>
+        <item>IMMOBILISER|Ein Blinken alle paar Sekunden bei ausgeschaltetem Auto ist normal: Das System ist aktiv.</item>
+        <item>AIRBAG_OFF|Das System ist gestört: in einer Werkstatt prüfen lassen.</item>
+        <item>INDICATORS|Ungewöhnlich schnelles Blinken bedeutet, dass vorn oder hinten auf dieser Seite eine Blinkerlampe defekt ist.</item>
+        <item>CNG|Kurzes Blinken bedeutet Umschalten von Benzin auf Gas. Hört es auch bei warmem Motor nicht auf, ist die Gasanlage gestört.</item>
+        <item>FUEL|Beim Dena und bei manchen Samand sind dann weniger als 3 Liter übrig: sofort tanken.</item>
+    </string-array>
+    <string-array name="light_cars">
+        <item>COOLANT|Samand und Dena: Laut Handbuch anhalten, aber den Motor laufen lassen und Fachleute rufen. Unsere Ergänzung: Bei Dampf, Kühlmittelverlust oder leuchtender Öllampe trotzdem abstellen.</item>
+        <item>STOP|Samand und Dena: Laut Handbuch mit laufendem Motor anhalten und die Werkstatt anrufen; Ausnahme ist die Öllampe, dann den Motor abstellen.</item>
+        <item>ABS|Dena: Leuchtet sie beim Start gar nicht auf, ist das auch ein Fehler. Peugeot 206: Im Display kann eine Meldung wie „ABS fault“ erscheinen. Leuchtet die Lampe beim Einschalten etwa 3 Sekunden, ist das nur ein Test.</item>
+        <item>AIRBAG|Samand und Dena: Beim Einschalten blinkt sie 6-mal und muss dann ausgehen. Bleibt sie an oder leuchtet gar nicht, ist das System gestört. Beim Dena gilt das auch für Blinken während der Fahrt.</item>
+        <item>GEARBOX|Dena Automatik: Diese Leuchte ist rot. S oder eine Schneeflocke im Display ist kein Fehler, nur das gewählte Fahrprogramm. „PRESS BRAKE“: zum Verlassen von P die Bremse treten. „SHIFT TO P“: den Hebel auf P oder N stellen. Ältere Peugeot-Automatik (AL4-Getriebe: 206, 207, Pars), laut Werkstatt-Webseiten: Statt des Zahnrads blinken die Leuchten S und Schneeflocke.</item>
+        <item>FUEL|Samand: je nach Instrument noch etwa 7 oder 8 Liter. Dena: weniger als 8 Liter. Peugeot 206: reicht für mindestens 50 km.</item>
+        <item>LAMP_FAULT|Samand und Dena: Das Display zeigt „LAMPS FAULT“, wenn vorn oder hinten eine Lampe gestört ist.</item>
+        <item>AIRBAG_OFF|Peugeot 206: Das Display kann eine Meldung wie „Passenger air bag deactivated“ zeigen.</item>
+        <item>OIL|Dena: Laut Handbuch vor der Weiterfahrt den Pannendienst rufen.</item>
+        <item>BRAKE|Dena: Ein P im Kreis bedeutet, dass die Handbremse nicht ganz gelöst ist. Auch ein defekter ABS-Block kann die Bremswarnung auslösen.</item>
+        <item>DOORS|Dena: Das Display zeigt, welche offen ist, und über 10 km/h ertönt ein Warnton.</item>
+        <item>CHECK_ENGINE|Dena Plus Turbo: Bleibt sie an, laut Handbuch sofort zur nächsten Vertragswerkstatt fahren und lange Strecken meiden.</item>
+        <item>BATTERY|Samand und Dena: Laut Handbuch leuchtet STOP zusammen mit dieser Leuchte auf. Dann nicht weiterfahren.</item>
+        <item>EBD|Dena: eine eigene gelbe Leuchte neben der ABS-Leuchte. Leuchtet sie beim Start gar nicht auf, ist das auch ein Fehler.</item>
+        <item>STEERING|Dena mit elektrischer Lenkung: Wird die Lenkung nach vielem Drehen schwer, ohne dass diese Leuchte angeht, schützt sie sich nur vor Überhitzung. Etwa 5 Minuten nach dem letzten Drehen ist sie wieder normal.</item>
+        <item>TYRES|Dena mit RDKS: Dauerlicht mit Warnton bedeutet zu niedrigen oder zu hohen Druck, einen überhitzten Reifen oder eine schwache Sensorbatterie; Einzelheiten zeigt der Bildschirm im Auto. Fünfmal Blinken und dann Dauerlicht ohne Ton bedeutet einen Systemfehler: in die Werkstatt.</item>
+        <item>ESP|Dena mit ESP: Es gibt zwei Leuchten. Die mit OFF: mit der Taste ausgeschaltet; bei etwa 50 km/h oder beim nächsten Start schaltet es sich selbst wieder ein. Die mit ESP als Dauerlicht: ein Fehler, in die Werkstatt.</item>
+        <item>SEAT_BELT|Dena: Über 5 km/h ertönt eine Minute lang ein Warnton; danach bleibt nur das Symbol.</item>
+        <item>SERVICE|Dena: Sie bedeutet nur, dass ein regelmäßiger Service fällig ist.</item>
+        <item>CRUISE|Dena: CRUISE bedeutet eingeschaltet, SET, dass die Geschwindigkeit gehalten wird. Andere Dena zeigen einen Tacho für eingeschaltet; OFF daneben heißt, dass die Geschwindigkeit nicht gehalten wird.</item>
+        <item>INDICATORS|Dena: Nach sehr starkem Bremsen geht die Warnblinkanlage von selbst 5 Sekunden an.</item>
+        <item>WIPERS|Dena: Zum Ausschalten den Regler am Wischerhebel drehen. Das Handbuch nennt die Farbe dieser Leuchte nicht.</item>
+    </string-array>
+    <string name="lights_open">Was bedeutet diese Warnleuchte?</string>
+    <string name="lights_title">Warnleuchten im Cockpit</string>
+    <string name="lights_stop_first">Leuchtet während der Fahrt eine rote Lampe auf, zuerst sicher anhalten und erst dann hier lesen.</string>
+    <string name="lights_colors_hint">Rot: Gefahr, anhalten. Gelb: bald prüfen lassen. Grün oder Blau: etwas ist eingeschaltet.</string>
+    <string name="lights_check_hint">Beim Einschalten der Zündung leuchten die meisten Warnlampen einige Sekunden und gehen dann aus. Das ist nur ein Test.</string>
+    <string name="lights_search">Name oder Form, z. B. Schlüssel oder Öl</string>
+    <string name="lights_search_clear">Suche löschen</string>
+    <string name="lights_all_colors">Alle</string>
+    <string name="lights_none_found">Keine passende Leuchte. Anderes Wort oder andere Farbe versuchen.</string>
+    <string name="light_information">Nur Information, kein Fehler</string>
+    <string name="light_action_title">Was tun?</string>
+    <string name="light_flashing_title">Wenn sie blinkt</string>
+    <string name="light_cars_title">Bei manchen Autos</string>
+    <string name="light_causes_title">Mögliche Ursachen</string>
+    <string name="light_looks_title">So sieht sie aus</string>
+    <string name="light_more">Mehr</string>
+    <string name="light_less">Weniger</string>
+    <string name="light_source_handbook">Die Bedeutung stammt aus dem Handbuch von Samand, Dena oder Peugeot 206. Ursachen und Ratschläge nutzen auch Allgemeinwissen und können strenger sein als das Handbuch.</string>
+    <string name="light_source_sites">Aus Werkstatt-Webseiten und Allgemeinwissen, nicht aus einem gelesenen Handbuch.</string>
+    <string name="light_mil_unread">Der Zustand dieser Leuchte wurde noch nicht aus dem Auto gelesen.</string>
+    <string name="light_mil_connect">Mit dem Auto verbinden, um den Fehlercode hinter dieser Leuchte zu sehen.</string>
+    <string name="light_show_codes">Fehlercodes anzeigen</string>
+    <string name="lights_disclaimer">Welche Leuchten ein Auto hat und in welcher Farbe, hängt von Modell und Baujahr ab. Bisher wurden die Kapitel über Warnleuchten in den Handbüchern des Samand LX und des Dena (auch Plus und Turbo) und ein Teil des Handbuchs des Peugeot 206 gelesen, keines für Tara, Rana, Shahin, Quick, Saina, Tiba oder Pride. Sagt das Handbuch Ihres Autos etwas anderes, gilt das Handbuch.</string>
+    <string name="lights_display_hint">Dena: Die Warnungen für Öl, Temperatur, STOP, Bremse, Batterie, Gurt und Türen sind Symbole im mittleren Display. Nicht nach der Farbe beurteilen.</string>
+</resources>

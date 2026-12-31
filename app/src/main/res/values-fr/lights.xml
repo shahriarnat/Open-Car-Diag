@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide to dashboard lights. Array format: KEY|text, where KEY is a name of WarningLight, LampColor or DtcUrgency. Sources: features/05-dashboard-lights.md. -->
+<resources>
+    <string-array name="light_colors">
+        <item>RED|Rouge</item>
+        <item>AMBER|Jaune</item>
+        <item>GREEN|Vert</item>
+        <item>BLUE|Bleu</item>
+    </string-array>
+    <string-array name="light_urgencies">
+        <item>STOP|Arrêtez-vous au premier endroit sûr</item>
+        <item>SOON|À traiter dès que possible</item>
+        <item>LATER|Pas urgent, mais à ne pas oublier</item>
+    </string-array>
+    <string-array name="light_names">
+        <item>OIL|Pression d’huile</item>
+        <item>COOLANT|Température du moteur</item>
+        <item>STOP|STOP</item>
+        <item>BRAKE|Freins et frein à main</item>
+        <item>DOORS|Porte ouverte</item>
+        <item>CHECK_ENGINE|Voyant moteur</item>
+        <item>BATTERY|Charge de la batterie</item>
+        <item>ABS|ABS (antiblocage des roues)</item>
+        <item>AIRBAG|Airbag</item>
+        <item>STEERING|Direction assistée (EPS)</item>
+        <item>TYRES|Pression des pneus (TPMS)</item>
+        <item>GEARBOX|Boîte automatique</item>
+        <item>ESP|Contrôle de stabilité (ESP)</item>
+        <item>SEAT_BELT|Ceinture de sécurité</item>
+        <item>FUEL|Réserve de carburant</item>
+        <item>IMMOBILISER|Antidémarrage</item>
+        <item>SERVICE|Entretien</item>
+        <item>LAMP_FAULT|Ampoule défaillante</item>
+        <item>AIRBAG_OFF|Airbag passager désactivé</item>
+        <item>CRUISE|Régulateur de vitesse</item>
+        <item>REAR_FOG|Feu antibrouillard arrière</item>
+        <item>FRONT_FOG|Feux antibrouillard avant</item>
+        <item>LOW_BEAM|Feux de croisement</item>
+        <item>HIGH_BEAM|Feux de route</item>
+        <item>INDICATORS|Clignotants et feux de détresse</item>
+        <item>CNG|Fonctionnement au GNV (CNG)</item>
+        <item>EBD|EBD (répartition du freinage)</item>
+        <item>WIPERS|Essuie-glaces automatiques</item>
+    </string-array>
+    <string-array name="light_looks">
+        <item>OIL|Une burette avec une goutte</item>
+        <item>COOLANT|Un thermomètre dans des vagues, ou un point près de la jauge de température</item>
+        <item>STOP|Le mot STOP</item>
+        <item>BRAKE|Un cercle entre deux arcs, avec un point d’exclamation ou un P</item>
+        <item>DOORS|Une voiture vue de dessus, portes ouvertes</item>
+        <item>CHECK_ENGINE|La silhouette d’un moteur, parfois avec le mot CHECK</item>
+        <item>BATTERY|Une batterie avec plus et moins</item>
+        <item>ABS|Les lettres ABS dans un cercle</item>
+        <item>AIRBAG|Une personne assise avec un ballon devant la poitrine</item>
+        <item>STEERING|Un volant, souvent avec un point d’exclamation</item>
+        <item>TYRES|La coupe d’un pneu avec un point d’exclamation</item>
+        <item>GEARBOX|Une roue dentée, souvent avec un point d’exclamation</item>
+        <item>ESP|Une voiture avec des traces de dérapage, parfois avec OFF, ou les lettres ESP, ESC ou ASR</item>
+        <item>SEAT_BELT|Une personne attachée</item>
+        <item>FUEL|Une pompe à carburant, ou un point près de la jauge</item>
+        <item>IMMOBILISER|Une clé, parfois avec une voiture</item>
+        <item>SERVICE|Une clé plate</item>
+        <item>LAMP_FAULT|Une ampoule avec un point d’exclamation, ou un message à l’écran</item>
+        <item>AIRBAG_OFF|Le symbole airbag barré, parfois avec le chiffre 2</item>
+        <item>CRUISE|Un compteur avec une flèche, une voiture dans une flèche, ou le mot CRUISE</item>
+        <item>REAR_FOG|Un phare aux rayons horizontaux traversés par une ligne ondulée</item>
+        <item>FRONT_FOG|Un phare aux rayons inclinés traversés par une ligne ondulée</item>
+        <item>LOW_BEAM|Un phare aux rayons inclinés</item>
+        <item>HIGH_BEAM|Un phare aux rayons horizontaux</item>
+        <item>INDICATORS|Une ou deux flèches</item>
+        <item>CNG|Une bouteille de gaz avec les lettres CNG</item>
+        <item>EBD|Les lettres ABS au-dessus de EBD</item>
+        <item>WIPERS|Un essuie-glace avec le mot AUTO</item>
+    </string-array>
+    <string-array name="light_meanings">
+        <item>OIL|Le moteur manque de pression d’huile. S’il continue de tourner, il peut être détruit en quelques minutes.</item>
+        <item>COOLANT|Le moteur surchauffe. Continuer peut déformer la culasse et griller son joint.</item>
+        <item>STOP|Un défaut grave. Il s’allume le plus souvent avec un autre voyant, qui indique le problème.</item>
+        <item>BRAKE|Le frein à main est serré ou le liquide de frein est bas. Si l’ABS est allumé aussi, la répartition du freinage (EBD) est en panne et la voiture peut déraper au freinage.</item>
+        <item>DOORS|Une porte, le capot ou le coffre n’est pas bien fermé.</item>
+        <item>CHECK_ENGINE|Le calculateur a trouvé un défaut d’injection, d’allumage ou d’antipollution et a enregistré un code.</item>
+        <item>BATTERY|La batterie n’est plus chargée. La voiture roule sur ce qu’il en reste et calera quand elle sera vide.</item>
+        <item>ABS|L’antiblocage est en panne. Le freinage normal fonctionne, mais les roues peuvent se bloquer au freinage fort.</item>
+        <item>AIRBAG|Les airbags ou les prétensionneurs ont un défaut. Ils peuvent ne pas fonctionner en cas d’accident.</item>
+        <item>STEERING|La direction assistée électrique a un défaut. Le volant peut devenir dur, mais il reste utilisable.</item>
+        <item>TYRES|La pression d’au moins un pneu n’est pas correcte, en général trop basse.</item>
+        <item>GEARBOX|Le calculateur de boîte a trouvé un défaut.</item>
+        <item>ESP|Fixe : le contrôle de stabilité ou de motricité est désactivé ou en panne.</item>
+        <item>SEAT_BELT|La ceinture du conducteur n’est pas attachée ; sur certaines voitures, celle du passager aussi.</item>
+        <item>FUEL|Le carburant est sur la réserve.</item>
+        <item>IMMOBILISER|S’il reste allumé et que le moteur ne démarre pas, la voiture ne reconnaît pas la clé.</item>
+        <item>SERVICE|Un entretien est à faire, ou un système de la voiture a un défaut.</item>
+        <item>LAMP_FAULT|Un des feux extérieurs ne fonctionne pas.</item>
+        <item>AIRBAG_OFF|L’airbag du passager avant est désactivé. C’est correct seulement avec un siège enfant dos à la route ; réactivez-le pour toute autre personne.</item>
+        <item>CRUISE|Le régulateur de vitesse est activé. Toutes les voitures n’en ont pas.</item>
+        <item>REAR_FOG|Le feu antibrouillard arrière est allumé. Éteignez-le quand le brouillard se lève : il éblouit le conducteur derrière vous.</item>
+        <item>FRONT_FOG|Les feux antibrouillard avant sont allumés.</item>
+        <item>LOW_BEAM|Les feux de croisement sont allumés.</item>
+        <item>HIGH_BEAM|Les feux de route sont allumés. Repassez en croisement face aux autres voitures.</item>
+        <item>INDICATORS|Le clignotant est allumé ; les deux flèches ensemble sont les feux de détresse.</item>
+        <item>CNG|La voiture roule au gaz (voitures bicarburant).</item>
+        <item>EBD|La répartition électronique du freinage a un défaut. La voiture peut déraper au freinage fort.</item>
+        <item>WIPERS|Les essuie-glaces automatiques sont activés.</item>
+    </string-array>
+    <string-array name="light_actions">
+        <item>OIL|Arrêtez-vous et coupez le moteur immédiatement. Sur un sol plat, attendez quelques minutes et contrôlez le niveau d’huile. S’il est bas, complétez et démarrez une seule fois : si le voyant ne s’éteint pas en quelques secondes, coupez aussitôt et faites remorquer la voiture. Si le niveau était bon, ne démarrez pas : faites remorquer.</item>
+        <item>COOLANT|Arrêtez-vous, coupez le moteur et laissez-le refroidir au moins 30 minutes. N’ouvrez jamais le bouchon à chaud : du liquide bouillant jaillit. Contrôlez ensuite le niveau.</item>
+        <item>STOP|Arrêtez-vous et ne repartez pas avant d’avoir trouvé la cause, même si le conseil de l’autre voyant le permet. Regardez quel autre voyant est allumé : avec le voyant d’huile, coupez le moteur immédiatement. Puis appelez de l’aide.</item>
+        <item>BRAKE|Desserrez complètement le frein à main. Si le voyant reste allumé, ne roulez pas : contrôlez le liquide de frein. Un niveau bas peut signaler une fuite ; faites vérifier les freins avant de repartir.</item>
+        <item>DOORS|Arrêtez-vous et fermez bien toutes les portes, le capot et le coffre.</item>
+        <item>CHECK_ENGINE|Si la voiture roule normalement, allez bientôt au garage. Si elle tremble ou manque de puissance, allez-y directement et doucement. Le code défaut indique où chercher.</item>
+        <item>BATTERY|Si STOP est aussi allumé, ne roulez pas : arrêtez-vous et appelez de l’aide. Sinon, coupez l’inutile, comme la climatisation et le dégivrage, et allez directement au garage sans arrêter le moteur. Si la température monte ou si la direction durcit, arrêtez-vous : la courroie est peut-être cassée.</item>
+        <item>ABS|Gardez plus de distance, freinez doucement et faites contrôler bientôt. Si le voyant rouge des freins est aussi allumé, arrêtez-vous.</item>
+        <item>AIRBAG|Faites contrôler bientôt au garage. Ne mesurez ni ne débranchez jamais vous-même les pièces d’airbag : elles peuvent se déclencher.</item>
+        <item>STEERING|Si la direction est dure, ralentissez, arrêtez-vous en lieu sûr et redémarrez le moteur. Si le voyant revient, allez doucement au garage, ou appelez de l’aide si vous ne pouvez pas diriger sûrement.</item>
+        <item>TYRES|Ralentissez, arrêtez-vous en lieu sûr et regardez les quatre pneus. Réglez la pression à froid selon l’étiquette de la voiture, souvent près de la porte du conducteur.</item>
+        <item>GEARBOX|Roulez doucement, sans forte accélération, jusqu’à un spécialiste. La boîte peut rester sur un rapport pour se protéger (mode dégradé). Si elle donne des à-coups ou patine, arrêtez-vous et faites remorquer.</item>
+        <item>ESP|Appuyez une fois sur le bouton ESP ou ASR, au cas où il aurait été désactivé. Si le voyant reste allumé, soyez plus prudent sous la pluie et en virage, et faites contrôler.</item>
+        <item>SEAT_BELT|Attachez la ceinture avant de rouler. Si vous roulez déjà, arrêtez-vous d’abord en lieu sûr.</item>
+        <item>FUEL|Faites le plein à la prochaine station. Rouler à sec peut abîmer la pompe à carburant.</item>
+        <item>IMMOBILISER|Coupez le contact, éloignez les autres clés et badges et réessayez, ou prenez la clé de secours. Si rien ne change, appelez le service du constructeur.</item>
+        <item>SERVICE|Si l’entretien est dû, faites-le et remettez l’indicateur à zéro. Sinon, faites lire les calculateurs au garage.</item>
+        <item>LAMP_FAULT|Faites le tour de la voiture avec les feux, les freins et les clignotants pour trouver l’ampoule grillée, et changez-la avant de rouler de nuit.</item>
+        <item>EBD|Gardez une grande distance, freinez doucement et allez lentement et directement au garage. Si l’alerte des freins est aussi allumée, arrêtez-vous.</item>
+    </string-array>
+    <string-array name="light_causes">
+        <item>OIL|Niveau d’huile bas ou fuite, pompe à huile usée, huile trop fluide ou vieille, ou manocontact défectueux.</item>
+        <item>COOLANT|Liquide bas ou fuite, ventilateur arrêté (vérifiez son fusible), thermostat bloqué ou pompe à eau en panne.</item>
+        <item>BRAKE|Frein à main mal desserré, plaquettes usées, fuite de liquide de frein ou capteur de niveau défectueux.</item>
+        <item>CHECK_ENGINE|Très variées : d’un bouchon de réservoir mal serré ou de bougies usées à un capteur en panne. Lisez le code avant de changer une pièce.</item>
+        <item>BATTERY|Courroie d’alternateur cassée ou détendue, alternateur en panne, bornes desserrées ou oxydées, ou batterie usée.</item>
+        <item>ABS|Capteur de roue sale ou cassé, câblage, fusible grillé ou défaut du bloc ABS.</item>
+        <item>AIRBAG|Souvent une fiche desserrée sous un siège, le contacteur tournant derrière le volant ou un système non réinitialisé après un choc.</item>
+        <item>STEERING|Batterie faible, fusible grillé, câblage desserré, ou moteur ou capteur de direction en panne.</item>
+        <item>TYRES|Crevaison, temps plus froid, ou système non réinitialisé après gonflage ou changement de pneus.</item>
+        <item>GEARBOX|Huile de boîte basse ou vieille, électrovanne de pression défectueuse, surchauffe ou batterie faible.</item>
+        <item>IMMOBILISER|Puce de clé abîmée, autre clé à proximité, batterie faible ou antenne du contacteur en panne.</item>
+        <item>LAMP_FAULT|Ampoule ou fusible grillé, douille oxydée, ou ampoule LED que la voiture ne reconnaît pas.</item>
+        <item>EBD|Comme pour l’ABS : un capteur de roue ou son câblage, un fusible ou le bloc ABS.</item>
+    </string-array>
+    <string-array name="light_flashing">
+        <item>OIL|Un scintillement au ralenti, moteur chaud, est un premier signe de pression basse. Agissez comme s’il était fixe.</item>
+        <item>STOP|Moteur tournant, cela signifie la même chose qu’un voyant fixe : arrêtez-vous.</item>
+        <item>CHECK_ENGINE|Le moteur a des ratés. Arrêtez-vous : le carburant imbrûlé surchauffe et détruit le catalyseur.</item>
+        <item>TYRES|D’abord clignotant, puis fixe : en général un défaut du système, pas des pneus.</item>
+        <item>ESP|En roulant, cela signifie qu’une roue glisse et que le système agit. Ralentissez.</item>
+        <item>IMMOBILISER|Un clignotement toutes les quelques secondes, voiture éteinte, est normal : le système est actif.</item>
+        <item>AIRBAG_OFF|Le système a un défaut : faites-le contrôler au garage.</item>
+        <item>INDICATORS|Un clignotement très rapide signifie qu’une ampoule de clignotant avant ou arrière de ce côté est grillée.</item>
+        <item>CNG|Un clignotement bref signifie le passage de l’essence au gaz. S’il ne s’arrête pas, même moteur chaud, le système gaz a un défaut.</item>
+        <item>FUEL|Sur la Dena et certaines Samand, il reste alors moins de 3 litres : faites le plein tout de suite.</item>
+    </string-array>
+    <string-array name="light_cars">
+        <item>COOLANT|Samand et Dena : le manuel dit de s’arrêter mais de laisser tourner le moteur et d’appeler un spécialiste. Notre ajout : en cas de vapeur, de perte de liquide ou de voyant d’huile, coupez-le quand même.</item>
+        <item>STOP|Samand et Dena : le manuel dit de s’arrêter moteur tournant et d’appeler le concessionnaire ; sauf avec le voyant d’huile, où il faut couper le moteur.</item>
+        <item>ABS|Dena : s’il ne s’allume pas du tout au démarrage, c’est aussi un défaut. Peugeot 206 : un message comme « ABS fault » peut s’afficher. S’il s’allume environ 3 secondes au contact, c’est seulement un test.</item>
+        <item>AIRBAG|Samand et Dena : il clignote 6 fois au démarrage puis doit s’éteindre. S’il reste allumé ou ne s’allume pas du tout, le système a un défaut. Sur la Dena, un clignotement en roulant aussi.</item>
+        <item>GEARBOX|Dena automatique : ce voyant est rouge. S ou un flocon à l’écran n’est pas un défaut, seulement le programme de conduite choisi. « PRESS BRAKE » : appuyez sur le frein pour quitter P. « SHIFT TO P » : mettez le levier sur P ou N. Peugeot automatiques plus anciennes (boîte AL4 : 206, 207, Pars), d’après des sites de réparation : au lieu de la roue dentée, les voyants S et flocon clignotent.</item>
+        <item>FUEL|Samand : il reste environ 7 ou 8 litres selon le combiné. Dena : moins de 8 litres. Peugeot 206 : de quoi faire au moins 50 km.</item>
+        <item>LAMP_FAULT|Samand et Dena : l’écran affiche « LAMPS FAULT » quand une ampoule avant ou arrière a un problème.</item>
+        <item>AIRBAG_OFF|Peugeot 206 : l’écran peut afficher un message comme « Passenger air bag deactivated ».</item>
+        <item>OIL|Dena : le manuel dit d’appeler l’assistance avant de repartir.</item>
+        <item>BRAKE|Dena : un P dans le cercle signifie que le frein à main n’est pas complètement desserré. Un bloc ABS en panne peut aussi allumer l’alerte des freins.</item>
+        <item>DOORS|Dena : l’écran montre laquelle est ouverte, et un signal sonore retentit au-dessus de 10 km/h.</item>
+        <item>CHECK_ENGINE|Dena Plus turbo : s’il reste allumé, le manuel dit d’aller aussitôt chez le concessionnaire le plus proche et d’éviter les longs trajets.</item>
+        <item>BATTERY|Samand et Dena : le manuel dit que STOP s’allume avec ce voyant. Dans ce cas, ne continuez pas à rouler.</item>
+        <item>EBD|Dena : un voyant jaune distinct, à côté de celui de l’ABS. S’il ne s’allume pas du tout au démarrage, c’est aussi un défaut.</item>
+        <item>STEERING|Dena à direction électrique : si le volant durcit après de nombreux braquages mais que ce voyant est éteint, le système se protège seulement de la surchauffe. Il redevient normal environ 5 minutes après l’arrêt des braquages.</item>
+        <item>TYRES|Dena avec TPMS : fixe avec un signal sonore, la pression est trop basse ou trop haute, un pneu est trop chaud ou la pile d’un capteur est faible ; l’écran de la voiture donne les détails. Cinq clignotements puis fixe, sans son : défaut du système, voyez un concessionnaire.</item>
+        <item>ESP|Dena avec ESP : il y a deux voyants. Celui avec OFF : désactivé par le bouton ; il se réactive seul vers 50 km/h ou au prochain démarrage. Celui avec ESP, allumé fixe : un défaut, voyez un concessionnaire.</item>
+        <item>SEAT_BELT|Dena : au-dessus de 5 km/h, un signal sonore retentit une minute ; ensuite, seul le symbole reste.</item>
+        <item>SERVICE|Dena : il signifie seulement qu’un entretien périodique est dû.</item>
+        <item>CRUISE|Dena : CRUISE signifie activé, SET que la vitesse est maintenue. D’autres Dena ont un compteur pour activé ; OFF à côté signifie que la vitesse n’est pas maintenue.</item>
+        <item>INDICATORS|Dena : après un freinage très fort, les feux de détresse s’allument seuls pendant 5 secondes.</item>
+        <item>WIPERS|Dena : pour les désactiver, tournez la commande sur le levier d’essuie-glace. Le manuel n’indique pas la couleur de ce voyant.</item>
+    </string-array>
+    <string name="lights_open">Que signifie ce voyant ?</string>
+    <string name="lights_title">Voyants du tableau de bord</string>
+    <string name="lights_stop_first">Si un voyant rouge s’allume en roulant, arrêtez-vous d’abord en lieu sûr, puis lisez cette page.</string>
+    <string name="lights_colors_hint">Rouge : danger, arrêtez-vous. Jaune : à contrôler bientôt. Vert ou bleu : un équipement est allumé.</string>
+    <string name="lights_check_hint">Au contact, la plupart des voyants s’allument quelques secondes puis s’éteignent. C’est seulement un test.</string>
+    <string name="lights_search">Nom ou forme, p. ex. clé ou huile</string>
+    <string name="lights_search_clear">Effacer la recherche</string>
+    <string name="lights_all_colors">Tous</string>
+    <string name="lights_none_found">Aucun voyant ne correspond. Essayez un autre mot ou une autre couleur.</string>
+    <string name="light_information">Information, pas un défaut</string>
+    <string name="light_action_title">Que faire ?</string>
+    <string name="light_flashing_title">S’il clignote</string>
+    <string name="light_cars_title">Sur certaines voitures</string>
+    <string name="light_causes_title">Causes possibles</string>
+    <string name="light_looks_title">À quoi il ressemble</string>
+    <string name="light_more">Plus</string>
+    <string name="light_less">Moins</string>
+    <string name="light_source_handbook">La signification vient du manuel de la Samand, de la Dena ou de la Peugeot 206. Les causes et les conseils s’appuient aussi sur des connaissances générales et peuvent être plus stricts que le manuel.</string>
+    <string name="light_source_sites">D’après des sites de réparation et des connaissances générales, pas d’un manuel que nous avons lu.</string>
+    <string name="light_mil_unread">L’état de ce voyant n’a pas encore été lu dans la voiture.</string>
+    <string name="light_mil_connect">Connectez-vous à la voiture pour voir le code défaut derrière ce voyant.</string>
+    <string name="light_show_codes">Afficher les codes défaut</string>
+    <string name="lights_disclaimer">Les voyants et leurs couleurs dépendent du modèle et de l’année. À ce jour, les chapitres sur les voyants des manuels de la Samand LX et de la Dena (aussi Plus et turbo) et une partie de celui de la Peugeot 206 ont été lus, mais aucun pour Tara, Rana, Shahin, Quick, Saina, Tiba ou Pride. Si le manuel de votre voiture dit autre chose, suivez-le.</string>
+    <string name="lights_display_hint">Dena : les alertes huile, température, STOP, freins, batterie, ceinture et portes sont des symboles sur l’écran central. Ne vous fiez pas à la couleur.</string>
+</resources>

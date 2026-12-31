@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Words from which descriptions of generic (SAE J2012) codes are built: "part position: fault". Format: KEY|text,
+  where KEY is a name of DtcPart, DtcFault or DtcArea. Hand-written texts in dtc_descriptions.xml take precedence.
+-->
+<resources>
+    <string-array name="dtc_parts">
+        <item>AIR_FLOW_SENSOR|سنسور جریان هوا (MAF)</item>
+        <item>MANIFOLD_PRESSURE_SENSOR|سنسور فشار منیفولد (MAP)</item>
+        <item>INTAKE_TEMP_SENSOR|سنسور دمای هوای ورودی</item>
+        <item>COOLANT_TEMP_SENSOR|سنسور دمای مایع خنک‌کننده</item>
+        <item>COOLANT_TEMP|دمای مایع خنک‌کننده</item>
+        <item>THERMOSTAT|ترموستات، دمای مایع خنک‌کننده</item>
+        <item>THROTTLE_SENSOR|سنسور موقعیت دریچهٔ گاز</item>
+        <item>THROTTLE_MOTOR|موتور دریچهٔ گاز</item>
+        <item>PEDAL_SENSOR|سنسور پدال گاز</item>
+        <item>FUEL_TEMP_SENSOR|سنسور دمای سوخت</item>
+        <item>FUEL_RAIL_SENSOR|سنسور فشار ریل سوخت</item>
+        <item>FUEL_RAIL_PRESSURE|فشار ریل سوخت</item>
+        <item>OIL_TEMP_SENSOR|سنسور دمای روغن</item>
+        <item>OIL_PRESSURE_SENSOR|سنسور فشار روغن</item>
+        <item>OXYGEN_SENSOR|سنسور اکسیژن</item>
+        <item>OXYGEN_SENSOR_HEATER|گرم‌کن سنسور اکسیژن</item>
+        <item>FUEL_MIXTURE|مخلوط سوخت و هوا</item>
+        <item>FUEL_MIXTURE_IDLE|مخلوط سوخت در دور آرام</item>
+        <item>FUEL_MIXTURE_REAR|مخلوط سوخت پس از کاتالیست</item>
+        <item>INJECTOR|انژکتور</item>
+        <item>FUEL_PUMP|پمپ بنزین</item>
+        <item>BOOST_PRESSURE|فشار توربو</item>
+        <item>BOOST_SENSOR|سنسور فشار توربو</item>
+        <item>ENGINE_SPEED|دور موتور</item>
+        <item>CYLINDER|سیلندر</item>
+        <item>CYLINDERS|چند سیلندر یا به‌طور تصادفی</item>
+        <item>KNOCK_SENSOR|سنسور ناک</item>
+        <item>CRANKSHAFT_SENSOR|سنسور دور موتور (میل‌لنگ)</item>
+        <item>CAMSHAFT_SENSOR|سنسور میل‌سوپاپ</item>
+        <item>CAMSHAFT_TIMING|زمان‌بندی میل‌سوپاپ</item>
+        <item>VALVE_TIMING_ACTUATOR|عملگر زمان‌بندی متغیر سوپاپ</item>
+        <item>IGNITION_COIL|کویل جرقه</item>
+        <item>EGR|سیستم EGR</item>
+        <item>EGR_SENSOR|سنسور EGR</item>
+        <item>SECONDARY_AIR|سیستم هوای ثانویه</item>
+        <item>CATALYST|کاتالیست</item>
+        <item>EVAP_SYSTEM|سیستم بخار بنزین (EVAP)</item>
+        <item>PURGE_VALVE|شیر برقی کنیستر</item>
+        <item>VENT_VALVE|شیر هواکش کنیستر</item>
+        <item>EVAP_PRESSURE_SENSOR|سنسور فشار بخار بنزین</item>
+        <item>FUEL_LEVEL_SENSOR|درجهٔ داخل باک (سطح سوخت)</item>
+        <item>EXHAUST_PRESSURE_SENSOR|سنسور فشار اگزوز</item>
+        <item>COOLING_FAN|فن خنک‌کننده</item>
+        <item>SPEED_SENSOR|سنسور سرعت خودرو</item>
+        <item>IDLE_SPEED|دور آرام</item>
+        <item>AC_PRESSURE_SENSOR|سنسور فشار گاز کولر</item>
+        <item>AC_RELAY|رلهٔ کمپرسور کولر</item>
+        <item>STEERING_PRESSURE_SENSOR|سنسور فشار هیدرولیک فرمان</item>
+        <item>SYSTEM_VOLTAGE|ولتاژ برق خودرو</item>
+        <item>ECU|واحد کنترل موتور (ECU)</item>
+        <item>SENSOR_SUPPLY|ولتاژ تغذیهٔ سنسورها</item>
+        <item>ALTERNATOR|دینام</item>
+        <item>STARTER_RELAY|رلهٔ استارت</item>
+        <item>MAIN_RELAY|رلهٔ اصلی</item>
+        <item>WARNING_LIGHT|چراغ چک موتور</item>
+        <item>TRANSMISSION|گیربکس</item>
+        <item>GEAR_SELECTOR_SENSOR|سنسور موقعیت دستهٔ دنده</item>
+        <item>TRANSMISSION_TEMP_SENSOR|سنسور دمای روغن گیربکس</item>
+        <item>INPUT_SPEED_SENSOR|سنسور دور ورودی گیربکس</item>
+        <item>OUTPUT_SPEED_SENSOR|سنسور دور خروجی گیربکس</item>
+        <item>GEAR|دندهٔ</item>
+        <item>CONVERTER_CLUTCH|کلاچ مبدل گشتاور</item>
+        <item>PRESSURE_SOLENOID|شیر برقی کنترل فشار</item>
+        <item>SHIFT_SOLENOID|شیر برقی تعویض دنده</item>
+        <item>DATA_BUS|شبکهٔ ارتباطی خودرو</item>
+        <item>ABS_UNIT|واحد کنترل ABS</item>
+        <item>STEERING_UNIT|واحد کنترل فرمان</item>
+        <item>BODY_UNIT|واحد کنترل بدنه</item>
+        <item>AIRBAG_UNIT|واحد کنترل ایربگ</item>
+        <item>INSTRUMENT_CLUSTER|صفحهٔ نشانگرها</item>
+    </string-array>
+    <string-array name="dtc_faults">
+        <item>MALFUNCTION|عملکرد نادرست</item>
+        <item>CIRCUIT|اشکال در مدار</item>
+        <item>RANGE|مقدار غیرعادی</item>
+        <item>LOW|سیگنال بیش از حد پایین</item>
+        <item>HIGH|سیگنال بیش از حد بالا</item>
+        <item>INTERMITTENT|سیگنال قطع و وصل می‌شود</item>
+        <item>NO_SIGNAL|بدون سیگنال</item>
+        <item>SLOW|پاسخ کُند</item>
+        <item>NO_ACTIVITY|بدون فعالیت</item>
+        <item>LEAN|بیش از حد رقیق (کم‌سوخت)</item>
+        <item>RICH|بیش از حد غنی (پرسوخت)</item>
+        <item>BALANCE|سهم نامتوازن در قدرت</item>
+        <item>MISFIRE|احتراق ناقص</item>
+        <item>EFFICIENCY|بازده کمتر از حد لازم</item>
+        <item>FLOW_LOW|جریان ناکافی</item>
+        <item>FLOW_HIGH|جریان بیش از حد</item>
+        <item>LEAK|نشتی</item>
+        <item>TOO_LOW|بیش از حد پایین</item>
+        <item>TOO_HIGH|بیش از حد بالا</item>
+        <item>ADVANCED|بیش از حد آوانس</item>
+        <item>RETARDED|بیش از حد ریتارد</item>
+        <item>CORRELATION|سیگنال‌ها با هم نمی‌خوانند</item>
+        <item>STUCK_OFF|در حالت قطع گیر کرده</item>
+        <item>STUCK_ON|در حالت وصل گیر کرده</item>
+        <item>WRONG_RATIO|نسبت دندهٔ نادرست</item>
+        <item>INTERNAL|اشکال داخلی</item>
+        <item>LOST|ارتباط قطع است</item>
+    </string-array>
+    <string-array name="dtc_areas">
+        <item>FUEL_AIR|سوخت و هوا</item>
+        <item>IGNITION|جرقه و احتراق</item>
+        <item>EMISSIONS|آلایندگی</item>
+        <item>SPEED_IDLE|سرعت، دور آرام و برق</item>
+        <item>COMPUTER|واحد کنترل</item>
+        <item>TRANSMISSION|گیربکس</item>
+        <item>HYBRID|پیشرانهٔ هیبرید</item>
+    </string-array>
+</resources>

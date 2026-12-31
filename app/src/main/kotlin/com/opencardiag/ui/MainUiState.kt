@@ -1,11 +1,19 @@
 package com.opencardiag.ui
 
 import com.opencardiag.core.obd.obd.DtcCode
+import com.opencardiag.core.obd.obd.DtcKind
 import com.opencardiag.core.obd.obd.FreezeFrame
 import com.opencardiag.core.obd.obd.MonitorReadiness
 import com.opencardiag.data.AdapterAvailability
 import com.opencardiag.data.ConnectionSource
 import com.opencardiag.ui.car.CarChoice
+import com.opencardiag.ui.fuel.FuelEvent
+import com.opencardiag.ui.fuel.FuelUiState
+import com.opencardiag.ui.history.HistoryEvent
+import com.opencardiag.ui.history.HistoryUiState
+import com.opencardiag.ui.history.RecordingUiState
+import com.opencardiag.ui.scan.ScanEvent
+import com.opencardiag.ui.scan.ScanUiState
 
 enum class ConnectStep { ADAPTER, INIT, SEARCH }
 
@@ -33,7 +41,7 @@ sealed interface ConnectionUi {
     ) : ConnectionUi
 }
 
-enum class MainTab { LIVE, DTC }
+enum class MainTab { LIVE, FUEL, DTC, SCAN }
 
 /** One dashboard tile. [key] is the core `PidDefinition.key`; [value] is null until the first answer. */
 data class LiveItem(
@@ -71,6 +79,8 @@ data class DtcUiState(
     val readFailed: Boolean = false,
     val stored: List<DtcCode> = emptyList(),
     val pending: List<DtcCode> = emptyList(),
+    /** Mode 0A; only CAN cars built from about 2010 have it. */
+    val permanent: List<DtcCode> = emptyList(),
     val milOn: Boolean? = null,
     val vin: String? = null,
     /** Null when no frame is stored, the ECU has no mode 02, or reading it failed: the codes still show. */
@@ -78,6 +88,10 @@ data class DtcUiState(
     /** Readiness monitors the ECU supports; empty when it reports none or PID 01 couldn't be read. */
     val readiness: List<MonitorReadiness> = emptyList(),
     val diesel: Boolean = false,
+    /** Kinds of codes that couldn't be read or that the car doesn't have: their empty list doesn't mean "none". */
+    val unread: Set<DtcKind> = emptySet(),
+    /** The part of [unread] worth telling: the car should have answered. */
+    val failed: Set<DtcKind> = emptySet(),
 )
 
 /** A saved file waiting for the system share sheet. */
@@ -86,7 +100,19 @@ data class ShareRequest(
     val mimeType: String,
 )
 
-enum class UserMessage { CODES_CLEARED, CLEAR_FAILED, CLEAR_NOT_SUPPORTED, SAVE_FAILED }
+enum class UserMessage {
+    CODES_CLEARED,
+    CLEAR_FAILED,
+    CLEAR_NOT_SUPPORTED,
+    SAVE_FAILED,
+    SCAN_SAVED,
+    SCAN_UNREADABLE,
+    EVAP_STARTED,
+    EVAP_FAILED,
+    EVAP_NOT_SUPPORTED,
+    RECORDING_SAVED,
+    HISTORY_UNREADABLE,
+}
 
 data class MainUiState(
     val availability: AdapterAvailability,
@@ -102,6 +128,11 @@ data class MainUiState(
     val showTileEditor: Boolean = false,
     val dtc: DtcUiState = DtcUiState(),
     val showClearConfirm: Boolean = false,
+    val showEvapConfirm: Boolean = false,
+    val fuel: FuelUiState = FuelUiState(),
+    val scan: ScanUiState = ScanUiState(),
+    val history: HistoryUiState = HistoryUiState(),
+    val recording: RecordingUiState = RecordingUiState(),
     val message: UserMessage? = null,
     /** True once a connection was attempted: its raw adapter log can be shared, also after a failure. */
     val canShareLog: Boolean = false,
@@ -173,6 +204,29 @@ sealed interface MainEvent {
     data object ConfirmClear : MainEvent
 
     data object DismissClear : MainEvent
+
+    data object RequestEvapTest : MainEvent
+
+    data object ConfirmEvapTest : MainEvent
+
+    data object DismissEvapTest : MainEvent
+
+    data class Fuel(
+        val event: FuelEvent,
+    ) : MainEvent
+
+    data class Scan(
+        val event: ScanEvent,
+    ) : MainEvent
+
+    data class History(
+        val event: HistoryEvent,
+    ) : MainEvent
+
+    /** Writes the dashboard's values to a file while the live page is open. */
+    data object StartRecording : MainEvent
+
+    data object StopRecording : MainEvent
 
     data object MessageShown : MainEvent
 

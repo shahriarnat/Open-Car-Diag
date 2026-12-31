@@ -90,41 +90,6 @@ fun ServicesEditorHost(
     }
 }
 
-/** A form in a dialog: Save, Cancel, and Delete when [onDelete] is given. */
-@Composable
-internal fun FormDialog(
-    title: String,
-    onDismiss: () -> Unit,
-    onSave: () -> Unit,
-    modifier: Modifier = Modifier,
-    onDelete: (() -> Unit)? = null,
-    deleteLabel: Int = R.string.delete,
-    content: @Composable () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        modifier = modifier,
-        title = { Text(title) },
-        text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(Spacing.sm),
-            ) { content() }
-        },
-        confirmButton = { TextButton(onClick = onSave) { Text(stringResource(R.string.save)) } },
-        dismissButton = {
-            Row {
-                if (onDelete != null) {
-                    TextButton(onClick = onDelete) {
-                        Text(stringResource(deleteLabel), color = MaterialTheme.colorScheme.error)
-                    }
-                }
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
-            }
-        },
-    )
-}
-
 @Composable
 private fun ConfirmDialog(
     text: String,

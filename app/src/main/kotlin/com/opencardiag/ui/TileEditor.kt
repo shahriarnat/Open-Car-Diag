@@ -92,7 +92,7 @@ private fun TileRow(
     onEvent: (MainEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val label = stringResource(Labels.pid(choice.key))
+    val label = pidLabel(choice.key)
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Row(
             modifier =

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saved data: trouble-code history, trips, recordings, and the comparison of two scans. -->
+<resources>
+    <string name="saved_data_title">داده‌های ذخیره‌شده</string>
+    <string name="delete_forever">این کار قابل بازگشت نیست.</string>
+    <string name="show_all">نمایش همه</string>
+    <string name="show_less">نمایش کمتر</string>
+    <string name="code_history_title">تاریخچهٔ کدهای خطا</string>
+    <string name="history_hint">فقط روی همین گوشی می‌ماند و شمارهٔ شاسی در آن نیست. سابقهٔ خودروهای هم‌مدل با هم ثبت می‌شود.</string>
+    <string name="history_demo">خودروی آزمایشی</string>
+    <string name="history_car_unknown">مدل انتخاب نشده</string>
+    <string name="history_period">%1$s تا %2$s</string>
+    <string name="history_times">هر بار همین نتیجه. دفعات خواندن: %1$s</string>
+    <string name="history_cleared">کدهای خطا پاک شدند</string>
+    <string name="history_no_codes">بدون کد خطا</string>
+    <string name="history_delete">حذف تاریخچه</string>
+    <string name="history_delete_title">کل تاریخچهٔ کدهای خطا حذف شود؟</string>
+    <string name="history_unreadable">تاریخچهٔ ذخیره‌شده خوانده نشد.</string>
+    <string name="trips_title">سفرهای ذخیره‌شده</string>
+    <string name="trips_hint">هر سفر وقتی برای محاسبهٔ میانگین کافی شد، خودکار ذخیره می‌شود.</string>
+    <string name="trip_delete">حذف این سفر</string>
+    <string name="trip_delete_title">این سفر حذف شود؟</string>
+    <string name="recording_start">ضبط</string>
+    <string name="recording_stop">پایان ضبط</string>
+    <string name="recording_running">در حال ضبط. تعداد ردیف: %1$s</string>
+    <string name="recording_keep_open">فقط تا وقتی این صفحه باز است؛ رفتن به بخش دیگر ضبط را متوقف می‌کند.</string>
+    <string name="recording_paused">ضبط متوقف است؛ برای ادامه «دادهٔ زنده» را باز کنید.</string>
+    <string name="recording_saved">ضبط ذخیره شد.</string>
+    <string name="recordings_title">ضبط‌ها</string>
+    <string name="recordings_hint">جدول CSV برای اکسل یا گوگل شیت؛ بدون شمارهٔ شاسی و نام آداپتور.</string>
+    <string name="recording_share">اشتراک‌گذاری این ضبط</string>
+    <string name="recording_delete">حذف این ضبط</string>
+    <string name="recording_delete_title">این ضبط حذف شود؟</string>
+    <string name="compare_start">مقایسهٔ دو اسکن</string>
+    <string name="compare_pick">دو اسکن را برای مقایسه انتخاب کنید.</string>
+    <string name="compare_title">چه چیزی تغییر کرده؟</string>
+    <string name="compare_close">بستن</string>
+    <string name="compare_new">جدید</string>
+    <string name="compare_confirmed">اکنون قطعی شده</string>
+    <string name="compare_still_there">هنوز هست</string>
+    <string name="compare_gone">دیگر نیست</string>
+    <string name="compare_uncertain">نامعلوم: یکی از اسکن‌ها همهٔ کدها را نخوانده</string>
+    <string name="compare_no_codes">در هیچ‌کدام از دو اسکن کد خطایی پیدا نشد.</string>
+    <string name="compare_tests">خودآزمایی‌هایی که نتیجه‌شان عوض شده</string>
+    <string name="compare_warn_car">این دو اسکن از دو خودروی متفاوت‌اند.</string>
+    <string name="compare_warn_software">نرم‌افزار ECU در دو اسکن فرق دارد: خودروی دیگر یا به‌روزرسانی.</string>
+    <string name="compare_warn_protocol">پروتکل دو اسکن فرق دارد؛ احتمالاً دو خودروی متفاوت‌اند.</string>
+    <string name="compare_warn_incomplete">دست‌کم یکی از اسکن‌ها ناتمام مانده است.</string>
+    <string name="compare_warn_codes">دست‌کم یکی از اسکن‌ها همهٔ کدهای خطا را نخوانده است.</string>
+</resources>

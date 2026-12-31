@@ -25,13 +25,11 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -39,6 +37,8 @@ import com.opencardiag.R
 import com.opencardiag.core.obd.obd.DtcCode
 import com.opencardiag.core.obd.obd.MonitorReadiness
 import com.opencardiag.core.obd.obd.ReadinessMonitor
+import com.opencardiag.data.CodeCheck
+import com.opencardiag.ui.history.CodeHistoryCard
 import com.opencardiag.ui.theme.LocalStatusColors
 import com.opencardiag.ui.theme.OcdTheme
 import com.opencardiag.ui.theme.Spacing
@@ -49,9 +49,10 @@ fun DtcContent(
     showClearConfirm: Boolean,
     onEvent: (MainEvent) -> Unit,
     modifier: Modifier = Modifier,
+    checks: List<CodeCheck> = emptyList(),
+    onExplainLight: () -> Unit = {},
 ) {
-    val descriptionItems = stringArrayResource(R.array.dtc_descriptions)
-    val descriptions = remember(descriptionItems) { Labels.parseDtcDescriptions(descriptionItems) }
+    val texts = rememberDtcTexts()
 
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -99,16 +100,20 @@ fun DtcContent(
 
                 dtc.loaded -> {
                     StatusCard(milOn = dtc.milOn, hasCodes = dtc.stored.isNotEmpty())
+                    TextButton(onClick = onExplainLight) { Text(stringResource(R.string.lights_open)) }
                     VinRow(dtc.vin)
                     ReadinessCard(dtc.readiness, dtc.diesel)
-                    CodeSection(stringResource(R.string.stored_codes), dtc.stored, descriptions)
+                    CodeSection(stringResource(R.string.stored_codes), dtc.stored, texts)
                     if (dtc.stored.isEmpty()) Text(stringResource(R.string.no_stored_codes))
-                    if (dtc.pending.isNotEmpty()) {
-                        CodeSection(stringResource(R.string.pending_codes), dtc.pending, descriptions)
-                    }
+                    val pendingHint = stringResource(R.string.advice_pending_hint)
+                    CodeSection(stringResource(R.string.pending_codes), dtc.pending, texts, hint = pendingHint)
+                    val permanentHint = stringResource(R.string.permanent_hint)
+                    CodeSection(stringResource(R.string.permanent_codes), dtc.permanent, texts, hint = permanentHint)
+                    UnreadCodes(dtc.failed)
                     dtc.freezeFrame?.let { FreezeFrameCard(it) }
                 }
             }
+            CodeHistoryCard(checks) { onEvent(MainEvent.History(it)) }
         }
     }
 
@@ -181,51 +186,6 @@ private fun VinRow(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(vin ?: stringResource(R.string.not_available), style = MaterialTheme.typography.bodyLarge)
-    }
-}
-
-@Composable
-private fun CodeSection(
-    title: String,
-    codes: List<DtcCode>,
-    descriptions: Map<String, String>,
-    modifier: Modifier = Modifier,
-) {
-    if (codes.isEmpty()) return
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-        Text(title, style = MaterialTheme.typography.titleMedium)
-        codes.forEach { code -> CodeCard(code, descriptions[code.value]) }
-    }
-}
-
-@Composable
-private fun CodeCard(
-    code: DtcCode,
-    description: String?,
-    modifier: Modifier = Modifier,
-) {
-    OutlinedCard(modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
-        Column(modifier = Modifier.padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(code.value, style = MaterialTheme.typography.titleLarge)
-                Text(
-                    stringResource(Labels.dtcSystem(code.system)),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            val text =
-                description
-                    ?: if (code.isManufacturerSpecific) {
-                        stringResource(R.string.dtc_manufacturer_specific)
-                    } else {
-                        stringResource(R.string.dtc_unknown_description)
-                    }
-            Text(text, style = MaterialTheme.typography.bodyMedium)
-        }
     }
 }
 
@@ -326,7 +286,7 @@ private fun FreezeFrameCard(
                     horizontalArrangement = Arrangement.spacedBy(Spacing.md),
                 ) {
                     Text(
-                        stringResource(Labels.pid(item.key)),
+                        pidLabel(item.key),
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.bodyMedium,
                     )

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Words from which descriptions of generic (SAE J2012) codes are built: "part position: fault". Format: KEY|text,
+  where KEY is a name of DtcPart, DtcFault or DtcArea. Hand-written texts in dtc_descriptions.xml take precedence.
+-->
+<resources>
+    <string-array name="dtc_parts">
+        <item>AIR_FLOW_SENSOR|Luftmassenmesser (MAF)</item>
+        <item>MANIFOLD_PRESSURE_SENSOR|Saugrohrdrucksensor (MAP)</item>
+        <item>INTAKE_TEMP_SENSOR|Ansauglufttemperatursensor</item>
+        <item>COOLANT_TEMP_SENSOR|Kühlmitteltemperatursensor</item>
+        <item>COOLANT_TEMP|Kühlmitteltemperatur</item>
+        <item>THERMOSTAT|Thermostat, Kühlmitteltemperatur</item>
+        <item>THROTTLE_SENSOR|Drosselklappensensor</item>
+        <item>THROTTLE_MOTOR|Drosselklappenmotor</item>
+        <item>PEDAL_SENSOR|Fahrpedalsensor</item>
+        <item>FUEL_TEMP_SENSOR|Kraftstofftemperatursensor</item>
+        <item>FUEL_RAIL_SENSOR|Raildrucksensor</item>
+        <item>FUEL_RAIL_PRESSURE|Raildruck</item>
+        <item>OIL_TEMP_SENSOR|Öltemperatursensor</item>
+        <item>OIL_PRESSURE_SENSOR|Öldrucksensor</item>
+        <item>OXYGEN_SENSOR|Lambdasonde</item>
+        <item>OXYGEN_SENSOR_HEATER|Lambdasondenheizung</item>
+        <item>FUEL_MIXTURE|Gemisch</item>
+        <item>FUEL_MIXTURE_IDLE|Gemisch im Leerlauf</item>
+        <item>FUEL_MIXTURE_REAR|Gemisch nach dem Katalysator</item>
+        <item>INJECTOR|Einspritzventil</item>
+        <item>FUEL_PUMP|Kraftstoffpumpe</item>
+        <item>BOOST_PRESSURE|Ladedruck</item>
+        <item>BOOST_SENSOR|Ladedrucksensor</item>
+        <item>ENGINE_SPEED|Motordrehzahl</item>
+        <item>CYLINDER|Zylinder</item>
+        <item>CYLINDERS|Mehrere oder zufällige Zylinder</item>
+        <item>KNOCK_SENSOR|Klopfsensor</item>
+        <item>CRANKSHAFT_SENSOR|Kurbelwellensensor</item>
+        <item>CAMSHAFT_SENSOR|Nockenwellensensor</item>
+        <item>CAMSHAFT_TIMING|Nockenwellensteuerung</item>
+        <item>VALVE_TIMING_ACTUATOR|Nockenwellenversteller</item>
+        <item>IGNITION_COIL|Zündspule</item>
+        <item>EGR|AGR-System</item>
+        <item>EGR_SENSOR|AGR-Sensor</item>
+        <item>SECONDARY_AIR|Sekundärluftsystem</item>
+        <item>CATALYST|Katalysator</item>
+        <item>EVAP_SYSTEM|Tankentlüftungssystem (EVAP)</item>
+        <item>PURGE_VALVE|Tankentlüftungsventil</item>
+        <item>VENT_VALVE|Aktivkohlefilter-Absperrventil</item>
+        <item>EVAP_PRESSURE_SENSOR|Tankdrucksensor</item>
+        <item>FUEL_LEVEL_SENSOR|Tankgeber</item>
+        <item>EXHAUST_PRESSURE_SENSOR|Abgasdrucksensor</item>
+        <item>COOLING_FAN|Kühlerlüfter</item>
+        <item>SPEED_SENSOR|Geschwindigkeitssensor</item>
+        <item>IDLE_SPEED|Leerlaufdrehzahl</item>
+        <item>AC_PRESSURE_SENSOR|Klimadrucksensor</item>
+        <item>AC_RELAY|Klimakompressorrelais</item>
+        <item>STEERING_PRESSURE_SENSOR|Servolenkungsdrucksensor</item>
+        <item>SYSTEM_VOLTAGE|Bordspannung</item>
+        <item>ECU|Motorsteuergerät</item>
+        <item>SENSOR_SUPPLY|Sensorversorgung</item>
+        <item>ALTERNATOR|Lichtmaschine</item>
+        <item>STARTER_RELAY|Anlasserrelais</item>
+        <item>MAIN_RELAY|Hauptrelais</item>
+        <item>WARNING_LIGHT|Motorwarnleuchte</item>
+        <item>TRANSMISSION|Getriebe</item>
+        <item>GEAR_SELECTOR_SENSOR|Wählhebelsensor</item>
+        <item>TRANSMISSION_TEMP_SENSOR|Getriebeöltemperatursensor</item>
+        <item>INPUT_SPEED_SENSOR|Getriebeeingangsdrehzahlsensor</item>
+        <item>OUTPUT_SPEED_SENSOR|Getriebeausgangsdrehzahlsensor</item>
+        <item>GEAR|Gang</item>
+        <item>CONVERTER_CLUTCH|Wandlerkupplung</item>
+        <item>PRESSURE_SOLENOID|Druckregelventil</item>
+        <item>SHIFT_SOLENOID|Schaltmagnetventil</item>
+        <item>DATA_BUS|Datenbus</item>
+        <item>ABS_UNIT|ABS-Steuergerät</item>
+        <item>STEERING_UNIT|Lenkungssteuergerät</item>
+        <item>BODY_UNIT|Karosseriesteuergerät</item>
+        <item>AIRBAG_UNIT|Airbag-Steuergerät</item>
+        <item>INSTRUMENT_CLUSTER|Kombiinstrument</item>
+    </string-array>
+    <string-array name="dtc_faults">
+        <item>MALFUNCTION|Fehlfunktion</item>
+        <item>CIRCUIT|Stromkreisfehler</item>
+        <item>RANGE|unplausibler Wert</item>
+        <item>LOW|Signal zu niedrig</item>
+        <item>HIGH|Signal zu hoch</item>
+        <item>INTERMITTENT|Signal zeitweise gestört</item>
+        <item>NO_SIGNAL|kein Signal</item>
+        <item>SLOW|langsame Reaktion</item>
+        <item>NO_ACTIVITY|keine Aktivität</item>
+        <item>LEAN|zu mager</item>
+        <item>RICH|zu fett</item>
+        <item>BALANCE|ungleichmäßiger Beitrag</item>
+        <item>MISFIRE|Fehlzündung</item>
+        <item>EFFICIENCY|Wirkungsgrad zu gering</item>
+        <item>FLOW_LOW|zu geringer Durchfluss</item>
+        <item>FLOW_HIGH|zu hoher Durchfluss</item>
+        <item>LEAK|Leck</item>
+        <item>TOO_LOW|zu niedrig</item>
+        <item>TOO_HIGH|zu hoch</item>
+        <item>ADVANCED|zu früh</item>
+        <item>RETARDED|zu spät</item>
+        <item>CORRELATION|Signale passen nicht zusammen</item>
+        <item>STUCK_OFF|klemmt aus</item>
+        <item>STUCK_ON|klemmt ein</item>
+        <item>WRONG_RATIO|falsches Übersetzungsverhältnis</item>
+        <item>INTERNAL|interner Fehler</item>
+        <item>LOST|keine Kommunikation</item>
+    </string-array>
+    <string-array name="dtc_areas">
+        <item>FUEL_AIR|Kraftstoff und Luft</item>
+        <item>IGNITION|Zündung</item>
+        <item>EMISSIONS|Abgasreinigung</item>
+        <item>SPEED_IDLE|Geschwindigkeit, Leerlauf und Elektrik</item>
+        <item>COMPUTER|Steuergerät</item>
+        <item>TRANSMISSION|Getriebe</item>
+        <item>HYBRID|Hybridantrieb</item>
+    </string-array>
+</resources>

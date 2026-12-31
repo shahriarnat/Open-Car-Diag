@@ -41,7 +41,7 @@ class AndroidTransportFactory(
 
     override suspend fun open(source: ConnectionSource): ObdTransport =
         when (source) {
-            ConnectionSource.Demo -> DemoVehicle().transport()
+            ConnectionSource.Demo -> DemoVehicle(driving = true).transport()
             is ConnectionSource.Bluetooth -> openBluetooth(source.adapter)
             is ConnectionSource.Wifi -> wifi.open(source)
         }

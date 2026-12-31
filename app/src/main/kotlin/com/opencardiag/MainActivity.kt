@@ -48,6 +48,9 @@ class MainActivity : ComponentActivity() {
                         dashboardSettings = app.dashboardSettings,
                         logStore = app.logStore,
                         reportStore = app.reportStore,
+                        scanDependencies = app.scanDependencies,
+                        fuelSettings = app.fuelSettings,
+                        historyDependencies = app.historyDependencies,
                         externalScope = app.applicationScope,
                         clock = SystemClock::elapsedRealtime,
                     )

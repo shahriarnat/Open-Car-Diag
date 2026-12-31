@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Advice per group of trouble codes. Format: KEY|text, where KEY is a name of DtcUrgency, DtcCaution, DtcCause or DtcCheck. -->
+<resources>
+    <string-array name="dtc_urgencies">
+        <item>STOP|Stop the engine as soon as it is safe</item>
+        <item>SOON|Have it checked soon</item>
+        <item>LATER|Not urgent, but have it checked</item>
+    </string-array>
+    <string-array name="dtc_cautions">
+        <item>HOT_COOLANT|Never open the coolant cap while the engine is hot: boiling coolant can spray out.</item>
+        <item>FUEL_UNDER_PRESSURE|Fuel lines are under pressure and petrol burns easily. Leave work on them to a workshop.</item>
+        <item>FLASHING_LIGHT|If the check engine light flashes, stop driving: unburnt fuel overheats and destroys the catalytic converter.</item>
+        <item>OIL_LIGHT|If the red oil light is on, stop the engine at once: without oil pressure it is destroyed within minutes.</item>
+        <item>FAN_STARTS|The cooling fan can start by itself, even with the engine off. Keep hands and clothes away.</item>
+        <item>AIRBAG|Never measure or unplug airbag parts yourself: they can fire. Leave this to a workshop.</item>
+    </string-array>
+    <string-array name="dtc_causes">
+        <item>WIRING|Loose, dirty or corroded plug, or a damaged wire</item>
+        <item>SENSOR|Faulty sensor</item>
+        <item>DIRTY_AIR_SENSOR|Dirty air flow sensor</item>
+        <item>AIR_FILTER|Blocked air filter</item>
+        <item>AIR_LEAK|Air leak after the air filter: cracked hose or gasket</item>
+        <item>DIRTY_THROTTLE|Dirty throttle body</item>
+        <item>LOW_COOLANT|Low coolant level or a leak</item>
+        <item>THERMOSTAT|Stuck thermostat</item>
+        <item>WATER_PUMP|Worn water pump</item>
+        <item>COOLING_FAN|Cooling fan not working</item>
+        <item>HEAD_GASKET|Damaged head gasket</item>
+        <item>FUEL_FILTER|Blocked fuel filter</item>
+        <item>FUEL_PUMP|Weak or faulty fuel pump</item>
+        <item>PRESSURE_REGULATOR|Fuel pressure too high: faulty regulator</item>
+        <item>INJECTOR|Dirty, leaking or faulty injector</item>
+        <item>SPARK_PLUG|Worn or wrong spark plugs</item>
+        <item>IGNITION_COIL|Faulty ignition coil or lead</item>
+        <item>LOW_COMPRESSION|Low compression: valves, piston rings or head gasket</item>
+        <item>EXHAUST_LEAK|Exhaust leak near the oxygen sensor</item>
+        <item>OXYGEN_SENSOR|Aged oxygen sensor</item>
+        <item>CATALYST_WORN|Worn catalytic converter</item>
+        <item>LONG_MISFIRE|Earlier misfires or oil burning that damaged the catalytic converter</item>
+        <item>TIMING_SLIPPED|Timing belt or chain stretched or slipped</item>
+        <item>OLD_OIL|Old, wrong or too little engine oil</item>
+        <item>LOW_OIL|Low oil level</item>
+        <item>OIL_VALVE|Blocked or faulty valve timing solenoid</item>
+        <item>BOOST_HOSE|Loose or cracked turbo hose</item>
+        <item>WASTEGATE|Turbo or its pressure control faulty</item>
+        <item>EGR_SOOT|EGR valve blocked by soot or stuck</item>
+        <item>SECONDARY_AIR_PART|Faulty secondary air pump, valve or hose</item>
+        <item>FUEL_CAP|Fuel cap loose, or its seal worn</item>
+        <item>EVAP_HOSE|Cracked fuel-vapour hose or canister</item>
+        <item>EVAP_VALVE|Canister valve faulty or stuck open</item>
+        <item>RELAY_OR_FUSE|Blown fuse or faulty relay</item>
+        <item>BATTERY|Weak battery or loose battery terminals</item>
+        <item>ALTERNATOR|Faulty alternator, regulator or drive belt</item>
+        <item>SHORTED_SENSOR|One faulty sensor pulling down the shared supply</item>
+        <item>BULB|Faulty light in the instrument cluster</item>
+        <item>ECU|Faulty control unit (rare; rule out everything else first)</item>
+        <item>SILENT_UNIT|The other control unit is faulty or has no power</item>
+        <item>GEAR_OIL|Low, old or wrong transmission oil</item>
+        <item>GEARBOX_VALVE|Faulty solenoid valve in the transmission</item>
+        <item>GEARBOX_WORN|Worn transmission clutches</item>
+        <item>OVER_REV|Engine revved too high, for example by a wrong downshift</item>
+    </string-array>
+    <string-array name="dtc_checks">
+        <item>FIX_OTHERS_FIRST|If there are other codes, fix those first: this one is often their result.</item>
+        <item>PLUG_AND_WIRES|Ignition off: check the part’s plug and wires; clean and push it in firmly.</item>
+        <item>COMPARE_LIVE|Watch the matching value in Live data: is it plausible and does it change smoothly?</item>
+        <item>TEST_SENSOR|Have the sensor measured before buying a new one.</item>
+        <item>CHECK_AIR_FILTER|Check the air filter; replace it if it is dirty.</item>
+        <item>FIND_AIR_LEAK|Look and listen for cracked or loose intake and vacuum hoses.</item>
+        <item>CLEAN_AIR_SENSOR|Clean the air flow sensor with the spray made for it; never touch the wire.</item>
+        <item>CLEAN_THROTTLE|Have the throttle body cleaned; some cars need a relearn afterwards.</item>
+        <item>LET_COOL|Switch the engine off and let it cool for at least 30 minutes.</item>
+        <item>CHECK_COOLANT|With a cold engine, check the coolant level and look for leaks.</item>
+        <item>CHECK_FAN|See whether the cooling fan runs when the engine gets hot or the A/C is on.</item>
+        <item>CHECK_THERMOSTAT|Have the thermostat checked; replace it if it sticks.</item>
+        <item>CHECK_FUSES|Check the fuse and relay of this circuit; swap the relay with an identical one.</item>
+        <item>MEASURE_FUEL_PRESSURE|Have the fuel pressure measured.</item>
+        <item>TEST_INJECTOR|Have the injectors tested and cleaned.</item>
+        <item>CHECK_PLUGS|Check the spark plugs; replace them if they are worn or due.</item>
+        <item>SWAP_COIL|Swap the coil with another cylinder: if the fault moves along, the coil is bad.</item>
+        <item>MEASURE_COMPRESSION|If nothing helps, have the compression measured.</item>
+        <item>FIND_EXHAUST_LEAK|With a cold engine, look for soot marks or gaps on the exhaust; have leaks sealed.</item>
+        <item>TEST_CATALYST|Have the catalytic converter tested last: it is expensive and often not the cause.</item>
+        <item>CHECK_TIMING|Have the timing belt or chain checked. If it rattles or slips, don’t run the engine.</item>
+        <item>CHECK_OIL|Check the oil level and when the oil was last changed.</item>
+        <item>MEASURE_OIL_PRESSURE|Have the oil pressure measured with a gauge.</item>
+        <item>CHECK_HOSES|Check the hoses of this system for cracks and loose clamps.</item>
+        <item>CLEAN_EGR|Have the EGR valve cleaned or replaced.</item>
+        <item>CHECK_FUEL_CAP|Close the fuel cap until it clicks and check its seal.</item>
+        <item>CHECK_EVAP_VALVE|Have the canister valve tested: without power it must be closed.</item>
+        <item>MEASURE_VOLTAGE|Clean the battery terminals and measure: about 12.6 V engine off, 13.5 to 14.8 V running.</item>
+        <item>UNPLUG_SENSORS|Have the sensors on this supply unplugged one by one: when the voltage returns, the last one is faulty.</item>
+        <item>ECU_WORKSHOP|If the supply and wiring are fine, have the control unit tested by a workshop.</item>
+        <item>CHECK_GEAR_OIL|Have the transmission oil level and condition checked.</item>
+        <item>GEARBOX_WORKSHOP|Have a transmission workshop read its own codes before it is opened.</item>
+    </string-array>
+    <string name="advice_show">Causes and solutions</string>
+    <string name="advice_hide">Hide</string>
+    <string name="advice_causes">Possible causes, most common first</string>
+    <string name="advice_checks">What to do, easiest first</string>
+    <string name="advice_urgency_unknown">Urgency unknown: ask a workshop that knows this car</string>
+    <string name="advice_pending_hint">Seen once, not confirmed. It disappears by itself if the fault doesn’t come back.</string>
+    <string name="advice_disclaimer">General advice for this kind of code, not a diagnosis of your car.</string>
+    <string name="codes_not_read">Could not be read this time: %1$s</string>
+</resources>

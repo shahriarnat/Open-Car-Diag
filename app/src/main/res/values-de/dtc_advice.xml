@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Advice per group of trouble codes. Format: KEY|text, where KEY is a name of DtcUrgency, DtcCaution, DtcCause or DtcCheck. -->
+<resources>
+    <string-array name="dtc_urgencies">
+        <item>STOP|Motor abstellen, sobald es sicher möglich ist</item>
+        <item>SOON|Bald prüfen lassen</item>
+        <item>LATER|Nicht dringend, aber prüfen lassen</item>
+    </string-array>
+    <string-array name="dtc_cautions">
+        <item>HOT_COOLANT|Den Kühlmitteldeckel nie bei heißem Motor öffnen: Kochendes Kühlmittel kann herausspritzen.</item>
+        <item>FUEL_UNDER_PRESSURE|Kraftstoffleitungen stehen unter Druck, und Benzin ist leicht entzündlich. Arbeiten daran der Werkstatt überlassen.</item>
+        <item>FLASHING_LIGHT|Blinkt die Motorkontrollleuchte, nicht weiterfahren: Unverbrannter Kraftstoff überhitzt und zerstört den Katalysator.</item>
+        <item>OIL_LIGHT|Leuchtet die rote Öllampe, den Motor sofort abstellen: Ohne Öldruck ist er in Minuten zerstört.</item>
+        <item>FAN_STARTS|Der Lüfter kann von selbst anlaufen, auch bei abgestelltem Motor. Hände und Kleidung fernhalten.</item>
+        <item>AIRBAG|Airbag-Teile nie selbst messen oder abstecken: Sie können auslösen. Der Werkstatt überlassen.</item>
+    </string-array>
+    <string-array name="dtc_causes">
+        <item>WIRING|Lockerer, verschmutzter oder korrodierter Stecker oder beschädigtes Kabel</item>
+        <item>SENSOR|Defekter Sensor</item>
+        <item>DIRTY_AIR_SENSOR|Verschmutzter Luftmassenmesser</item>
+        <item>AIR_FILTER|Verstopfter Luftfilter</item>
+        <item>AIR_LEAK|Falschluft hinter dem Luftfilter: rissiger Schlauch oder Dichtung</item>
+        <item>DIRTY_THROTTLE|Verschmutzte Drosselklappe</item>
+        <item>LOW_COOLANT|Zu wenig Kühlmittel oder ein Leck</item>
+        <item>THERMOSTAT|Klemmender Thermostat</item>
+        <item>WATER_PUMP|Verschlissene Wasserpumpe</item>
+        <item>COOLING_FAN|Kühlerlüfter ohne Funktion</item>
+        <item>HEAD_GASKET|Beschädigte Zylinderkopfdichtung</item>
+        <item>FUEL_FILTER|Verstopfter Kraftstofffilter</item>
+        <item>FUEL_PUMP|Schwache oder defekte Kraftstoffpumpe</item>
+        <item>PRESSURE_REGULATOR|Zu hoher Kraftstoffdruck: defekter Druckregler</item>
+        <item>INJECTOR|Verschmutztes, undichtes oder defektes Einspritzventil</item>
+        <item>SPARK_PLUG|Verschlissene oder falsche Zündkerzen</item>
+        <item>IGNITION_COIL|Defekte Zündspule oder Zündleitung</item>
+        <item>LOW_COMPRESSION|Zu geringe Kompression: Ventile, Kolbenringe oder Kopfdichtung</item>
+        <item>EXHAUST_LEAK|Undichter Auspuff nahe der Lambdasonde</item>
+        <item>OXYGEN_SENSOR|Gealterte Lambdasonde</item>
+        <item>CATALYST_WORN|Verschlissener Katalysator</item>
+        <item>LONG_MISFIRE|Schaden am Katalysator durch frühere Zündaussetzer oder Ölverbrauch</item>
+        <item>TIMING_SLIPPED|Steuerriemen oder -kette gelängt oder übergesprungen</item>
+        <item>OLD_OIL|Altes, falsches oder zu wenig Motoröl</item>
+        <item>LOW_OIL|Zu niedriger Ölstand</item>
+        <item>OIL_VALVE|Verstopftes oder defektes Magnetventil der Nockenwellenverstellung</item>
+        <item>BOOST_HOSE|Lockerer oder rissiger Ladeluftschlauch</item>
+        <item>WASTEGATE|Defekter Turbolader oder Ladedruckregelung</item>
+        <item>EGR_SOOT|AGR-Ventil verrußt oder klemmend</item>
+        <item>SECONDARY_AIR_PART|Defekte Sekundärluftpumpe, Ventil oder Schlauch</item>
+        <item>FUEL_CAP|Tankdeckel locker oder Dichtung verschlissen</item>
+        <item>EVAP_HOSE|Rissiger Tankentlüftungsschlauch oder Aktivkohlefilter</item>
+        <item>EVAP_VALVE|Tankentlüftungsventil defekt oder offen klemmend</item>
+        <item>RELAY_OR_FUSE|Durchgebrannte Sicherung oder defektes Relais</item>
+        <item>BATTERY|Schwache Batterie oder lockere Batterieklemmen</item>
+        <item>ALTERNATOR|Defekte Lichtmaschine, Regler oder Riemen</item>
+        <item>SHORTED_SENSOR|Ein defekter Sensor zieht die gemeinsame Versorgung herunter</item>
+        <item>BULB|Defekte Leuchte im Kombiinstrument</item>
+        <item>ECU|Defektes Steuergerät (selten; zuerst alles andere ausschließen)</item>
+        <item>SILENT_UNIT|Das andere Steuergerät ist defekt oder stromlos</item>
+        <item>GEAR_OIL|Zu wenig, altes oder falsches Getriebeöl</item>
+        <item>GEARBOX_VALVE|Defektes Magnetventil im Getriebe</item>
+        <item>GEARBOX_WORN|Verschlissene Getriebekupplungen</item>
+        <item>OVER_REV|Motor überdreht, etwa durch falsches Herunterschalten</item>
+    </string-array>
+    <string-array name="dtc_checks">
+        <item>FIX_OTHERS_FIRST|Gibt es weitere Codes, diese zuerst beheben: Dieser ist oft nur ihre Folge.</item>
+        <item>PLUG_AND_WIRES|Zündung aus: Stecker und Kabel des Bauteils prüfen, reinigen und fest einstecken.</item>
+        <item>COMPARE_LIVE|Passenden Wert in den Live-Daten ansehen: plausibel und ohne Sprünge?</item>
+        <item>TEST_SENSOR|Den Sensor messen lassen, bevor ein neuer gekauft wird.</item>
+        <item>CHECK_AIR_FILTER|Luftfilter prüfen und bei Verschmutzung ersetzen.</item>
+        <item>FIND_AIR_LEAK|Ansaug- und Unterdruckschläuche auf Risse, lockeren Sitz und Zischen prüfen.</item>
+        <item>CLEAN_AIR_SENSOR|Luftmassenmesser mit Spezialspray reinigen; den Draht nie berühren.</item>
+        <item>CLEAN_THROTTLE|Drosselklappe reinigen lassen; manche Autos müssen danach neu angelernt werden.</item>
+        <item>LET_COOL|Motor abstellen und mindestens 30 Minuten abkühlen lassen.</item>
+        <item>CHECK_COOLANT|Bei kaltem Motor Kühlmittelstand prüfen und nach Lecks suchen.</item>
+        <item>CHECK_FAN|Prüfen, ob der Lüfter bei heißem Motor oder eingeschalteter Klimaanlage läuft.</item>
+        <item>CHECK_THERMOSTAT|Thermostat prüfen lassen; klemmt er, ersetzen.</item>
+        <item>CHECK_FUSES|Sicherung und Relais des Stromkreises prüfen; Relais testweise gegen ein gleiches tauschen.</item>
+        <item>MEASURE_FUEL_PRESSURE|Kraftstoffdruck messen lassen.</item>
+        <item>TEST_INJECTOR|Einspritzventile prüfen und reinigen lassen.</item>
+        <item>CHECK_PLUGS|Zündkerzen prüfen und bei Verschleiß oder Fälligkeit ersetzen.</item>
+        <item>SWAP_COIL|Zündspule mit einem anderen Zylinder tauschen: Wandert der Fehler mit, ist die Spule defekt.</item>
+        <item>MEASURE_COMPRESSION|Hilft nichts, die Kompression messen lassen.</item>
+        <item>FIND_EXHAUST_LEAK|Bei kaltem Motor den Auspuff auf Rußspuren und Spalten prüfen; Lecks abdichten lassen.</item>
+        <item>TEST_CATALYST|Den Katalysator zuletzt prüfen lassen: Er ist teuer und oft nicht die Ursache.</item>
+        <item>CHECK_TIMING|Steuerriemen oder -kette prüfen lassen. Bei Rasseln oder Überspringen Motor nicht laufen lassen.</item>
+        <item>CHECK_OIL|Ölstand und letzten Ölwechsel prüfen.</item>
+        <item>MEASURE_OIL_PRESSURE|Öldruck mit einem Manometer messen lassen.</item>
+        <item>CHECK_HOSES|Schläuche dieses Systems auf Risse und lockere Schellen prüfen.</item>
+        <item>CLEAN_EGR|AGR-Ventil reinigen oder ersetzen lassen.</item>
+        <item>CHECK_FUEL_CAP|Tankdeckel bis zum Klicken schließen und die Dichtung prüfen.</item>
+        <item>CHECK_EVAP_VALVE|Tankentlüftungsventil prüfen lassen: Stromlos muss es geschlossen sein.</item>
+        <item>MEASURE_VOLTAGE|Batterieklemmen reinigen und messen: Motor aus ca. 12,6 V, laufend 13,5 bis 14,8 V.</item>
+        <item>UNPLUG_SENSORS|Sensoren dieser Versorgung nacheinander abstecken lassen: Kehrt die Spannung zurück, ist der letzte defekt.</item>
+        <item>ECU_WORKSHOP|Sind Versorgung und Kabel in Ordnung, das Steuergerät in der Werkstatt prüfen lassen.</item>
+        <item>CHECK_GEAR_OIL|Stand und Zustand des Getriebeöls prüfen lassen.</item>
+        <item>GEARBOX_WORKSHOP|Vor dem Öffnen die Codes des Getriebes in einer Fachwerkstatt auslesen lassen.</item>
+    </string-array>
+    <string name="advice_show">Ursachen und Abhilfe</string>
+    <string name="advice_hide">Ausblenden</string>
+    <string name="advice_causes">Mögliche Ursachen, häufigste zuerst</string>
+    <string name="advice_checks">Was tun? Einfachstes zuerst</string>
+    <string name="advice_urgency_unknown">Dringlichkeit unbekannt: Fachwerkstatt für dieses Auto fragen</string>
+    <string name="advice_pending_hint">Einmal erkannt, noch nicht bestätigt. Verschwindet von selbst, wenn der Fehler nicht wiederkehrt.</string>
+    <string name="advice_disclaimer">Allgemeine Hinweise zu dieser Art von Code, keine Diagnose Ihres Autos.</string>
+    <string name="codes_not_read">Diesmal nicht lesbar: %1$s</string>
+</resources>

@@ -49,6 +49,25 @@ class TrafficLogTest {
         }
 
     @Test
+    fun `VINs in manufacturer answers are hidden, calibration ids are not`() {
+        val log = TrafficLog(clock)
+        val vin = "4E 41 41 39 39 39 39 39 39 39 39 39 39 39 39 39 39"
+        log.onTraffic(ElmTraffic.Received("1A90", "5A 90 $vin"))
+        log.onTraffic(ElmTraffic.Received("22F190", "62 F1 90 $vin"))
+        log.onTraffic(ElmTraffic.Received("21A0", "61 A0 00 $vin 00"))
+        log.onTraffic(ElmTraffic.Received("0904", "49 04 01 $vin"))
+
+        val answers = log.render().lines().filter { "] <" in it && "ms)" !in it }
+        assertThat(answers.map { it.substringAfter("< ") })
+            .containsExactly(
+                "[VIN hidden; WMI NAA]",
+                "[VIN hidden; WMI NAA]",
+                "[VIN hidden; WMI NAA]",
+                "49 04 01 $vin",
+            ).inOrder()
+    }
+
+    @Test
     fun `unreadable VIN answers and late VIN answers are hidden too`() {
         val log = TrafficLog(clock)
         log.onTraffic(ElmTraffic.TimedOut("0902", "49 02 01 4E 41"))

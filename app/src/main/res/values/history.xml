@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saved data: trouble-code history, trips, recordings, and the comparison of two scans. -->
+<resources>
+    <string name="saved_data_title">Saved data</string>
+    <string name="delete_forever">This can’t be undone.</string>
+    <string name="show_all">Show all</string>
+    <string name="show_less">Show less</string>
+    <string name="code_history_title">Trouble-code history</string>
+    <string name="history_hint">Stays on this phone and contains no VIN. Cars of the same model share their entries.</string>
+    <string name="history_demo">Demo car</string>
+    <string name="history_car_unknown">Model not selected</string>
+    <string name="history_period">%1$s to %2$s</string>
+    <string name="history_times">Same result each time. Times read: %1$s</string>
+    <string name="history_cleared">Trouble codes were cleared</string>
+    <string name="history_no_codes">No trouble codes</string>
+    <string name="history_delete">Delete history</string>
+    <string name="history_delete_title">Delete the whole trouble-code history?</string>
+    <string name="history_unreadable">Couldn’t read the saved history.</string>
+    <string name="trips_title">Saved trips</string>
+    <string name="trips_hint">A trip is saved by itself once it is long enough for an average.</string>
+    <string name="trip_delete">Delete this trip</string>
+    <string name="trip_delete_title">Delete this trip?</string>
+    <string name="recording_start">Record</string>
+    <string name="recording_stop">Stop recording</string>
+    <string name="recording_running">Recording. Rows so far: %1$s</string>
+    <string name="recording_keep_open">Only while this page is open. Another tab pauses it.</string>
+    <string name="recording_paused">Recording paused: open Live data to go on.</string>
+    <string name="recording_saved">Recording saved.</string>
+    <string name="recordings_title">Recordings</string>
+    <string name="recordings_hint">CSV tables for Excel or Google Sheets. They contain no VIN and no adapter name.</string>
+    <string name="recording_share">Share this recording</string>
+    <string name="recording_delete">Delete this recording</string>
+    <string name="recording_delete_title">Delete this recording?</string>
+    <string name="compare_start">Compare two scans</string>
+    <string name="compare_pick">Choose two scans to compare.</string>
+    <string name="compare_title">What has changed</string>
+    <string name="compare_close">Close</string>
+    <string name="compare_new">New</string>
+    <string name="compare_confirmed">Now confirmed</string>
+    <string name="compare_still_there">Still there</string>
+    <string name="compare_gone">Gone</string>
+    <string name="compare_uncertain">Unclear: one scan couldn’t read all codes</string>
+    <string name="compare_no_codes">Neither scan found trouble codes.</string>
+    <string name="compare_tests">Self-tests with a new result</string>
+    <string name="compare_warn_car">These scans are from two different cars.</string>
+    <string name="compare_warn_software">The control unit’s software differs: another car, or an update.</string>
+    <string name="compare_warn_protocol">The scans used different protocols: probably two different cars.</string>
+    <string name="compare_warn_incomplete">At least one scan was stopped early.</string>
+    <string name="compare_warn_codes">At least one scan couldn’t read all trouble codes.</string>
+</resources>
